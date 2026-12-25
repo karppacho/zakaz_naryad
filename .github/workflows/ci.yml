@@ -34,6 +34,10 @@ jobs:
       - name: Lint and run the offline suite
         run: |
           uv run --no-sync ruff check src migrations tools tests
+          # Use the runner's installed Chrome with its system sandbox.
+          mkdir -p "$RUNNER_TEMP/browser"
+          ln -s "$(command -v google-chrome)" "$RUNNER_TEMP/browser/chromium"
+          export PATH="$RUNNER_TEMP/browser:$PATH"
           files=(tests/test_*.py)
           group=()
           for ((i=${{ matrix.shard }}; i<${#files[@]}; i+=4)); do

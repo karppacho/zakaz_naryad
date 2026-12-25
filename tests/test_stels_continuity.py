@@ -170,6 +170,7 @@ async def test_cannot_use_manual_confirmation_to_forge_a_blanket_decision(sessio
 
 
 def test_cli_requires_explicit_approval_cutoff(tmp_path):
+    from rich.text import Text
     from typer.testing import CliRunner
 
     from zakaz.cli import app
@@ -177,7 +178,7 @@ def test_cli_requires_explicit_approval_cutoff(tmp_path):
     db = tmp_path / "copy.db"
     db.touch()
     result = CliRunner().invoke(app, ["mileage-accept-history", "--database", str(db)])
-    assert result.exit_code == 2 and "--through" in result.output
+    assert result.exit_code == 2 and "--through" in Text.from_ansi(result.output).plain
     assert db.stat().st_size == 0
 
 
