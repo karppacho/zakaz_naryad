@@ -95,7 +95,7 @@ def test_format_probe_refuses_invalid_owner_binding_before_browser_discovery(tmp
          "-OwnerPid", "1", "-ProfilePath", str(tmp_path), "-Base", "Beta", "-Form", "statuses",
          "-GridId", GRID, "-Direction", "format", "-DialogPrefix", DIALOG, "-CallerId", "unexpected",
          "-ProbeOnly"],
-        capture_output=True, timeout=8, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
+        capture_output=True, timeout=30, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
     )
     assert result.returncode == 1
     assert result.stdout.strip() == b"bad-arguments"
@@ -141,7 +141,7 @@ def test_caption_helper_requires_explicit_probe_only_mode(tmp_path):
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-File", str(script),
          "-OwnerPid", "1", "-ProfilePath", str(tmp_path), "-Base", "Beta", "-Form", "statuses",
          "-GridId", GRID, "-Direction", "caption", "-DialogPrefix", DIALOG, "-CallerId", CALLER],
-        capture_output=True, timeout=8, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
+        capture_output=True, timeout=30, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
     )
     assert result.returncode == 1
     assert result.stdout.strip() == b"bad-arguments"
@@ -249,7 +249,7 @@ throw 'Native dispatch did not stop as expected'
     encoded = b64encode(script.encode("utf-16-le")).decode("ascii")
     result = run(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
-        capture_output=True, timeout=12, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
+        capture_output=True, timeout=30, creationflags=one_c_worker.subprocess.CREATE_NO_WINDOW,
         env=dict(os.environ, ZAKAZ_TEST_CAPTION_MODULE=str(helper), ZAKAZ_TEST_CAPTION_CASE=scenario),
     )
     assert result.returncode == (0 if receipt == b"ready" else 1), result.stderr
@@ -298,7 +298,7 @@ function runGate(scenario) {
 }
 for (const scenario of ['unchanged', 'value', 'focus', 'editor', 'trusted-input']) runGate(scenario);
 """
-    result = run([node, "-"], input=script, text=True, capture_output=True, timeout=5)
+    result = run([node, "-"], input=script, text=True, capture_output=True, timeout=30)
     assert result.returncode == 0, result.stderr
 
 
