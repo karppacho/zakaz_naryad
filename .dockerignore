@@ -1,0 +1,14 @@
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!docker-entrypoint.sh
+!src/
+!src/zakaz/
+!src/zakaz/*.py
+!src/zakaz/work_rules.csv
+!migrations/
+!migrations/env.py
+!migrations/script.py.mako
+!migrations/versions/
+!migrations/versions/*.py

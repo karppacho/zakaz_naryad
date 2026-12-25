@@ -1,0 +1,4905 @@
+{
+ "description": "Обезличенные примеры сопоставления работ. Идентификаторы и цены учебные.",
+ "ratchet": {
+  "cold_auto_correct": 73,
+  "cold_auto_wrong": 0,
+  "warm_auto_wrong": 0,
+  "warm_repeat_asks": 0,
+  "cold_empty_or_wrong_list": 0,
+  "cold_asked_not_first": 0
+ },
+ "modes": {
+  "auto": "авто",
+  "confirm": "подтвердить",
+  "confirm_first_time": "подтвердить в первый раз, дальше авто",
+  "auto_if_in_catalog": "авто, если работа есть в справочнике",
+  "auto_if_part_matched": "авто, если деталь найдена как подшипник ступицы; иначе подтвердить"
+ },
+ "works_catalog": {
+  "source_sha256": "38d39ae9a49ce3070d45d9ca54f1b2e282648e303f5d0530ec8d9976d2590e32",
+  "items": [
+   {
+    "id": "38d39ae9a49c:1",
+    "name": "ЗАМЕНА   АМОРТИЗАТОРА    С/У",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:2",
+    "name": "замена антифриза",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:3",
+    "name": "ЗАМЕНА БАЛКИ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:4",
+    "name": "ЗАМЕНА БЕНЗОНАСОСА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:5",
+    "name": "ЗАМЕНА ВАНУСА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:6",
+    "name": "ЗАМЕНА ВЕНТИЛЯТОРА ОХЛАЖДЕНИЯ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:7",
+    "name": "ЗАМЕНА ВНУТРЕНЕГО ШРУЗА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:8",
+    "name": "ЗАМЕНА ВОДЯНОГО НАСОСА (ПОМПА)",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:9",
+    "name": "замена глушителя с/у",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:10",
+    "name": "ЗАМЕНА ГРМ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:11",
+    "name": "ЗАМЕНА ЗАДНЕГО РЫЧАГА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:12",
+    "name": "ЗАМЕНА ИНТЕРКУЛЛЕРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:13",
+    "name": "ЗАМЕНА КАТУШКИ ЗАЖИГАНИЯ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:14",
+    "name": "ЗАМЕНА КЛАПАНА АБСОРБЕРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:15",
+    "name": "ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:16",
+    "name": "замена кронштейна двигателя",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:17",
+    "name": "ЗАМЕНА ЛАМПОЧЕК В ФАРАХ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:18",
+    "name": "Замена лобового Mercedes",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:19",
+    "name": "ЗАМЕНА МАСЛЯНОГО НАСОСА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:20",
+    "name": "замена натяжителя  приводого  ремня",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:21",
+    "name": "замена опорного подшипника",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:22",
+    "name": "ЗАМЕНА ПАТРУБКА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:23",
+    "name": "ЗАМЕНА ПЕРЕДНЕГО РЫЧАГА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:24",
+    "name": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:25",
+    "name": "ЗАМЕНА ПРИВОДА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:26",
+    "name": "ЗАМЕНА ПРИВОДНОГО РЕМНЯ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:27",
+    "name": "ЗАМЕНА РАДИАТОРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:28",
+    "name": "ЗАМЕНА РАДИАТОРА ОТОПИТЕЛЯ ПЕЧКИ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:29",
+    "name": "ЗАМЕНА РЕЛЕ ВЕНТИЛЯТОРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:30",
+    "name": "ЗАМЕНА РУЛ ТЯГИ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:31",
+    "name": "замена рулевого наконечника",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:32",
+    "name": "ЗАМЕНА РУЛЕВОЙ РЕЙКИ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:33",
+    "name": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ЗАД  РЫЧАГАХ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:34",
+    "name": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:35",
+    "name": "ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:36",
+    "name": "ЗАМЕНА СТАРТЕРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:37",
+    "name": "ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:38",
+    "name": "ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:39",
+    "name": "ЗАМЕНА ТЕРМОСТАТА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:40",
+    "name": "ЗАМЕНА ТОРМОЗНЫХ ДИСКОВ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:41",
+    "name": "ЗАМЕНА ТУРБИНЫ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:42",
+    "name": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:43",
+    "name": "ЗАМЕНА ЭЛКТРОМАГНИТНЫХ КЛАПАНОВ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:44",
+    "name": "ЗАПРАВКА КОНДИЦИОНЕРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:45",
+    "name": "Колодки задние Поло",
+    "code": "",
+    "article": "GIJ07017"
+   },
+   {
+    "id": "38d39ae9a49c:46",
+    "name": "ОБСЛУЖИВАНИЕ СУПОРТОВ",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:47",
+    "name": "ПРОМЫВКА РАДИАТОРА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:48",
+    "name": "Работы по замене масла АКПП",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:49",
+    "name": "Ремонт генератора",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:50",
+    "name": "РЕМОНТ ДВС",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:51",
+    "name": "РЕМОНТ РУЧНИКА",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:52",
+    "name": "Слесарные работы",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:53",
+    "name": "ТО АКПП",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:54",
+    "name": "ТО ДВС",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "38d39ae9a49c:55",
+    "name": "ШИНОМОНТАЖ КОЛЕС",
+    "code": "",
+    "article": ""
+   }
+  ]
+ },
+ "materials_catalog": {
+  "source_sha256": "2675484c12a866e218e7df93851a683cde5e179c957f4b4eac6669bb55f729af",
+  "items": [
+   {
+    "id": "2675484c12a8:1",
+    "name": "Амортизатор передний левый Exeed LX - TATSUMI TAA2124L",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:2",
+    "name": "Клапан изменения фаз Chery/Exeed - AMD EL117",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:3",
+    "name": "Колодки задние Geely Coolray (x50) - SANGSIN SP2655",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:4",
+    "name": "Колодки тормозные задние Chery/exeed/Tenet - SANGSIN SP2545",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:5",
+    "name": "Колодки тормозные задние Geely Atlas PRO - SP1239",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:6",
+    "name": "Колодки тормозные передние Chery 7/Exeed - SP1202",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:7",
+    "name": "Колодки тормозные передние Geely Atlas Pro -  SANGSIN SP2279",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:8",
+    "name": "Комплект ГРМ Geely Atlas PRO - CONTINENTAL\tCT1221K1",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:9",
+    "name": "Компрессор кондиционера Tiggo 4 PRO - 301001557AA",
+    "code": "",
+    "article": "J608103010"
+   },
+   {
+    "id": "2675484c12a8:10",
+    "name": "Крышка расширительного бачка Chery/Exeed - T211311120",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:11",
+    "name": "Лампа HB3",
+    "code": "",
+    "article": "HELLA 8GH178555081"
+   },
+   {
+    "id": "2675484c12a8:12",
+    "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:13",
+    "name": "Наконечник рулевой L Chery Tiggo 7 PRO - BRAVE  BRSP353",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:14",
+    "name": "Наконечник рулевой R Chery Tiggo 7 PRO - BRAVE  BRSP354",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:15",
+    "name": "Натяжитель ремня приводного Chery/Exeed - TRIALLI CM5807",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:16",
+    "name": "Опора шаровая Exeed LX - Ganz GIL06933",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:17",
+    "name": "Опора шаровая Exeed LX - LYNX C1524LR",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:18",
+    "name": "Опора шаровая Geely Atlas PRO/x70 - Patron ps3237",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:19",
+    "name": "Подшипник опорный переднего амортизатора Chery/Exeed - GSP 518992",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:20",
+    "name": "Подшипник ступицы передней Tiggo 4 - BRING HBS1093",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:21",
+    "name": "Подшипник ступицы передней Tiggo 7/Exeed - MARSHALL  M8140015",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:22",
+    "name": "Ремень приводной Chery/Exeed - Gates 6pk1810",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:23",
+    "name": "Сайлентблок задний переднего рычага Coolray/x50 - Febest GYABSX11B",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:24",
+    "name": "Сайлентблок задний переднего рычага Exeed LX - VTR SQ0107RP",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:25",
+    "name": "Сайлентблок передний переднего рычага Coolray/x50 - Febest HABGES",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:26",
+    "name": "Свеча зажигания Chery Tiggo 7pro/Exeed LX - TORCH\tLDK7RAIU",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:27",
+    "name": "Стойка стабилизатора зад Chery/Exeed -  НЕТ ИЗНОСА NL228",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:28",
+    "name": "Стойка стабилизатора переднего Chery/Exeed - НЕТ ИЗНОСА NL009",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:29",
+    "name": "Фильтр воздушный Chery Arizzo 8 - BRAVE BRAF187",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:30",
+    "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:31",
+    "name": "Фильтр воздушный Coolray/x50 - AMD FA2517",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:32",
+    "name": "Фильтр воздушный Coolray/x50 - ASIN FA2517",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:33",
+    "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:34",
+    "name": "Фильтр воздушный Lada Granta - FA9598",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:35",
+    "name": "Фильтр воздушный Lada Largus -  ASIN ASINFA2416",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:36",
+    "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:37",
+    "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:38",
+    "name": "Фильтр масляный Lada Granta - OF102M",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:39",
+    "name": "Фильтр масляный АКПП (грубой очистки) Chery/Exeed - QUATTRO FRENI QF11B00093",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:40",
+    "name": "Фильтр масляный тонкой очистки АКПП Chery/Exeed - DOUBLE FORCE\tDFT425CF",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:41",
+    "name": "Фильтр салонный Chery Arizzo 8 - 301001157AA",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:42",
+    "name": "Фильтр салонный Chery/Exeed LX/Tenet - 301001157AA",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:43",
+    "name": "Фильтр салонный Chery/Exeed/Tenet - TSN 9738",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:44",
+    "name": "Фильтр салонный Coolray/x50 - ASIN FC2887",
+    "code": "",
+    "article": ""
+   },
+   {
+    "id": "2675484c12a8:45",
+    "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+    "code": "",
+    "article": ""
+   }
+  ]
+ },
+ "aliases": [
+  {
+   "source_article": "DFT425",
+   "code": "",
+   "name": "Фильтр масляный тонкой очистки АКПП Chery/Exeed - DOUBLE FORCE\tDFT425CF",
+   "article": "DFT425CF",
+   "revision": "e3c15e3b-cd2b-5b16-bd0b-068b9450bd23"
+  },
+  {
+   "source_article": "FA2517",
+   "code": "",
+   "name": "Фильтр воздушный Coolray/x50 - ASIN FA2517",
+   "article": "FA2517",
+   "revision": "99aa1a25-e12b-5192-a861-347630451bee"
+  },
+  {
+   "source_article": "FA258",
+   "code": "",
+   "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+   "article": "ASIN.FA2518",
+   "revision": "4f35cc7d-1a1b-51f5-a4c6-351d2b47b3f8"
+  },
+  {
+   "source_article": "N9005",
+   "code": "",
+   "name": "Лампа HB3",
+   "article": "HELLA 8GH178555081",
+   "revision": "0fa3e002-7bd9-5034-8a9f-e1fb668cc9da"
+  },
+  {
+   "source_article": "OF102М",
+   "code": "",
+   "name": "Фильтр масляный Lada Granta - OF102M",
+   "article": "OF102M",
+   "revision": "17d54210-3d3f-5310-b675-278769332a4a"
+  }
+ ],
+ "cases": [
+  {
+   "order": "201",
+   "variant": false,
+   "draft": {
+    "source_number": "201",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена термостат крышка",
+      "reason_name": "ЗАМЕНА КРЫШКИ ТЕРМОСТАТА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "замена ванс",
+      "reason_name": "ЗАМЕНА ВАНУСА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "замена электромагнитных клапанов (EL117)",
+      "reason_name": "ЗАМЕНА ЭЛЕКТРОМАГНИТНЫХ КЛАПАНОВ",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "EL117"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена печка раиатор",
+      "reason_name": "ЗАМЕНА РАДИАТОРА ОТОПИТЕЛЯ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "замена свеча зажигания (LDK7RAIU)",
+      "reason_name": "ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "LDK7RAIU"
+      ],
+      "performed": true
+     },
+     {
+      "name": "кришка бочока (N21-1311120)",
+      "reason_name": "ЗАМЕНА КРЫШКИ БАЧКА",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "N21-1311120"
+      ],
+      "performed": true
+     },
+     {
+      "name": "ремонт гбц",
+      "reason_name": "РЕМОНТ ГБЦ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(9.7.38.)(FA258)7P.M",
+      "reason_name": "ТО ДВС",
+      "quantity": "2.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "9.7.38.",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Клапан изменения фаз Chery/Exeed - AMD EL117",
+      "article": "EL117",
+      "catalog_id": "2675484c12a8:2",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:2"
+      ]
+     },
+     {
+      "name": "Свеча зажигания Chery Tiggo 7pro/Exeed LX - TORCH\tLDK7RAIU",
+      "article": "LDK7RAIU",
+      "catalog_id": "2675484c12a8:26",
+      "quantity": "4",
+      "unit": "шт",
+      "source": "document; spark_rule_4",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:26"
+      ]
+     },
+     {
+      "name": "Крышка расширительного бачка Chery/Exeed - T211311120",
+      "article": "N21-1311120",
+      "catalog_id": "2675484c12a8:10",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 5,
+      "candidates": [
+       "2675484c12a8:10"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 7,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Chery/Exeed/Tenet - TSN 9738",
+      "article": "9.7.38.",
+      "catalog_id": "2675484c12a8:43",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 7,
+      "candidates": [
+       "2675484c12a8:43"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 7,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ТЕРМОСТАТА",
+     "expected_id": "38d39ae9a49c:39",
+     "mode": "auto",
+     "formulation": "замена термостат крышка -> ЗАМЕНА ТЕРМОСТАТА"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА ВАНУСА",
+     "expected_id": "38d39ae9a49c:5",
+     "mode": "auto",
+     "formulation": "замена ванс -> ЗАМЕНА ВАНУСА"
+    },
+    {
+     "line": 3,
+     "expected": "ЗАМЕНА РАДИАТОРА ОТОПИТЕЛЯ ПЕЧКИ",
+     "expected_id": "38d39ae9a49c:28",
+     "mode": "auto",
+     "formulation": "замена печка раиатор -> ЗАМЕНА РАДИАТОРА ОТОПИТЕЛЯ ПЕЧКИ"
+    },
+    {
+     "line": 6,
+     "expected": "РЕМОНТ ДВС",
+     "expected_id": "38d39ae9a49c:50",
+     "mode": "auto",
+     "formulation": "ремонт гбц -> РЕМОНТ ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "201"
+  },
+  {
+   "order": "202",
+   "variant": false,
+   "draft": {
+    "source_number": "202",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена термостат крышка",
+      "reason_name": "ЗАМЕНА КРЫШКИ ТЕРМОСТАТА",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "performed": true
+     },
+     {
+      "name": "замена натяжитель ролик (CM5807)",
+      "reason_name": "ЗАМЕНА РОЛИКА НАТЯЖИТЕЛЯ",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "CM5807"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена римен (6PK1810)",
+      "reason_name": "ЗАМЕНА РЕМНЯ",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "6PK1810"
+      ],
+      "performed": true
+     },
+     {
+      "name": "крышка бочока (N21-1311120)",
+      "reason_name": "ЗАМЕНА КРЫШКИ БАЧКА",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "N21-1311120"
+      ],
+      "performed": true
+     },
+     {
+      "name": "ремонт гбц",
+      "reason_name": "РЕМОНТ ГБЦ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(9.7.38.)(FA258)7P.M",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "9.7.38.",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Натяжитель ремня приводного Chery/Exeed - TRIALLI CM5807",
+      "article": "CM5807",
+      "catalog_id": "2675484c12a8:15",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:15"
+      ]
+     },
+     {
+      "name": "Ремень приводной Chery/Exeed - Gates 6pk1810",
+      "article": "6PK1810",
+      "catalog_id": "2675484c12a8:22",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:22"
+      ]
+     },
+     {
+      "name": "Крышка расширительного бачка Chery/Exeed - T211311120",
+      "article": "N21-1311120",
+      "catalog_id": "2675484c12a8:10",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:10"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 5,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Chery/Exeed/Tenet - TSN 9738",
+      "article": "9.7.38.",
+      "catalog_id": "2675484c12a8:43",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 5,
+      "candidates": [
+       "2675484c12a8:43"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 5,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 4,
+     "expected": "РЕМОНТ ДВС",
+     "expected_id": "38d39ae9a49c:50",
+     "mode": "auto",
+     "formulation": "ремонт гбц -> РЕМОНТ ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "202"
+  },
+  {
+   "order": "203",
+   "variant": false,
+   "draft": {
+    "source_number": "203",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена река",
+      "reason_name": "ЗАМЕНА РУЛЕВОЙ РЕЙКИ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(9.7.38.)(FA258)7P.M",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "9.7.38.",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Chery/Exeed/Tenet - TSN 9738",
+      "article": "9.7.38.",
+      "catalog_id": "2675484c12a8:43",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:43"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА РУЛЕВОЙ РЕЙКИ",
+     "expected_id": "38d39ae9a49c:32",
+     "mode": "confirm",
+     "formulation": "замена река -> ЗАМЕНА РУЛЕВОЙ РЕЙКИ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "203"
+  },
+  {
+   "order": "204",
+   "variant": false,
+   "draft": {
+    "source_number": "204",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена грм (CT 1221 K1)",
+      "reason_name": "ЗАМЕНА ГРМ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "CT 1221 K1"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (FA2966) (FC2853)(BR.F.2.56)",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "FA2966",
+       "FC2853",
+       "BR.F.2.56"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Комплект ГРМ Geely Atlas PRO - CONTINENTAL\tCT1221K1",
+      "article": "CT 1221 K1",
+      "catalog_id": "2675484c12a8:8",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:8"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+      "article": "FA2966",
+      "catalog_id": "2675484c12a8:33",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:33"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+      "article": "FC2853",
+      "catalog_id": "2675484c12a8:45",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:45"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F.2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ГРМ",
+     "expected_id": "38d39ae9a49c:10",
+     "mode": "auto",
+     "formulation": "замена грм -> ЗАМЕНА ГРМ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "204"
+  },
+  {
+   "order": "205",
+   "variant": false,
+   "draft": {
+    "source_number": "205",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "205"
+  },
+  {
+   "order": "205",
+   "variant": true,
+   "draft": {
+    "source_number": "205",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "205-v2"
+  },
+  {
+   "order": "206",
+   "variant": false,
+   "draft": {
+    "source_number": "206",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки (SP1202)",
+      "reason_name": "ЗАМЕНА КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP1202"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.53)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.53"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.54)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.54"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена подшипник п 7 pm (M8140015)",
+      "reason_name": "ЗАМЕНА ПОДШИПНИКА П 7 PM",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "M8140015"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена сайлентблок на перед рычагах (SQ0107RP)",
+      "reason_name": "ЗАМЕНА САЙЛЕНТБЛОКА НА ПЕРЕДНИХ РЫЧАГАХ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SQ0107RP"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные передние Chery 7/Exeed - SP1202",
+      "article": "SP1202",
+      "catalog_id": "2675484c12a8:6",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:6"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой L Chery Tiggo 7 PRO - BRAVE  BRSP353",
+      "article": "BR.SP.3.53",
+      "catalog_id": "2675484c12a8:13",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:13"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой R Chery Tiggo 7 PRO - BRAVE  BRSP354",
+      "article": "BR.SP.3.54",
+      "catalog_id": "2675484c12a8:14",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:14"
+      ]
+     },
+     {
+      "name": "Подшипник ступицы передней Tiggo 7/Exeed - MARSHALL  M8140015",
+      "article": "M8140015",
+      "catalog_id": "2675484c12a8:21",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:21"
+      ]
+     },
+     {
+      "name": "Сайлентблок задний переднего рычага Exeed LX - VTR SQ0107RP",
+      "article": "SQ0107RP",
+      "catalog_id": "2675484c12a8:24",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:24"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+     "expected_id": "38d39ae9a49c:24",
+     "mode": "auto",
+     "formulation": "замена колодки -> ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 2,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 3,
+     "expected": "ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА",
+     "expected_id": "38d39ae9a49c:38",
+     "mode": "auto_if_part_matched",
+     "formulation": "замена подшипник -> ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА"
+    },
+    {
+     "line": 4,
+     "expected": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+     "expected_id": "38d39ae9a49c:34",
+     "mode": "auto",
+     "formulation": "замена сайлентблок на перед рычагах -> ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ"
+    }
+   ],
+   "notes": [],
+   "id": "206"
+  },
+  {
+   "order": "206",
+   "variant": true,
+   "draft": {
+    "source_number": "206",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки (SP1202)",
+      "reason_name": "ЗАМЕНА КОЛОДКИ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP1202"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.53)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.53"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.54)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.54"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена подшипник (M8140015)",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "M8140015"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена сайлентблок на перед рычагах (SQ0107RP)",
+      "reason_name": "ЗАМЕНА САЙЛЕНТБЛОКА НА ПЕРЕДНИХ РЫЧАГАХ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SQ0107RP"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные передние Chery 7/Exeed - SP1202",
+      "article": "SP1202",
+      "catalog_id": "2675484c12a8:6",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:6"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой L Chery Tiggo 7 PRO - BRAVE  BRSP353",
+      "article": "BR.SP.3.53",
+      "catalog_id": "2675484c12a8:13",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:13"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой R Chery Tiggo 7 PRO - BRAVE  BRSP354",
+      "article": "BR.SP.3.54",
+      "catalog_id": "2675484c12a8:14",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:14"
+      ]
+     },
+     {
+      "name": "Сайлентблок задний переднего рычага Exeed LX - VTR SQ0107RP",
+      "article": "SQ0107RP",
+      "catalog_id": "2675484c12a8:24",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:24"
+      ]
+     },
+     {
+      "name": "Подшипник ступицы передней Tiggo 7/Exeed - MARSHALL  M8140015",
+      "article": "M8140015",
+      "catalog_id": "2675484c12a8:21",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:21"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+     "expected_id": "38d39ae9a49c:24",
+     "mode": "auto",
+     "formulation": "замена колодки -> ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 2,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 3,
+     "expected": "ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА",
+     "expected_id": "38d39ae9a49c:38",
+     "mode": "auto_if_part_matched",
+     "formulation": "замена подшипник -> ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА"
+    },
+    {
+     "line": 4,
+     "expected": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+     "expected_id": "38d39ae9a49c:34",
+     "mode": "auto",
+     "formulation": "замена сайлентблок на перед рычагах -> ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ"
+    }
+   ],
+   "notes": [],
+   "id": "206-v2"
+  },
+  {
+   "order": "206",
+   "variant": true,
+   "draft": {
+    "source_number": "206",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки (SP1202)",
+      "reason_name": "ЗАМЕНА КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP1202"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.53)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.53"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена наконечник (BR.SP.3.54)",
+      "reason_name": "ЗАМЕНА НАКОНЕЧНИКА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.SP.3.54"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена подшимник п 7 pm (M8140015)",
+      "reason_name": "ЗАМЕНА ПОДШИПНИКА ПЕРЕДНЕГО ПРАВОГО М7 PM",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "M8140015"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена сайлентблок на перед рычагах (SQ0107RP)",
+      "reason_name": "ЗАМЕНА САЙЛЕНТБЛОКА НА ПЕРЕДНИХ РЫЧАГАХ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SQ0107RP"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные передние Chery 7/Exeed - SP1202",
+      "article": "SP1202",
+      "catalog_id": "2675484c12a8:6",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:6"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой L Chery Tiggo 7 PRO - BRAVE  BRSP353",
+      "article": "BR.SP.3.53",
+      "catalog_id": "2675484c12a8:13",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:13"
+      ]
+     },
+     {
+      "name": "Наконечник рулевой R Chery Tiggo 7 PRO - BRAVE  BRSP354",
+      "article": "BR.SP.3.54",
+      "catalog_id": "2675484c12a8:14",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:14"
+      ]
+     },
+     {
+      "name": "Подшипник ступицы передней Tiggo 7/Exeed - MARSHALL  M8140015",
+      "article": "M8140015",
+      "catalog_id": "2675484c12a8:21",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:21"
+      ]
+     },
+     {
+      "name": "Сайлентблок задний переднего рычага Exeed LX - VTR SQ0107RP",
+      "article": "SQ0107RP",
+      "catalog_id": "2675484c12a8:24",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:24"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+     "expected_id": "38d39ae9a49c:24",
+     "mode": "auto",
+     "formulation": "замена колодки -> ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 2,
+     "expected": "замена рулевого наконечника",
+     "expected_id": "38d39ae9a49c:31",
+     "mode": "auto",
+     "formulation": "замена наконечник -> замена рулевого наконечника"
+    },
+    {
+     "line": 3,
+     "expected": "ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА",
+     "expected_id": "38d39ae9a49c:38",
+     "mode": "auto_if_part_matched",
+     "formulation": "замена подшимник -> ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА"
+    },
+    {
+     "line": 4,
+     "expected": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+     "expected_id": "38d39ae9a49c:34",
+     "mode": "auto",
+     "formulation": "замена сайлентблок на перед рычагах -> ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ"
+    }
+   ],
+   "notes": [],
+   "id": "206-v3"
+  },
+  {
+   "order": "207",
+   "variant": false,
+   "draft": {
+    "source_number": "207",
+    "source_contractor": null,
+    "model": "ВАЗ Granta",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (OF-102M)(FA-9598)",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "OF-102M",
+       "FA-9598"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Lada Granta - OF102M",
+      "article": "OF-102M",
+      "catalog_id": "2675484c12a8:38",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:38"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Lada Granta - FA9598",
+      "article": "FA-9598",
+      "catalog_id": "2675484c12a8:34",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:34"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "4",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "207"
+  },
+  {
+   "order": "208",
+   "variant": false,
+   "draft": {
+    "source_number": "208",
+    "source_contractor": null,
+    "model": "BELGEE X50",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена сайлентблок на перед рычагах (HAB-GES)+(GYAB-SX11B)",
+      "reason_name": "ЗАМЕНА САЙЛЕНТБЛОКА НА ПЕРЕДНИХ РЫЧАГАХ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "HAB-GES",
+       "GYAB-SX11B"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F2.56) (FC2887)(FA2517)5050",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F2.56",
+       "FC2887",
+       "FA2517"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Сайлентблок передний переднего рычага Coolray/x50 - Febest HABGES",
+      "article": "HAB-GES",
+      "catalog_id": "2675484c12a8:25",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:25"
+      ]
+     },
+     {
+      "name": "Сайлентблок задний переднего рычага Coolray/x50 - Febest GYABSX11B",
+      "article": "GYAB-SX11B",
+      "catalog_id": "2675484c12a8:23",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:23"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Coolray/x50 - ASIN FC2887",
+      "article": "FC2887",
+      "catalog_id": "2675484c12a8:44",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:44"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Coolray/x50 - ASIN FA2517",
+      "article": "FA2517",
+      "catalog_id": "2675484c12a8:32",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:32"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "6",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+     "expected_id": "38d39ae9a49c:34",
+     "mode": "auto",
+     "formulation": "замена сайлентблок на перед рычагах + -> ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "208"
+  },
+  {
+   "order": "208",
+   "variant": true,
+   "draft": {
+    "source_number": "208",
+    "source_contractor": null,
+    "model": "BELGEE X50",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена сайлентблок на перед рычагах (HAB-GES)+(GYAB-SX11B)",
+      "reason_name": "ЗАМЕНА САЙЛЕНТБЛОКА НА ПЕРЕДНИХ РЫЧАГАХ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F2.56) (FC2887)(FA2517)5050",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F2.56",
+       "FC2887",
+       "FA2517"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Coolray/x50 - ASIN FC2887",
+      "article": "FC2887",
+      "catalog_id": "2675484c12a8:44",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:44"
+      ]
+     },
+     {
+      "name": "Материал (FA2517)",
+      "article": "FA2517",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:31",
+       "2675484c12a8:32"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "6",
+      "unit": "л",
+      "source": "service_oil_answer:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ",
+     "expected_id": "38d39ae9a49c:34",
+     "mode": "auto",
+     "formulation": "замена сайлентблок на перед рычагах + -> ЗАМЕНА САЙЛЕНТБЛОКОВ НА ПЕР РЫЧАГАХ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "208-v2"
+  },
+  {
+   "order": "209",
+   "variant": false,
+   "draft": {
+    "source_number": "209",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена свеча зажигания (LDK7RAIU)",
+      "reason_name": "ЗАМЕНА СВЕЧИ ЗАЖИГАНИЯ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "LDK7RAIU"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Свеча зажигания Chery Tiggo 7pro/Exeed LX - TORCH\tLDK7RAIU",
+      "article": "LDK7RAIU",
+      "catalog_id": "2675484c12a8:26",
+      "quantity": "4",
+      "unit": "шт",
+      "source": "document; spark_rule_4",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:26"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ",
+     "expected_id": "38d39ae9a49c:35",
+     "mode": "auto",
+     "formulation": "замена свеча зажигания -> ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ"
+    }
+   ],
+   "notes": [],
+   "id": "209"
+  },
+  {
+   "order": "209",
+   "variant": true,
+   "draft": {
+    "source_number": "209",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена свеча зажигания (LDK7RAIU)",
+      "reason_name": "ЗАМЕНА СВЕЧИ ЗАЖИГАНИЯ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ",
+     "expected_id": "38d39ae9a49c:35",
+     "mode": "auto",
+     "formulation": "замена свеча зажигания -> ЗАМЕНА СВЕЧЕЙ ЗАЖИГАНИЯ"
+    }
+   ],
+   "notes": [],
+   "id": "209-v2"
+  },
+  {
+   "order": "210",
+   "variant": false,
+   "draft": {
+    "source_number": "210",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "печка шланг",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "Слесарные работы",
+     "expected_id": "38d39ae9a49c:52",
+     "mode": "auto",
+     "formulation": "печка шланг -> Слесарные работы"
+    }
+   ],
+   "notes": [],
+   "id": "210"
+  },
+  {
+   "order": "210",
+   "variant": true,
+   "draft": {
+    "source_number": "210",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "печка шланк",
+      "reason_name": "ЗАМЕНА ШЛАНГА ПЕЧКИ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "Слесарные работы",
+     "expected_id": "38d39ae9a49c:52",
+     "mode": "auto",
+     "formulation": "печка шланг -> Слесарные работы"
+    }
+   ],
+   "notes": [],
+   "id": "210-v2"
+  },
+  {
+   "order": "211",
+   "variant": false,
+   "draft": {
+    "source_number": "211",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (FA2966) (FC2853)(BR.F.2.56)",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "FA2966",
+       "FC2853",
+       "BR.F.2.56"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+      "article": "FA2966",
+      "catalog_id": "2675484c12a8:33",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:33"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+      "article": "FC2853",
+      "catalog_id": "2675484c12a8:45",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:45"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F.2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "6",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "211"
+  },
+  {
+   "order": "212",
+   "variant": false,
+   "draft": {
+    "source_number": "212",
+    "source_contractor": null,
+    "model": "BELGEE X50",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки зад (SP2655) 50",
+      "reason_name": "ЗАМЕНА ЗАДНИХ КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP2655"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки задние Geely Coolray (x50) - SANGSIN SP2655",
+      "article": "SP2655",
+      "catalog_id": "2675484c12a8:3",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:3"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т",
+     "expected_id": "38d39ae9a49c:15",
+     "mode": "auto",
+     "formulation": "замена колодки зад -> ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т"
+    }
+   ],
+   "notes": [],
+   "id": "212"
+  },
+  {
+   "order": "213",
+   "variant": false,
+   "draft": {
+    "source_number": "213",
+    "source_contractor": null,
+    "model": "ВАЗ Largus",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки перед",
+      "reason_name": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (OF-102M)(FA2416) LAR",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "OF-102M",
+       "FA2416"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Lada Granta - OF102M",
+      "article": "OF-102M",
+      "catalog_id": "2675484c12a8:38",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:38"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Lada Largus -  ASIN ASINFA2416",
+      "article": "FA2416",
+      "catalog_id": "2675484c12a8:35",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:35"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "4",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+     "expected_id": "38d39ae9a49c:24",
+     "mode": "auto",
+     "formulation": "замена колодки перед -> ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "213"
+  },
+  {
+   "order": "214",
+   "variant": false,
+   "draft": {
+    "source_number": "214",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена шаровая (PS3237)",
+      "reason_name": "ЗАМЕНА ШАРОВОЙ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "PS3237"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (FA2966) (FC2853)(BR.F.2.56)",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "FA2966",
+       "FC2853",
+       "BR.F.2.56"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Опора шаровая Geely Atlas PRO/x70 - Patron ps3237",
+      "article": "PS3237",
+      "catalog_id": "2675484c12a8:18",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:18"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+      "article": "FA2966",
+      "catalog_id": "2675484c12a8:33",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:33"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+      "article": "FC2853",
+      "catalog_id": "2675484c12a8:45",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:45"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F.2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "6",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+     "expected_id": "38d39ae9a49c:42",
+     "mode": "auto",
+     "formulation": "замена шаровая -> ЗАМЕНА ШАРОВОЙ ОПОРЫ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "214"
+  },
+  {
+   "order": "214",
+   "variant": true,
+   "draft": {
+    "source_number": "214",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена шаровая (PS3237)",
+      "reason_name": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "PS3237"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (FA2966) (FC2853) (BR.F.2.56)",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "FA2966",
+       "FC2853",
+       "BR.F.2.56"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Опора шаровая Geely Atlas PRO/x70 - Patron ps3237",
+      "article": "PS3237",
+      "catalog_id": "2675484c12a8:18",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:18"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+      "article": "FA2966",
+      "catalog_id": "2675484c12a8:33",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:33"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+      "article": "FC2853",
+      "catalog_id": "2675484c12a8:45",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:45"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F.2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "6",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+     "expected_id": "38d39ae9a49c:42",
+     "mode": "auto",
+     "formulation": "замена шаровая -> ЗАМЕНА ШАРОВОЙ ОПОРЫ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "214-v2"
+  },
+  {
+   "order": "215",
+   "variant": false,
+   "draft": {
+    "source_number": "215",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена масла датчик",
+      "reason_name": "ЗАМЕНА ДАТЧИКА МАСЛА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "РЕМОНТ ДВС",
+     "expected_id": "38d39ae9a49c:50",
+     "mode": "auto",
+     "formulation": "замена масла датчик -> РЕМОНТ ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "215"
+  },
+  {
+   "order": "216",
+   "variant": false,
+   "draft": {
+    "source_number": "216",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "216"
+  },
+  {
+   "order": "217",
+   "variant": false,
+   "draft": {
+    "source_number": "217",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена масла акпп (DFT425)(QF11B00093)",
+      "reason_name": "ЗАМЕНА МАСЛА АКПП",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "DFT425",
+       "QF11B00093"
+      ],
+      "performed": true
+     },
+     {
+      "name": "промывка мотор",
+      "reason_name": "ПРОМЫВКА МОТОРА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Материал (DFT425)",
+      "article": "DFT425",
+      "quantity": "1",
+      "source": "document; quantity_requires_review",
+      "source_work": 0
+     },
+     {
+      "name": "Фильтр масляный АКПП (грубой очистки) Chery/Exeed - QUATTRO FRENI QF11B00093",
+      "article": "QF11B00093",
+      "catalog_id": "2675484c12a8:39",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:39"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО АКПП",
+     "expected_id": "38d39ae9a49c:53",
+     "mode": "auto",
+     "formulation": "замена масла акпп -> ТО АКПП"
+    },
+    {
+     "line": 1,
+     "expected": "ПРОМЫВКА ДВИГАТЕЛЯ",
+     "expected_id": null,
+     "mode": "auto_if_in_catalog",
+     "formulation": "промывка мотор -> ПРОМЫВКА ДВИГАТЕЛЯ"
+    },
+    {
+     "line": 2,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "217"
+  },
+  {
+   "order": "218",
+   "variant": false,
+   "draft": {
+    "source_number": "218",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена мас насос",
+      "reason_name": "ЗАМЕНА МАСЛЯНОГО НАСОСА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "замена масла датчик",
+      "reason_name": "ЗАМЕНА ДАТЧИКА МАСЛА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "промивка матор",
+      "reason_name": "ПРОМЫВКА МОТОРА",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 3
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА МАСЛЯНОГО НАСОСА",
+     "expected_id": "38d39ae9a49c:19",
+     "mode": "confirm_first_time",
+     "formulation": "замена мас насос -> ЗАМЕНА МАСЛЯНОГО НАСОСА"
+    },
+    {
+     "line": 1,
+     "expected": "РЕМОНТ ДВС",
+     "expected_id": "38d39ae9a49c:50",
+     "mode": "auto",
+     "formulation": "замена масла датчик -> РЕМОНТ ДВС"
+    },
+    {
+     "line": 2,
+     "expected": "ПРОМЫВКА ДВИГАТЕЛЯ",
+     "expected_id": null,
+     "mode": "auto_if_in_catalog",
+     "formulation": "промывка мотор -> ПРОМЫВКА ДВИГАТЕЛЯ"
+    },
+    {
+     "line": 3,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "218"
+  },
+  {
+   "order": "219",
+   "variant": false,
+   "draft": {
+    "source_number": "219",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена мас насос",
+      "reason_name": "ЗАМЕНА МАСЛЯНОГО НАСОСА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА МАСЛЯНОГО НАСОСА",
+     "expected_id": "38d39ae9a49c:19",
+     "mode": "confirm_first_time",
+     "formulation": "замена мас насос -> ЗАМЕНА МАСЛЯНОГО НАСОСА"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "219"
+  },
+  {
+   "order": "220",
+   "variant": false,
+   "draft": {
+    "source_number": "220",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена масла акпп (DFT425)(QF11B00093)",
+      "reason_name": "ЗАМЕНА МАСЛА АКПП",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "DFT425",
+       "QF11B00093"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный тонкой очистки АКПП Chery/Exeed - DOUBLE FORCE\tDFT425CF",
+      "article": "DFT425",
+      "catalog_id": "2675484c12a8:40",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:40"
+      ]
+     },
+     {
+      "name": "Фильтр масляный АКПП (грубой очистки) Chery/Exeed - QUATTRO FRENI QF11B00093",
+      "article": "QF11B00093",
+      "catalog_id": "2675484c12a8:39",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:39"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО АКПП",
+     "expected_id": "38d39ae9a49c:53",
+     "mode": "auto",
+     "formulation": "замена масла акпп -> ТО АКПП"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "220"
+  },
+  {
+   "order": "221",
+   "variant": false,
+   "draft": {
+    "source_number": "221",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена трубка шайба",
+      "reason_name": "ЗАМЕНА ТРУБКИ ШАЙБЫ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "Слесарные работы",
+     "expected_id": "38d39ae9a49c:52",
+     "mode": "auto",
+     "formulation": "замена трубка шайба -> Слесарные работы"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "221"
+  },
+  {
+   "order": "222",
+   "variant": false,
+   "draft": {
+    "source_number": "222",
+    "source_contractor": null,
+    "model": "Belgee X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена грм (CT 1221 K1)",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "CT 1221 K1"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (FA2966) (FC2853)(BR.F.2.56)",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "FA2966",
+       "FC2853",
+       "BR.F.2.56"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Комплект ГРМ Geely Atlas PRO - CONTINENTAL\tCT1221K1",
+      "article": "CT 1221 K1",
+      "catalog_id": "2675484c12a8:8",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:8"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Geely Atlas - ASIN FA2966",
+      "article": "FA2966",
+      "catalog_id": "2675484c12a8:33",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:33"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Geely Atlas Pro - ASINFC2853",
+      "article": "FC2853",
+      "catalog_id": "2675484c12a8:45",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:45"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F.2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ГРМ",
+     "expected_id": "38d39ae9a49c:10",
+     "mode": "auto",
+     "formulation": "замена грм -> ЗАМЕНА ГРМ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "222"
+  },
+  {
+   "order": "223",
+   "variant": false,
+   "draft": {
+    "source_number": "223",
+    "source_contractor": null,
+    "model": "Belgee X50",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена масла акпп",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F2.56) (FC2887)(FA2517)5050",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F2.56",
+       "FC2887",
+       "FA2517"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Geely Atlas pro/Coolray(x50) (картридж) - BRAVE BRF256",
+      "article": "BR.F2.56",
+      "catalog_id": "2675484c12a8:37",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:37"
+      ]
+     },
+     {
+      "name": "Фильтр салонный Coolray/x50 - ASIN FC2887",
+      "article": "FC2887",
+      "catalog_id": "2675484c12a8:44",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:44"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Coolray/x50 - ASIN FA2517",
+      "article": "FA2517",
+      "catalog_id": "2675484c12a8:32",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:32"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "Работы по замене масла АКПП",
+     "expected_id": "38d39ae9a49c:48",
+     "mode": "auto",
+     "formulation": "замена масла акпп -> Работы по замене масла АКПП"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "223"
+  },
+  {
+   "order": "224",
+   "variant": false,
+   "draft": {
+    "source_number": "224",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена радиатор ваш",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА РАДИАТОРА",
+     "expected_id": "38d39ae9a49c:27",
+     "mode": "auto",
+     "formulation": "замена радиатор ваш -> ЗАМЕНА РАДИАТОРА"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "224"
+  },
+  {
+   "order": "225",
+   "variant": false,
+   "draft": {
+    "source_number": "225",
+    "source_contractor": null,
+    "model": "Chery (QQ)",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "то двс (BR.F.2.13)(BR.AF.1.87)(301001157AA)TNT",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "BR.AF.1.87",
+       "301001157AA"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery Arizzo 8 - BRAVE BRAF187",
+      "article": "BR.AF.1.87",
+      "catalog_id": "2675484c12a8:29",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:29"
+      ]
+     },
+     {
+      "name": "Материал (301001157AA)",
+      "article": "301001157AA",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:41",
+       "2675484c12a8:42"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "225"
+  },
+  {
+   "order": "226",
+   "variant": false,
+   "draft": {
+    "source_number": "226",
+    "source_contractor": null,
+    "model": "Chery Tiggo 4",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена лампа HB3 (N9005) X70",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "N9005"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена подшипник перед (HBS1093)",
+      "quantity": "2",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "HBS1093"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена штекер",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "quantity": "1",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Лампа HB3",
+      "article": "N9005",
+      "catalog_id": "2675484c12a8:11",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:11"
+      ]
+     },
+     {
+      "name": "Подшипник ступицы передней Tiggo 4 - BRING HBS1093",
+      "article": "HBS1093",
+      "catalog_id": "2675484c12a8:20",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:20"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ЛАМПОЧЕК В ФАРАХ",
+     "expected_id": "38d39ae9a49c:17",
+     "mode": "confirm_first_time",
+     "formulation": "замена лампа hb3 -> ЗАМЕНА ЛАМПОЧЕК В ФАРАХ"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА",
+     "expected_id": "38d39ae9a49c:38",
+     "mode": "auto_if_part_matched",
+     "formulation": "замена подшипник перед -> ЗАМЕНА СТУПИЧНОГО ПОДШИПНИКА"
+    },
+    {
+     "line": 2,
+     "expected": "Слесарные работы",
+     "expected_id": "38d39ae9a49c:52",
+     "mode": "auto",
+     "formulation": "замена штекер -> Слесарные работы"
+    },
+    {
+     "line": 3,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "226"
+  },
+  {
+   "order": "227",
+   "variant": false,
+   "draft": {
+    "source_number": "227",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro Max",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена шаровая (GIL06933)",
+      "reason_name": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "GIL06933"
+      ],
+      "performed": true
+     },
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Опора шаровая Exeed LX - Ganz GIL06933",
+      "article": "GIL06933",
+      "catalog_id": "2675484c12a8:16",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:16"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+     "expected_id": "38d39ae9a49c:42",
+     "mode": "auto",
+     "formulation": "замена шаровая -> ЗАМЕНА ШАРОВОЙ ОПОРЫ"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "227"
+  },
+  {
+   "order": "228",
+   "variant": false,
+   "draft": {
+    "source_number": "228",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "заклинило супрт",
+      "reason_name": "ЗАКЛИНИЛО СУППОРТ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "замена колодки (SP2545) зад",
+      "reason_name": "ЗАМЕНА ЗАДНИХ КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP2545"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена масла акпп (DFT425)(QF11B00093)",
+      "reason_name": "ЗАМЕНА МАСЛА АКПП",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "DFT425",
+       "QF11B00093"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена шаровой (C1524LR)",
+      "reason_name": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "C1524LR"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные задние Chery/exeed/Tenet - SANGSIN SP2545",
+      "article": "SP2545",
+      "catalog_id": "2675484c12a8:4",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:4"
+      ]
+     },
+     {
+      "name": "Фильтр масляный тонкой очистки АКПП Chery/Exeed - DOUBLE FORCE\tDFT425CF",
+      "article": "DFT425",
+      "catalog_id": "2675484c12a8:40",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:40"
+      ]
+     },
+     {
+      "name": "Фильтр масляный АКПП (грубой очистки) Chery/Exeed - QUATTRO FRENI QF11B00093",
+      "article": "QF11B00093",
+      "catalog_id": "2675484c12a8:39",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:39"
+      ]
+     },
+     {
+      "name": "Опора шаровая Exeed LX - LYNX C1524LR",
+      "article": "C1524LR",
+      "catalog_id": "2675484c12a8:17",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:17"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 4
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ОБСЛУЖИВАНИЕ СУПОРТОВ",
+     "expected_id": "38d39ae9a49c:46",
+     "mode": "auto",
+     "formulation": "заклинило супрт -> ОБСЛУЖИВАНИЕ СУПОРТОВ"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т",
+     "expected_id": "38d39ae9a49c:15",
+     "mode": "auto",
+     "formulation": "замена колодки зад -> ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т"
+    },
+    {
+     "line": 2,
+     "expected": "ТО АКПП",
+     "expected_id": "38d39ae9a49c:53",
+     "mode": "auto",
+     "formulation": "замена масла акпп -> ТО АКПП"
+    },
+    {
+     "line": 3,
+     "expected": "ЗАМЕНА ШАРОВОЙ ОПОРЫ",
+     "expected_id": "38d39ae9a49c:42",
+     "mode": "auto",
+     "formulation": "замена шаровая -> ЗАМЕНА ШАРОВОЙ ОПОРЫ"
+    },
+    {
+     "line": 4,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "228"
+  },
+  {
+   "order": "229",
+   "variant": false,
+   "draft": {
+    "source_number": "229",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки (SP1239)",
+      "reason_name": "ЗАМЕНА КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP1239"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена колодки (SP2279) X70",
+      "reason_name": "ЗАМЕНА КОЛОДОК",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP2279"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена лампа HB3 (N9005) X70",
+      "reason_name": "ЗАМЕНА ЛАМПЫ HB3",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "N9005"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные задние Geely Atlas PRO - SP1239",
+      "article": "SP1239",
+      "catalog_id": "2675484c12a8:5",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:5"
+      ]
+     },
+     {
+      "name": "Колодки тормозные передние Geely Atlas Pro -  SANGSIN SP2279",
+      "article": "SP2279",
+      "catalog_id": "2675484c12a8:7",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:7"
+      ]
+     },
+     {
+      "name": "Материал (N9005)",
+      "article": "N9005",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т",
+     "expected_id": "38d39ae9a49c:15",
+     "mode": "auto",
+     "formulation": "замена колодки -> ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т",
+     "expected_id": "38d39ae9a49c:24",
+     "mode": "auto",
+     "formulation": "замена колодки -> ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"
+    },
+    {
+     "line": 2,
+     "expected": "ЗАМЕНА ЛАМПОЧЕК В ФАРАХ",
+     "expected_id": "38d39ae9a49c:17",
+     "mode": "confirm_first_time",
+     "formulation": "замена лампа hb3 -> ЗАМЕНА ЛАМПОЧЕК В ФАРАХ"
+    }
+   ],
+   "notes": [],
+   "id": "229"
+  },
+  {
+   "order": "230",
+   "variant": false,
+   "draft": {
+    "source_number": "230",
+    "source_contractor": null,
+    "model": "BELGEE X70",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена стойки стабилизатора зад (GL4302S)",
+      "reason_name": "ЗАМЕНА ЗАДНЕЙ СТОЙКИ СТАБИЛИЗАТОРА",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА",
+     "expected_id": "38d39ae9a49c:37",
+     "mode": "auto",
+     "formulation": "замена стойки стабилизатора зад -> ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА"
+    }
+   ],
+   "notes": [],
+   "id": "230"
+  },
+  {
+   "order": "231",
+   "variant": false,
+   "draft": {
+    "source_number": "231",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil_answer:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "231"
+  },
+  {
+   "order": "231",
+   "variant": true,
+   "draft": {
+    "source_number": "231",
+    "source_contractor": null,
+    "model": "EXEED LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "Масло моторное Sintec Platinum 7000 SAE 5W-40"
+      ],
+      "part_codes_reviewed": true,
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil_answer:engine",
+      "source_work": 0
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "231-v2"
+  },
+  {
+   "order": "232",
+   "variant": false,
+   "draft": {
+    "source_number": "232",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена амортизатор (TAA2124L)",
+      "reason_name": "ЗАМЕНА АМОРТИЗАТОРА",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "TAA2124L"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена стойки стабилизатора зад (NL228)",
+      "reason_name": "ЗАМЕНА СТОЙКИ СТАБИЛИЗАТОРА ЗАДНЕЙ",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "NL228"
+      ],
+      "performed": true
+     },
+     {
+      "name": "опорни подшипник (518992)",
+      "reason_name": "ОПОРНЫЙ ПОДШИПНИК",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "518992"
+      ],
+      "performed": true
+     },
+     {
+      "name": "опорни чашко",
+      "reason_name": "ОПОРНАЯ ЧАШКА",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Амортизатор передний левый Exeed LX - TATSUMI TAA2124L",
+      "article": "TAA2124L",
+      "catalog_id": "2675484c12a8:1",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:1"
+      ]
+     },
+     {
+      "name": "Стойка стабилизатора зад Chery/Exeed -  НЕТ ИЗНОСА NL228",
+      "article": "NL228",
+      "catalog_id": "2675484c12a8:27",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:27"
+      ]
+     },
+     {
+      "name": "Подшипник опорный переднего амортизатора Chery/Exeed - GSP 518992",
+      "article": "518992",
+      "catalog_id": "2675484c12a8:19",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:19"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 4,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 4
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА   АМОРТИЗАТОРА    С/У",
+     "expected_id": "38d39ae9a49c:1",
+     "mode": "auto",
+     "formulation": "замена амортизатор -> ЗАМЕНА   АМОРТИЗАТОРА    С/У"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА",
+     "expected_id": "38d39ae9a49c:37",
+     "mode": "auto",
+     "formulation": "замена стойки стабилизатора зад -> ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА"
+    },
+    {
+     "line": 4,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "232"
+  },
+  {
+   "order": "233",
+   "variant": false,
+   "draft": {
+    "source_number": "233",
+    "source_contractor": null,
+    "model": "Exeed LX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "ТО ДВС (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "233"
+  },
+  {
+   "order": "234",
+   "variant": false,
+   "draft": {
+    "source_number": "234",
+    "source_contractor": null,
+    "model": "Chery Arrizo 8",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена масла акпп",
+      "reason_name": "ЗАМЕНА МАСЛА АКПП",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(BR.AF.1.87)(301001157AA)TNT",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "0.00",
+      "amount": "0.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "BR.AF.1.87",
+       "301001157AA"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery Arizzo 8 - BRAVE BRAF187",
+      "article": "BR.AF.1.87",
+      "catalog_id": "2675484c12a8:29",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:29"
+      ]
+     },
+     {
+      "name": "Материал (301001157AA)",
+      "article": "301001157AA",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:41",
+       "2675484c12a8:42"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "Работы по замене масла АКПП",
+     "expected_id": "38d39ae9a49c:48",
+     "mode": "auto",
+     "formulation": "замена масла акпп -> Работы по замене масла АКПП"
+    }
+   ],
+   "notes": [],
+   "id": "234"
+  },
+  {
+   "order": "235",
+   "variant": false,
+   "draft": {
+    "source_number": "235",
+    "source_contractor": null,
+    "model": "Chery Tiggo 7 Pro Max",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена электромагнитных клапанов (EL117)",
+      "reason_name": "ЗАМЕНА ЭЛЕКТРОМАГНИТНЫХ КЛАПАНОВ",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "EL117"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена стойки стабилизатора зад (NL228)",
+      "reason_name": "ЗАМЕНА СТОЙКИ СТАБИЛИЗАТОРА ЗАДНЕЙ",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "NL228"
+      ],
+      "performed": true
+     },
+     {
+      "name": "замена стойки стабилизатора (NL009)",
+      "reason_name": "ЗАМЕНА СТОЙКИ СТАБИЛИЗАТОРА",
+      "quantity": "2.00",
+      "price": "1000.00",
+      "amount": "2000.00",
+      "part_codes": [
+       "NL009"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (BR.F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR.F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Клапан изменения фаз Chery/Exeed - AMD EL117",
+      "article": "EL117",
+      "catalog_id": "2675484c12a8:2",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:2"
+      ]
+     },
+     {
+      "name": "Стойка стабилизатора зад Chery/Exeed -  НЕТ ИЗНОСА NL228",
+      "article": "NL228",
+      "catalog_id": "2675484c12a8:27",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:27"
+      ]
+     },
+     {
+      "name": "Стойка стабилизатора переднего Chery/Exeed - НЕТ ИЗНОСА NL009",
+      "article": "NL009",
+      "catalog_id": "2675484c12a8:28",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 2,
+      "candidates": [
+       "2675484c12a8:28"
+      ]
+     },
+     {
+      "name": "Фильтр масляный Chery/Exeed - BRAVE BRF213",
+      "article": "BR.F.2.13",
+      "catalog_id": "2675484c12a8:36",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:36"
+      ]
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 3,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 3
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА ЭЛКТРОМАГНИТНЫХ КЛАПАНОВ",
+     "expected_id": "38d39ae9a49c:43",
+     "mode": "auto",
+     "formulation": "замена электромагнитных клапанов -> ЗАМЕНА ЭЛКТРОМАГНИТНЫХ КЛАПАНОВ"
+    },
+    {
+     "line": 1,
+     "expected": "ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА",
+     "expected_id": "38d39ae9a49c:37",
+     "mode": "auto",
+     "formulation": "замена стойки стабилизатора зад -> ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА"
+    },
+    {
+     "line": 2,
+     "expected": "ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА",
+     "expected_id": "38d39ae9a49c:37",
+     "mode": "auto",
+     "formulation": "замена стойки стабилизатора -> ЗАМЕНА СТОЕК СТАБИЛИЗАТОРА"
+    },
+    {
+     "line": 3,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "235"
+  },
+  {
+   "order": "236",
+   "variant": false,
+   "draft": {
+    "source_number": "236",
+    "source_contractor": null,
+    "model": "CHERY TIGGO 7 PRO MAX",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена колодки (SP2545) зад",
+      "reason_name": "ЗАМЕНА КОЛОДОК ЗАД",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "SP2545"
+      ],
+      "performed": true
+     },
+     {
+      "name": "то двс (BR,F.2.13)(FA258)7777",
+      "reason_name": "ТО ДВС",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "part_codes": [
+       "BR,F.2.13",
+       "FA258"
+      ],
+      "performed": true
+     }
+    ],
+    "materials": [
+     {
+      "name": "Колодки тормозные задние Chery/exeed/Tenet - SANGSIN SP2545",
+      "article": "SP2545",
+      "catalog_id": "2675484c12a8:4",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 0,
+      "candidates": [
+       "2675484c12a8:4"
+      ]
+     },
+     {
+      "name": "Материал (BR,F.2.13)",
+      "article": "BR,F.2.13",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1",
+      "source_work": 1
+     },
+     {
+      "name": "Фильтр воздушный Chery/Exeed/Tenet - ASIN.FA2518",
+      "article": "FA258",
+      "catalog_id": "2675484c12a8:30",
+      "quantity": "1",
+      "unit": "шт",
+      "source": "document; default_quantity_1; confirmed_article",
+      "source_work": 1,
+      "candidates": [
+       "2675484c12a8:30"
+      ]
+     },
+     {
+      "name": "Масло моторное Sintec Platinum 7000 SAE 5W-40",
+      "quantity": "5",
+      "unit": "л",
+      "source": "service_oil:engine",
+      "source_work": 1
+     }
+    ]
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т",
+     "expected_id": "38d39ae9a49c:15",
+     "mode": "auto",
+     "formulation": "замена колодки зад -> ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т"
+    },
+    {
+     "line": 1,
+     "expected": "ТО ДВС",
+     "expected_id": "38d39ae9a49c:54",
+     "mode": "auto",
+     "formulation": "то двс -> ТО ДВС"
+    }
+   ],
+   "notes": [],
+   "id": "236"
+  },
+  {
+   "order": "237",
+   "variant": false,
+   "draft": {
+    "source_number": "237",
+    "source_contractor": null,
+    "model": "BELGEE X50",
+    "ocr_engine": "fixture",
+    "works": [
+     {
+      "name": "замена радиатор x50",
+      "reason_name": "ЗАМЕНА РАДИАТОРА X50",
+      "quantity": "1.00",
+      "price": "1000.00",
+      "amount": "1000.00",
+      "performed": true
+     }
+    ],
+    "materials": []
+   },
+   "gold": [
+    {
+     "line": 0,
+     "expected": "ЗАМЕНА РАДИАТОРА",
+     "expected_id": "38d39ae9a49c:27",
+     "mode": "auto",
+     "formulation": "замена радиатор -> ЗАМЕНА РАДИАТОРА"
+    }
+   ],
+   "notes": [],
+   "id": "237"
+  }
+ ]
+}

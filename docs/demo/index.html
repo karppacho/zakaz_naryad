@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Заказ-наряд · Демо проверки заказа</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tool" viewBox="0 0 24 24">
+      <path d="M14.4 3.1a5.7 5.7 0 0 0-3.8 7.3l-7.5 7.5a2.1 2.1 0 0 0 3 3l7.5-7.5a5.7 5.7 0 0 0 7.3-7.5l-3.8 3.8-2.8-.9-.9-2.8 3.7-3.7z"/>
+    </symbol>
+    <symbol id="reload" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3.3 10a9 9 0 1 1 2 8.2"/>
+    </symbol>
+    <symbol id="paper" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/>
+    </symbol>
+    <symbol id="send" viewBox="0 0 24 24">
+      <path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M21.87 4.31c.11-1.11-.48-1.36-1.32-1.05L2.41 10.19c-1.17.44-1.14 1.12-.13 1.43l4.68 1.45L17.82 6.3c.46-.29.89-.13.53.19L9.56 14.4l-.35 4.79c.48 0 .69-.21.96-.47l2.27-2.2 4.71 3.48c.87.48 1.49.22 1.71-.81Z"/>
+    </symbol>
+    <symbol id="robot" viewBox="0 0 24 24">
+      <rect x="4" y="7" width="16" height="13" rx="4"/>
+      <path d="M12 7V3h-2M2 12v3m20-3v3M9 12v2m6-2v2"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="read" viewBox="0 0 24 24"><path d="m2 12 4.5 4.5L16 7m-5 8 1.5 1.5L22 7"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5.5" rx="8" ry="3.5"/>
+      <path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/>
+    </symbol>
+    <symbol id="gauge" viewBox="0 0 24 24">
+      <path d="M4.6 19a10 10 0 1 1 14.8 0zM12 15l4-6M5 11h1m6-6v1m6 5h1"/>
+    </symbol>
+    <symbol id="pen" viewBox="0 0 24 24">
+      <path d="m3 21 5-1 13-13a1.5 1.5 0 0 0 0-2l-2-2a1.5 1.5 0 0 0-2 0L4 16ZM14 6l4 4"/>
+    </symbol>
+    <symbol id="alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap top">
+      <div class="brand">
+        <span class="mark"><svg aria-hidden="true"><use href="#tool"/></svg></span>
+        Заказ-наряд <span class="demo">Демо</span>
+      </div>
+      <button class="reset" id="reset" aria-label="Начать заново"><svg aria-hidden="true"><use href="#reload"/></svg><span>Начать заново</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Проверка заказа</h1>
+      <ol class="steps" aria-label="Этапы обработки">
+        <li class="complete"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>Распознавание</li>
+        <li id="review" aria-current="step"><span>2</span>Уточнение</li>
+        <li id="confirm"><span>3</span>Подтверждение</li>
+      </ol>
+    </div>
+
+    <noscript>Для интерактивного примера включите JavaScript в браузере.</noscript>
+    <div class="workspace">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <div class="panel-head">
+          <h2 id="chat-title"><span class="telegram"><svg aria-hidden="true"><use href="#plane"/></svg></span>Telegram</h2>
+          <span class="subtle">Чат с ботом</span>
+        </div>
+
+        <div class="messages">
+          <div class="photo">
+            <div class="desk">
+              <article class="sheet" aria-label="Фото вымышленного документа">
+                <div class="sheet-title"><strong>Заказ-наряд № 001</strong><time datetime="2026-06-15">15.06.2026</time></div>
+                <div class="details">Kia Rio &nbsp; / &nbsp; А001АА00 &nbsp; / &nbsp; 48 200 км</div>
+                <table>
+                  <thead><tr><th>Наименование работ</th><th>Кол.</th><th>Сумма, ₽</th></tr></thead>
+                  <tbody>
+                    <tr><td>ТО ДВС</td><td>1</td><td>1 500</td></tr>
+                    <tr><td>Замена воздушного фильтра<br>(AF-001)</td><td>1</td><td>500</td></tr>
+                  </tbody>
+                  <tfoot><tr><th colspan="2">Итого за работы</th><td>2 000</td></tr></tfoot>
+                </table>
+              </article>
+            </div>
+            <div class="stamp">10:24 <svg aria-hidden="true"><use href="#read"/></svg></div>
+          </div>
+
+          <div class="conversation">
+            <div class="incoming" id="question" tabindex="-1">
+              <span class="avatar"><svg aria-hidden="true"><use href="#robot"/></svg></span>
+              <div class="bubble">
+                <strong class="sender">Бот</strong>
+                <p>Сколько литров масла залили?</p>
+                <div class="subtitle">Моторное масло 5W-30</div>
+                <div class="choices" id="choices" role="group" aria-label="Объём масла">
+                  <button data-volume="4">4 л</button>
+                  <button data-volume="4.5">4,5 л</button>
+                  <button data-volume="5">5 л</button>
+                  <button id="other" aria-controls="custom" aria-expanded="false">Другой</button>
+                </div>
+                <form id="custom" hidden novalidate>
+                  <label for="amount">Объём в литрах</label>
+                  <div class="entry">
+                    <input type="text" inputmode="decimal" id="amount" maxlength="16" placeholder="Например, 4,2" aria-describedby="error" autocomplete="off">
+                    <button aria-label="Ответить"><svg aria-hidden="true"><use href="#send"/></svg></button>
+                  </div>
+                  <p id="error" role="alert"></p>
+                </form>
+              </div>
+            </div>
+            <div id="reply" hidden>
+              <strong id="answer"></strong>
+              <span>10:25 <svg aria-hidden="true"><use href="#read"/></svg></span>
+            </div>
+            <div class="incoming" id="response" hidden>
+              <span class="avatar"><svg aria-hidden="true"><use href="#robot"/></svg></span>
+              <div class="bubble"><p id="result"></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel draft" id="draft" aria-labelledby="draft-title">
+        <div class="panel-head">
+          <h2 id="draft-title" tabindex="-1"><svg aria-hidden="true"><use href="#paper"/></svg>Черновик для 1С</h2>
+          <span id="status" role="status">1 уточнение</span>
+        </div>
+        <div class="order">
+          <div class="vehicle">
+            <svg class="car" viewBox="0 0 118 54" aria-hidden="true">
+              <path d="M9 37 7 28l3-6 10-1L39 9l21-1 12 3 15 11 19 5 5 5 1 8-7 2H12z" fill="#ccdeff"/>
+              <path d="m26 22 15-10 18-1 12 3 11 9H26Z" fill="#fff"/>
+              <path d="M99 35h13v5l-8 3H11l-4-3v-6h10m20 1h42" fill="#9dc0ff"/>
+              <path d="M17 42H9l-3-4v-4h2l-1-8 3-4 10-1 17-11c3-2 23-3 32 0 6 2 12 8 19 12l17 4q6 2 6 9h2l-1 5-5 2h-6M37 42h44M25 22l16-10q19-3 28 1l14 10zM53 11l1 11m0 4 1 12m3-11h4m-24 0h4m-4 11h41m22-9 4 4h6M8 27h8l-1 4H8" stroke="#2861bf" stroke-width="1.7"/>
+              <g fill="#244984" stroke="#244984">
+                <circle cx="27" cy="41" r="9"/><circle cx="91" cy="41" r="9"/>
+              </g>
+              <g fill="white" stroke="#ccdeff" stroke-width="3">
+                <circle cx="27" cy="41" r="4"/><circle cx="91" cy="41" r="4"/>
+              </g>
+            </svg>
+            <div class="vehicle-info">
+              <div class="model"><strong>Kia Rio</strong><span class="plate">А001АА<span>00</span></span></div>
+              <div class="vehicle-meta">
+                <span><svg aria-hidden="true"><use href="#gauge"/></svg>48 200 км</span>
+                <span><svg aria-hidden="true"><use href="#database"/></svg>База Alpha</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="rows" aria-labelledby="work">
+            <h3 id="work">Работы</h3>
+            <div class="line"><span>ТО ДВС</span><strong>1 500 ₽</strong></div>
+            <div class="line"><span>Замена воздушного фильтра</span><strong>500 ₽</strong></div>
+            <div class="line total"><span>Итого за работы</span><strong>2 000 ₽</strong></div>
+          </section>
+
+          <section class="rows" aria-labelledby="parts">
+            <h3 id="parts">Материалы</h3>
+            <div class="line"><span>Воздушный фильтр <small>AF-001</small></span><strong>1 шт.</strong></div>
+            <div class="line oil" id="oil">
+              <span>Моторное масло 5W-30</span>
+              <button id="edit" aria-label="Уточнить объём масла"><svg aria-hidden="true"><use href="#alert"/></svg><span id="litres">Уточнить объём</span></button>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button id="submit" disabled><svg aria-hidden="true"><use href="#send"/></svg>Передать в 1С</button>
+            <div class="finished" tabindex="-1" id="done" hidden><svg aria-hidden="true"><use href="#tick"/></svg>Черновик подтверждён</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer><svg aria-hidden="true"><use href="#shield"/></svg><span>Все данные вымышлены. Демо работает без отправки сообщений и записи в 1С.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --locked --all-extras --python 3.12
+      - name: Lint and run the offline suite
+        run: |
+          uv run --no-sync ruff check src migrations tools tests
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem tests -File -Filter 'test_*.py' | Sort-Object Name)
+          $group = for ($i = ${{ matrix.shard }}; $i -lt $files.Count; $i += 4) {
+            $files[$i].FullName
+          }
+          uv run --no-sync python -m pytest -n 3 --dist loadfile -q --tb=short @group
+      - name: Build a clean Windows kit
+        if: matrix.shard == 0
+        run: uv run --no-sync python tools/build_local_bot_test.py
+
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check packaging, POSIX permissions and the sample order
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --locked --extra dev --python 3.12
+          uv run --no-sync zakaz parse examples/order_001.txt --output /tmp/draft.json
+          uv run --no-sync python -m pytest -q tests/test_setup.py tests/test_local_bot_package.py tests/test_service.py::test_unsafe_input_and_filename tests/test_public_demo.py -k 'not test_offline_demo'
+
+  pages:
+    needs: example
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/demo
+      - id: deployment
+        uses: actions/deploy-pages@v4

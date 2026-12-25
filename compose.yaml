@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: zakaz
+      POSTGRES_USER: zakaz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U zakaz -d zakaz"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  bot:
+    build: .
+    env_file: ${ZAKAZ_ENV_FILE:-.env}
+    environment:
+      ZAKAZ_DATABASE_URL: ${ZAKAZ_DATABASE_URL_DOCKER:?Set ZAKAZ_DATABASE_URL_DOCKER in .env}
+      ZAKAZ_STORAGE_DIR: /app/data/files
+      ZAKAZ_CATALOG_PATH: /app/data/catalog.json
+      ZAKAZ_HISTORY_PATH: /app/data/history.json
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  postgres_data:
+  app_data:

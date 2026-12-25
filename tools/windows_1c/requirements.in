@@ -1,0 +1,2 @@
+# Browser-only helper; no Telegram bot or production integration dependencies.
+playwright==1.62.0

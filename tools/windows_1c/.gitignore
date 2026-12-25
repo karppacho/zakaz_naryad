@@ -1,0 +1,8 @@
+.private/
+.tools/
+.cache/
+.venv/
+reports/
+.bot-venv/
+.bot-source/
+.env.bot-local

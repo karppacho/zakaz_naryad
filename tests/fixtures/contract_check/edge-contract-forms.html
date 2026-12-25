@@ -1,0 +1,621 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+    .gridLine { display: flex }
+    .gridBox { min-width: 90px; padding: 2px }
+    section { margin: 6px }
+    textarea { width: 900px; height: 160px }
+</style>
+<main id="mainSurface" class="fullSize IWeb">
+<nav id="themesCellLimiter">
+    <button onclick="menu('Статусы', 'statuses')">Автопарк</button>
+    <button onclick="driverMenu()">Водители</button>
+</nav>
+<section id="functions"></section>
+<section id="openedCell" class="openedHor panelsBorder">
+    <button id="openedCell_cmd_HOME" class="openedItem openedHome"><span class="openedHomeTitle">Начальная страница</span></button>
+    <span id="openedCell_cont"></span>
+</section>
+<!-- order form -->
+<section id="page12"><div id="view"></div></section>
+<section id="fixture-status-popup"></section>
+</main>
+<script>
+    const direct = window.fixtureDirectConfig || null;
+    const reportTitle = direct?.reportTitle || "Текстовый документ";
+    const driverLayout = direct?.driverLayout;
+    const debtGroup = "Работа с задолженностью";
+    const driverHeaders = ["Код", driverLayout === "grouped" ? "Ф. И. О." : "Наименование", "Условия работы", "Комментарий",
+        ["qualified", "short"].includes(driverLayout) ? debtGroup + ".Комментарий" : "Комментарий"];
+    const drivers = [
+        ["TEST01", "Водитель Синтетический Первый", "Аренда", "Обычная заметка 1", "Долг: тест 1"],
+        ["TEST02", "Водитель Синтетический Второй", "Выкуп", "Обычная заметка 2", "Долг: тест 2"],
+    ];
+    const kind = location.pathname.split("/")[1];
+    const firstDriver = direct ? `Водитель ${kind} Первый` : "Петров Петр";
+    const statusColumns = ["Гос. номер", "Подразделение", "Статус", "Водитель"];
+    const statuses = [
+        ["А123ВС799", "Подразделение А", "На линии", firstDriver],
+        ["В222АА799", "Подразделение Б", "На линии", "Васильев Василий"],
+        ["В333АА799", "Подразделение В", "На линии", "Тест С"],
+    ];
+    const contractColumns = [
+        "Номер", "Дата", "Статус", "ТС", "Водитель", "Начало действия", "Окончание действия",
+    ];
+    const contracts = [
+        ["03-12-504", "01.01.2020 10:11:12", "Действующий", "А123ВС799",
+            firstDriver, "01.01.2020", direct ? "08.12.2040" : "03.12.2020"],
+    ];
+    if (direct) {
+        for (let i = 1; i <= 31; i++) {
+            contracts.push([
+                `History-${i}`, "03.12.2020 10:11:12", "Действующий", statuses[i % 3][0],
+                `Водитель ${kind} Архивный`, "01.01.2020", "03.12.2020",
+            ]);
+        }
+    }
+    const contractLastWindow = location.hash.startsWith('#native-contract-last-window');
+    const contractWithoutHighlight = contractLastWindow || location.hash === '#native-contract-no-highlight';
+    const contractIgnoresEnter = location.hash === '#native-contract-no-submit';
+    const contractRequiresBrowserEnter = location.hash === '#native-contract-last-window-browser-enter';
+    const contractFallback = location.hash === '#contract-journal-fallback';
+    if (contractLastWindow) {
+        for (let i = 1; i <= 25; i++) contracts.push([`Other-${i}`, ...contracts[0].slice(1)]);
+    } else if (contractFallback) {
+        const [date, status, , , start, end] = contracts[0].slice(1);
+        contracts.push(["03-12-822", date, status, "В222АА799", "Васильев Василий", start, end]);
+        for (let i = 1; i <= 69; i++) {
+            contracts.push([`Fallback-${i}`, date, status, "В111ВВ799", "Другая запись", start, end]);
+        }
+    } else if (contractWithoutHighlight) {
+        contracts.push(["03-12-820", ...contracts[0].slice(1)]);
+    }
+    window.fixtureContractEvents = [];
+    window.fixtureContractOpens = [];
+    let contractInputAt = 0;
+    let contractPage = 2;
+    const titles = { statuses: "Статусы ТС: Автомобили", contracts: "Договоры" };
+    const prefixes = { statuses: "form12", contracts: "form24", drivers: "form36" };
+    const view = document.getElementById("view");
+    const functions = document.getElementById("functions");
+    const opened = document.getElementById("openedCell_cont");
+    const order = document.getElementById("page7");
+    const listPage = document.getElementById("page12");
+    const screens = {
+        home: 1, order: 2, statuses: 3, contracts: 4, report: 5, card: 6, drivers: 80
+    };
+    const counters = { search: "", statusPage: 0, pageTurns: 0, checkedAll: 0, cards: 0, saved: 0,
+        exports: [], cancellations: 0, documentReads: 0, reportTitles: [], reportAutofocus: [], trustedReportInput: 0,
+        statusRefocused: false, journalWindows: [] };
+    let active = "statuses";
+    const staleStatus = location.hash === '#native-stale-status';
+    const dropdownStatus = location.hash === '#native-dropdown';
+    const nativeStatus = staleStatus || dropdownStatus || location.hash === '#native-status';
+    let divisionSelected = !staleStatus;
+    let statusSelected = staleStatus || dropdownStatus;
+    let statusCommitted = !staleStatus && !dropdownStatus;
+    window.statusFilterEvents = [];
+    const statusValueId = prefixes.statuses + "_ПользовательскиеНастройкиЭлемент1Значение_i0";
+    let statusValue = !nativeStatus || staleStatus ? "На линии" : "";
+    const statusEvents = [];
+    window.fixtureStatusEvents = statusEvents;
+    if (nativeStatus) {
+        for (const type of ["pointerdown", "click", "focusin", "focusout", "keydown", "beforeinput", "input", "change"]) {
+            document.addEventListener(type, event => {
+                const target = event.target.id === statusValueId ? "status_value"
+                    : event.target.matches(".eddText") ? "popup_option"
+                    : event.target.id === "fixture-manual-input" ? "manual_input" : "other";
+                if (target !== "other") statusEvents.push([type, target, event.isTrusted]);
+            }, true);
+        }
+    }
+    function title(value) {
+        return '<h1 class="toplineBoxTitle" id="VW_page12headerTopLine_title" title="' + value + '">' + value + '</h1>';
+    }
+    window.closedTools = [];
+    function selectScreen(key, name, activate) {
+        const id = key === 'home' ? 'openedCell_cmd_HOME' :
+            'openedCell_cmd_00000000-0000-0000-0000-' + String(screens[key]).padStart(12, '0');
+        let tab = document.getElementById(id);
+        if (!tab) {
+            const caller = document.querySelector('#openedCell .openedItem.select');
+            tab = document.createElement('button');
+            tab.id = id;
+            tab.className = 'openedItem dots';
+            const label = document.createElement('span');
+            label.className = 'openedItemTitle dots';
+            label.textContent = name;
+            tab.append(label);
+            if (['statuses', 'contracts', 'drivers', 'report'].includes(key)) {
+                const cross = document.createElement('span');
+                cross.className = 'ico iHoverRound openedClose';
+                cross.style.cssText = "display:inline-block;width:12px;height:12px";
+                cross.title = 'Закрыть';
+                cross.onclick = event => {
+                    event.stopPropagation();
+                    window.closedTools.push(key);
+                    if (window.refuseToolClose) return;
+                    tab.remove();
+                    if (window.onToolClose) window.onToolClose(caller);
+                    else if (key === 'report' && direct?.focusedReport === "copy") setTimeout(() => caller.click(), 180);
+                    else caller.click();
+                };
+                tab.append(cross);
+            }
+            opened.append(tab);
+        }
+        if (key !== 'home') tab.title = name;
+        tab.onclick = activate;
+        for (const element of document.querySelectorAll('#openedCell .openedItem')) {
+            element.classList.toggle('select', element === tab);
+        }
+        document.getElementById('mainSurface').classList.toggle('toplineHomeHide', key === 'home');
+        if (order) order.hidden = key !== 'order';
+        listPage.hidden = key === 'order';
+        functions.replaceChildren();
+        active = key;
+    }
+    function showHome() {
+        selectScreen('home', 'Начальная страница', showHome);
+        view.replaceChildren();
+    }
+    function showOrder() {
+        selectScreen('order', order.querySelector('h1').title, showOrder);
+    }
+    function menu(label, name) {
+        functions.innerHTML = '<div class="functionItem"><button class="functionItemBox" ' +
+            'onclick="openList(\'' + name + '\')">' + label + '</button></div>';
+    }
+    function driverMenu() {
+        menu('Договоры', 'contracts');
+        if (driverLayout) {
+            functions.insertAdjacentHTML("beforeend", '<div class="functionItem">' +
+                '<button class="functionItemBox" onclick="openDriverList()">Водители</button></div>');
+        }
+    }
+    function openDriverList() {
+        const driverTitle = direct.driverTitle || 'Водители';
+        selectScreen('drivers', driverTitle, openDriverList);
+        const prefix = prefixes.drivers;
+        const search = driverLayout === "filter" ? "Существующий отбор" : "";
+        view.innerHTML = title(driverTitle) +
+            '<input id="' + prefix + '_ФормаКоманднаяПанельСписокСтрокаПоиска_i0" value="' + search + '">' +
+            grid(prefix + '_Список', driverHeaders, drivers, "", "",
+                driverLayout === "short" ? 3 : driverLayout === "qualified" ? 2 : null) +
+            '<button id="' + prefix + '_allActionsФормаКоманднаяПанель" class="press pressCommand pressMore"' +
+            ' onclick="actions()">Ещё</button>';
+        if (driverLayout === "grouped") {
+            view.querySelector(".gridHead").insertAdjacentHTML("afterbegin", '<div class="gridLine">' +
+                '<div class="gridBox" style="visibility:hidden" aria-colspan="4" colindex="0"></div>' +
+                '<div class="gridBox" aria-colspan="1" colindex="4">' + debtGroup + '</div></div>');
+        }
+    }
+    function line(values, handler = "", search = "", index = null) {
+        const row = index === null ? "" : `role="row" aria-rowindex="${index}"`;
+        const cellRole = index === null ? "" : (index === 1 ? 'role="columnheader"' : 'role="gridcell"');
+        return '<div class="gridLine" ' + row + ' ' + handler + '>' + values.map((value, i) => {
+            const cell = i === 0 && value === search
+                ? '<div class="gridBoxText"><b><span>' + value + '</span></b></div>'
+                : value;
+            return '<div class="gridBox" ' + cellRole + ' colindex="' + i + '">' + cell + '</div>';
+        }).join("") + '</div>';
+    }
+    function grid(id, columns, rows, handler = "", search = "", total = null) {
+        const aria = total === null ? "" : `role="grid" aria-rowcount="${total + 1}"`;
+        return '<div id="' + id + '" class="grid" ' + aria + '><div class="gridHead">' +
+            line(columns, "", "", total === null ? null : 1) +
+            '</div><div class="gridBody">' + (rows.length
+                ? rows.map((row, i) => line(row, handler, search, total === null ? null : i + 2)).join("")
+                : '<div class="gridLineEmpty" style="min-height: 1px"></div>') +
+            '</div></div>';
+    }
+    function filters(prefix) {
+        function filter(index, name, value, checked) {
+            const id = prefix + "_ПользовательскиеНастройкиЭлемент" + index;
+            const combo = nativeStatus && index === 1
+                ? ' role="combobox" aria-controls="fixture-status-popup" aria-expanded="false" onkeydown="statusKey(event)"'
+                : '';
+            return '<label id="' + id + 'Использование#title_text">' + name + ':</label>' +
+                '<button id="' + id + 'Использование" class="check ' + (checked ? 'select' : '') +
+                '" onclick="toggleFilter(' + index + ')">Фильтр</button>' +
+                '<input id="' + id + 'Значение_i0" value="' + value + '"' + combo + '>' +
+                (dropdownStatus && index === 1
+                    ? '<button id="' + id + 'Значение_DLB" onclick="showStatusOptions()">Выбрать</button>' : '');
+        }
+        return filter(0, "Подразделение", "Подразделение А", divisionSelected) +
+            filter(1, "Статус", statusValue, statusSelected) +
+            (nativeStatus ? '<input id="fixture-manual-input" aria-label="Ручной тестовый ввод">' : '');
+    }
+    function statusKey(event) {
+        if (dropdownStatus || event.key !== "End" || document.activeElement !== event.target) return;
+        showStatusOptions();
+    }
+    function showStatusOptions() {
+        const input = document.getElementById(statusValueId);
+        const popup = document.getElementById("fixture-status-popup");
+        const option = '<button class="eddText" onclick="chooseStatus()">На линии</button>';
+        popup.innerHTML = dropdownStatus
+            ? '<div id="editDropDown"><ol class="eddList"><li listindex="0">' + option + '</li></ol></div>' +
+                '<button class="eddText" onclick="window.statusFilterEvents.push(\'wrong option\')">На линии</button>'
+            : option;
+        input.setAttribute('aria-expanded', 'true');
+        if (dropdownStatus) window.statusFilterEvents.push("dropdown");
+    }
+    function chooseStatus() {
+        const input = document.getElementById(statusValueId);
+        if (dropdownStatus) {
+            input.setAttribute('aria-expanded', 'false');
+            document.getElementById("fixture-status-popup").replaceChildren();
+            setTimeout(() => {
+                statusCommitted = true;
+                statusValue = input.value = "На линии";
+                window.statusFilterEvents.push("selected");
+            }, 200);
+            return;
+        }
+        statusValue = input.value = "На линии";
+        input.setAttribute('aria-expanded', 'false');
+        document.getElementById("fixture-status-popup").replaceChildren();
+        statusCommitted = true;
+        if (staleStatus) openList("statuses");
+    }
+    function toggleFilter(index) {
+        if (index === 0) divisionSelected = !divisionSelected;
+        if (index === 1) {
+            statusSelected = !statusSelected;
+            if (dropdownStatus) window.statusFilterEvents.push(
+                statusSelected ? (statusCommitted ? "enabled" : "premature enable") : "disabled"
+            );
+        }
+        openList("statuses");
+    }
+    function changePage(page) {
+        counters.statusPage = page;
+        counters.pageTurns++;
+        openList("statuses");
+    }
+    function navigator(id, first, last, handler = "changePage", next = 1, final = 1) {
+        return '<div id="vertButtonScroll_' + id + '">' +
+            '<button title="В начало" class="turn turnUp turnStart ' + (first ? 'disabled' : 'active') +
+            '" onclick="' + handler + '(0)">Начало</button>' +
+            '<button title="Следующая страница" class="turn turnDown ' + (last ? 'disabled' : 'active') +
+            '" onclick="' + handler + '(' + next + ')">Дальше</button>' +
+            '<button title="В конец" class="' + (last ? 'disabled' : 'active') +
+            '" onclick="' + handler + '(' + final + ')">Конец</button></div>';
+    }
+    function contractInput(event) {
+        contractInputAt = performance.now();
+        window.fixtureContractEvents.push(["input", event.isTrusted, document.activeElement === event.target]);
+    }
+    function contractSubmit(event) {
+        if (event.key !== "Enter") return;
+        const accepted = !contractIgnoresEnter && (!contractRequiresBrowserEnter || event.isTrusted)
+            && (!contractFallback || !event.target.value)
+            && document.activeElement === event.target
+            && performance.now() - contractInputAt >= 700;
+        window.fixtureContractEvents.push(["Enter", event.isTrusted, accepted]);
+        if (!accepted) return;
+        counters.search = event.target.value;
+        openList("contracts");
+    }
+    function moveContractPage(page) {
+        contractPage = page;
+        counters.pageTurns++;
+        openList("contracts");
+    }
+    function openList(name) {
+        selectScreen(name, titles[name], () => openList(name));
+        const prefix = prefixes[name], id = prefix + "_Список";
+        const statusList = name === "statuses";
+        const searchValue = direct?.failure === (statusList ? "status_search" : "journal_search")
+            ? "Ручной поиск" : counters.search;
+        const input = '<input id="' + prefix + '_ФормаКоманднаяПанельСписокСтрокаПоиска_i0" value="' +
+            searchValue + '" oninput="contractInput(event)" onkeydown="contractSubmit(event)">';
+        const lineFlag = direct ? `<label id="${prefix}_ПользовательскиеНастройкиЭлемент2Использование#title_text">На линии:</label>
+            <button id="${prefix}_ПользовательскиеНастройкиЭлемент2Использование" class="check">Фильтр</button>
+            <input id="${prefix}_ПользовательскиеНастройкиЭлемент2Значение_i0" value="">` : "";
+        const controls = statusList ? filters(prefix) + lineFlag + (direct ? input : "") : input;
+        const lastContractWindow = !statusList && contractLastWindow && !counters.search;
+        const contractStart = contractPage * 23 + (window.fixtureBreakContractSeam && contractPage === 1 ? 2 : 0);
+        const finalPage = Math.max(0, Math.ceil((contracts.length - 25) / 23));
+        let rows = statusList
+            ? (statusCommitted ? statuses.slice(counters.statusPage, counters.statusPage + 2) : [])
+            : contractFallback ? contracts.slice(contractStart, contractStart + 25)
+            : (lastContractWindow ? contracts.slice(1) : contracts.filter(row => row[0].includes(counters.search)));
+        let total = null;
+        if (direct && !statusList) {
+            rows = contracts.slice(direct.journalOffset, direct.journalOffset + 25);
+            if (direct.journalCount !== "missing") total = contracts.length;
+            if (direct.journalCount === "window") total = rows.length;
+            if (direct.journalCount === "changed" && counters.exports.includes(name)) total++;
+            if (direct.failure === "changed_window" && counters.exports.includes(name)) {
+                rows = rows.map((row, i) => i === 9 ? row.map((value, j) => j === 4 ? "Другой водитель" : value) : row);
+            }
+        }
+        const foreignFilter = !statusList && direct?.failure === "journal_filter"
+            ? `<div id="${prefix}_СписокСостояниеПросмотра" hidden><span class="trainItem">Дата</span></div>` : "";
+        view.innerHTML = title(titles[name]) + controls + foreignFilter +
+            grid(id, statusList ? statusColumns : contractColumns, rows,
+                statusList ? "" : 'ondblclick="openCard(this)"',
+                statusList || contractWithoutHighlight ? "" : counters.search, total) +
+            (!statusList && direct ? navigator(id, direct.journalOffset === 0, direct.journalOffset + rows.length === contracts.length)
+                : !statusList && contractFallback
+                ? navigator(id, contractPage === 0, contractPage === finalPage, 'moveContractPage', contractPage + 1, finalPage) :
+                navigator(id, statusList ? counters.statusPage === 0 : !lastContractWindow,
+                    !statusList || counters.statusPage === 1)) +
+            '<button id="' + prefix + '_allActionsФормаКоманднаяПанель" ' +
+            (direct ? 'class="press pressCommand pressMore" ' : '') + 'onclick="actions()">Ещё</button>';
+        if (direct && !statusList) {
+            const journal = document.getElementById(id);
+            const first = journal.querySelector(".gridBody > .gridLine");
+            counters.journalWindows.push([first.firstElementChild.textContent, rows.length,
+                journal.getAttribute("aria-rowcount"), first.getAttribute("aria-rowindex"),
+                journal.querySelector(".gridHead .gridBox").getAttribute("role")]);
+        }
+        if (direct?.focusedReport && statusList && counters.exports.includes("statuses")) {
+            const editor = document.getElementById(statusValueId);
+            editor.focus({preventScroll: true});
+            counters.statusRefocused = document.activeElement === editor;
+        }
+        if (kind === 'Alpha' && statusList && ((direct && statusSelected) || counters.statusPage === 1)) {
+            waitForMenu(document.getElementById(prefix + '_allActionsФормаКоманднаяПанель'));
+        }
+    }
+    async function waitForMenu(button) {
+        button.hidden = true;
+        while (button.isConnected && active === 'statuses') {
+            const response = await fetch('./fixture-menu-ready');
+            if (await response.json()) {
+                button.hidden = false;
+                return;
+            }
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+    }
+    function actions() {
+        if (direct) {
+            const prefix = prefixes[active];
+            view.insertAdjacentHTML("beforeend", `
+                <div class="cloud panelsBorder panelsShadow jumpsV zoom100" id="${prefix}_allActionsФормаКоманднаяПанель_submenu">
+                    <div class="frameSubmenu"><div class="submenu">
+                        <div class="submenuBlock" id="${prefix}_popup_ФормаВывестиСписок">
+                            <div id="export" class="submenuName" onclick="exportDialog()">Вывести список...</div>
+                        </div>
+                    </div></div>
+                </div>`);
+            return;
+        }
+        if (!document.getElementById("export")) view.innerHTML +=
+            '<button id="export" onclick="exportDialog()">Вывести список...</button>';
+    }
+    function exportDialog() {
+        if (direct) {
+            document.getElementById("export").closest(".cloud").remove();
+            view.insertAdjacentHTML("beforeend", `
+                <div id="modalSurface" class="surface surfaceBlack" style="min-height:1px"></div>
+                <div class="cloud panelsBorder panelsShade" id="fixture-output" style="position:fixed;top:3em;left:2em;background:white;z-index:10">
+                    <div class="fullSize IWeb">
+                        <div class="frameTopline flex"><div class="topline flex flex-ai-center">
+                            <div class="toplineCenter flex flex-1-1-auto flex-ai-center">
+                                <div class="toplineBox">Вывести список</div>
+                            </div>
+                        </div></div>
+                        <div class="absolute">
+                            <div class="IWeb" id="form50_container">
+                                <div class="mainGroup fullSize" id="form50_mainGroup">
+                                    <label class="field fieldNoBorder" id="form50_DocumentTypeElement">
+                                        <div class="inputs"><div class="inputsBox dots">
+                                            <input class="editInput" id="form50_DocumentTypeElement_i0" value="Табличный документ">
+                                        </div></div>
+                                        <div class="btn zoomI iDLB" id="form50_DocumentTypeElement_DLB" onclick="chooseFormat()">Формат</div>
+                                    </label>
+                                    <div class="press pressCommand" id="form50_CheckAll" onclick="counters.checkedAll++">Все колонки</div>
+                                    <div class="checkbox zoomI ${direct.failure === "selection_active" ? "select" : ""}"
+                                         id="form50_OnlySelectedElement">Только выделенные</div>
+                                    <div class="press pressCommand pressDefault" id="form50_Ok" onclick="report(active)">ОК</div>
+                                    <div class="press pressCommand" id="form50_Cancel" onclick="cancelExport()">Отмена</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`);
+            return;
+        }
+        view.innerHTML += '<div id="modalSurface">' +
+            '<input id="form50_DocumentTypeElement_i0" value="Текстовый документ">' +
+            '<button id="form50_CheckAll" onclick="counters.checkedAll++">Все колонки</button>' +
+            '<button id="form50_OnlySelectedElement" class="check">Только выделенные</button>' +
+            '<button id="form50_Ok" onclick="report(active)">Вывести</button>' +
+            '<button id="form50_Cancel" onclick="cancelExport()">Отмена</button></div>';
+    }
+    function chooseFormat() {
+        document.getElementById("fixture-output").insertAdjacentHTML("beforeend",
+            '<div id="editDropDown"><ol class="eddList"><li listindex="0">' +
+            '<span class="eddText" onclick="selectTextFormat()">Текстовый документ</span></li></ol></div>');
+    }
+    function selectTextFormat() {
+        document.getElementById("editDropDown").remove();
+        document.getElementById("form50_DocumentTypeElement_i0").value = "Текстовый документ";
+    }
+    function cancelExport() {
+        counters.cancellations++;
+        document.getElementById("fixture-output")?.remove();
+        document.getElementById("modalSurface").remove();
+    }
+    function reportRows(name) {
+        if (name === "drivers") return [driverHeaders, ...drivers];
+        const statusList = name === "statuses";
+        const columns = statusList ? statusColumns : contractColumns;
+        const primary = statusList ? statuses : contracts;
+        if (!direct) return [columns, ...primary];
+        const headings = statusList ? direct.statusColumns : direct.contractColumns;
+        const rows = primary.map(row => {
+            const fields = Object.fromEntries(columns.map((key, index) => [key, row[index]]));
+            if (!statusList && row[0] === "History-1") fields["Договор-основание"] = "03-12-504";
+            return headings.map(key => fields[key] || "");
+        });
+        if (statusList) {
+            if (direct.failure === "status_window_mismatch") {
+                rows[0] = rows[0].map((value, i) => headings[i] === "Водитель" ? "Подмена водителя" : value);
+            }
+            rows.push(headings.map(key => key === "Гос. номер"
+                ? (direct.failure === "bad_status_total" ? "100" : String(primary.length)) : ""));
+        } else if (direct.failure === "missing_middle") {
+            rows.splice(9, 1);
+        } else if (direct.failure === "window_mismatch") {
+            rows[9] = rows[9].map((value, i) => headings[i] === "Водитель" ? "Подмена водителя" : value);
+        } else if (direct.failure === "missing_columns") {
+            return [headings, ...rows].map(row => row.filter((_, i) => headings[i] !== "Договор-основание"));
+        }
+        return [headings, ...rows];
+    }
+    async function report(name) {
+        counters.exports.push(name);
+        document.getElementById("fixture-output")?.remove();
+        document.getElementById("modalSurface").remove();
+        if (direct?.failure === "replaced_source_grid_after_ok") {
+            const grid = document.getElementById(prefixes[name] + '_Список');
+            const clone = grid.cloneNode(true);
+            clone.hidden = true;
+            // This same-ID replacement stays mounted outside the new report page.
+            document.querySelector('#mainSurface').append(clone);
+            grid.remove();
+        }
+        if (kind === "Beta" && name === "statuses" && !direct?.reportReady) {
+            for (;;) {
+                const gate = await fetch("./fixture-report-ready");
+                if (await gate.json()) break;
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+        }
+        if (active !== name) return;
+        const serial = ++screens.report;
+        const rows = reportRows(name);
+        function showText() {
+            const latest = screens.report;
+            screens.report = serial;
+            const tabTitle = direct?.failure === "foreign_report_title" ? "Текстовый документ" : reportTitle;
+            selectScreen('report', tabTitle, showText);
+            screens.report = latest;
+            counters.reportTitles.push([reportTitle, tabTitle]);
+            if (direct?.failure === "old_report_body") {
+                const oldBody = document.getElementById('form56_TextDocument');
+                view.innerHTML = title(reportTitle);
+                oldBody.hidden = false;
+                view.append(oldBody);
+                return;
+            }
+            view.innerHTML = title(reportTitle) + '<textarea class="textDoc" id="form' + (50 + serial) + '_TextDocument"></textarea>';
+            const text = view.querySelector('textarea');
+            const render = items => items.map(row => row.join("\t")).join("\n");
+            text.value = direct?.failure === "old_report" && name === "statuses" ? "Старый документ" : render(rows);
+            if (direct?.failure === "dirty_report") text.classList.add("dirty");
+            if (direct?.focusedReport === "copy") {
+                const nativeTitle = view.querySelector('.toplineBoxTitle');
+                nativeTitle.style.visibility = "hidden";
+                const caption = nativeTitle.cloneNode(true);
+                caption.removeAttribute("id");
+                caption.removeAttribute("style");
+                nativeTitle.after(caption);
+            }
+            if (direct?.focusedReport) {
+                text.addEventListener("input", event => {
+                    if (event.isTrusted) counters.trustedReportInput++;
+                });
+                text.focus({preventScroll: true});
+                counters.reportAutofocus.push(document.activeElement === text && !text.readOnly);
+            }
+            if (direct?.focusedReport || ["old_report", "foreign_report_title", "foreign_report_extra_tab", "dirty_report",
+                 "replaced_source_grid_after_ok",
+                 "report_relabel_during_read"].includes(direct?.failure)) {
+                const value = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+                Object.defineProperty(text, "value", {set(next) { value.set.call(this, next); }, get() {
+                    counters.documentReads++;
+                    if (direct.failure === "report_relabel_during_read") {
+                        const tab = opened.querySelector(".select");
+                        tab.title = tab.querySelector(".openedItemTitle").textContent = "Текстовый документ";
+                        const heading = view.querySelector(".toplineBoxTitle");
+                        heading.title = heading.textContent = "Текстовый документ";
+                    }
+                    return value.get.call(this);
+                }});
+            }
+            if (direct && !direct.failure && direct.focusedReport !== "copy") {
+                text.value = render(rows.slice(0, -1));
+                setTimeout(() => { if (text.isConnected) text.value = render(rows); }, 450);
+            }
+        }
+        if (direct) await new Promise(resolve => setTimeout(resolve, 180));
+        if (direct?.failure === "foreign_report_extra_tab") {
+            const extra = document.createElement('button');
+            extra.id = 'openedCell_cmd_00000000-0000-0000-0000-000000000091';
+            extra.className = 'openedItem dots';
+            extra.title = reportTitle;
+            extra.innerHTML = '<span class="openedItemTitle dots">' + reportTitle + '</span>';
+            opened.append(extra);
+        }
+        if (active === name) showText();
+    }
+    window.cardCloses = [];
+    window.maxOpenCards = 0;
+    function openCard(element) {
+        const record = element && contractFallback
+            ? Array.from(element.children, cell => cell.textContent) : contracts[0];
+        if (element) {
+            counters.cards++;
+            window.fixtureContractOpens.push(record[0]);
+        }
+        const cardTitle = 'Договор ' + record[0];
+        function showCard() {
+            screens.card = 100 + contracts.findIndex(row => row[0] === record[0]);
+            selectScreen('card', cardTitle, showCard);
+            const tab = opened.querySelector(".openedItem.select");
+            tab.dataset.card = record[0];
+            window.maxOpenCards = Math.max(window.maxOpenCards, opened.querySelectorAll("[data-card]").length);
+            if (!tab.querySelector('.openedClose')) {
+                const cross = document.createElement('span');
+                cross.className = 'ico iHoverRound openedClose';
+                cross.style.cssText = "display:inline-block;width:12px;height:12px";
+                cross.title = 'Закрыть';
+                cross.onclick = event => {
+                    event.stopPropagation();
+                    window.cardCloses.push(record[0]);
+                    if (window.refuseCardClose) return;
+                    tab.remove();
+                    if (window.onCardClose) window.onCardClose();
+                    else openList('contracts');
+                };
+                tab.append(cross);
+            }
+            const fields = ["Номер", "Дата", "Статус", "ТС", "Водитель", "НачалоДействия", "ОкончаниеДействия"];
+            const extensions = record[0] === '03-12-822' ? [] : [["1", "08.12.2040"]];
+            view.innerHTML = title(cardTitle) + '<div id="form60_container">' + fields.map((field, i) =>
+                '<input id="form60_' + field + '_i0" value="' + record[i] + '">'
+            ).join("") + grid("form60_ПродлениеДоговоры", ["N", "Продлен до"], extensions) +
+                '<button onclick="counters.saved++">Записать</button></div>';
+        }
+        showCard();
+    }
+    if (direct?.failure === "old_report") {
+        const old = () => {
+            const serial = screens.report++;
+            selectScreen('report', reportTitle, old);
+            screens.report = serial;
+            view.innerHTML = title(reportTitle) + '<textarea id="form56_TextDocument">Старый документ</textarea>';
+        };
+        old();
+    }
+    if (direct?.failure === "old_report_body") {
+        const oldBody = document.createElement('textarea');
+        oldBody.id = 'form56_TextDocument';
+        oldBody.hidden = true;
+        const value = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").get;
+        Object.defineProperty(oldBody, "value", {get() {
+            counters.documentReads++;
+            return value.call(this);
+        }});
+        document.querySelector('#mainSurface').append(oldBody);
+    }
+    showHome();
+    if (order) showOrder();
+</script>
