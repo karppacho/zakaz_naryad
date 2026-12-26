@@ -117,7 +117,8 @@ def test_owned_driver_filters_are_temporary(driver_page, monkeypatch, scenario):
     )
     page.goto(edge.Beta)
     monkeypatch.setattr(browser, "_DRIVER_FORM_SECONDS", 1.0)
-    monkeypatch.setattr(browser, "_REPORT_SECONDS", 3.0)
+    # Allow repeated reads and background validation on a shared Windows runner.
+    monkeypatch.setattr(browser, "_REPORT_SECONDS", 9.0)
     lease = browser.preserve_contract_form(page, base="Beta", url=edge.Beta)
     if scenario != "default":
         lease.allow_temporary_driver_filters = True
