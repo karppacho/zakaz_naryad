@@ -14,7 +14,7 @@ from zakaz.one_c_worker import OneCReadError
 
 DATE = "15.12.2026 10:54:36"
 NUMBER = "26121580003"
-PLATE = "А123ВС799"
+PLATE = "А123ВС000"
 ORDER = OrderCandidate(NUMBER, DATE, PLATE)
 OBSERVED = SavedReadback(276967, "Ремонт завершен")
 

@@ -28,7 +28,7 @@ from zakaz.one_c_search import FleetVehicle, OrderCandidate
 from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 from zakaz.storage import Base, FleetOrderRow, ServiceMeta, VehicleHistoryRow
 
-PLATE, CODE, UID, VIN = "А123ВС77", "V17", "tracker-1", "XTA219010N1234567"
+PLATE, CODE, UID, VIN = "А123ВС00", "V17", "tracker-1", "XTA219010N1234567"
 DAY = date(2026, 11, 20)
 START, END = day_bounds(DAY)
 H = timedelta(hours=1)

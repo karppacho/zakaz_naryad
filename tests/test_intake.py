@@ -282,7 +282,7 @@ async def test_structured_vision_draft_is_saved_with_page_provenance(intake):
     class Vision:
         def recognize(self, path):
             return OCRResult("", engine="gemini:test-model", draft=Draft(
-                plate="А123ВС77", mileage=123456, total=0,
+                plate="А123ВС00", mileage=123456, total=0,
                 works=[WorkLine(name="проверка", quantity=1, price=0, amount=0)],
             ), notes=["Распознано Gemini; требуется сверка"])
 

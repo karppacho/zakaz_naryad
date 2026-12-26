@@ -16,7 +16,7 @@ _HEADER = (
     "ЗАКАЗ-НАРЯД на ремонт автомобиля № TEST-100 от 08.12.2026",
     "Исполнитель: Дата начала работы: 08.12.2026",
     "Заказчик: Тестовый заказчик Заказ закрыл:",
-    "Гос. №: А123ВС77",
+    "Гос. №: А123ВС00",
     "Плательщик: Тестовый плательщик Пробег, км.: 12 345",
     "Марка и модель ДТС: Тест 1 Цвет:",
     "VIN : XTA210990Y2699999 Класс: 1",
@@ -94,7 +94,7 @@ def test_native_order_keeps_rows_and_printed_amount_at_rounded_rate():
     assert draft.source_contractor is None
     assert draft.source_customer == "Тестовый заказчик"
     assert draft.source_reason == "Плановое тестовое ТО"
-    assert draft.plate == "А123ВС77"
+    assert draft.plate == "А123ВС00"
     assert draft.mileage == 12_345
     assert draft.vin == "XTA210990Y2699999"
     assert draft.works[0].part_codes == ["W100"]

@@ -26,7 +26,7 @@ from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 from zakaz.order_vehicle_check import check_order_vehicles_once, run_order_vehicle_check
 from zakaz.storage import Base, FleetOrderRow
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 ORDER = OrderCandidate("0001", "01.12.2026 00:01:02", PLATE, mileage=1234)
 OTHER = replace(ORDER, number="0002")
 SECRET = b"fixture-secret"
@@ -80,7 +80,7 @@ async def setup(tmp_path, monkeypatch):
     source = SimpleNamespace(prefetch_history_order=AsyncMock(), check_order_vehicle=AsyncMock(side_effect=snapshot),
                              current_fleet_vehicles=AsyncMock(return_value=(
         FleetVehicle("0 001", PLATE, "private model", "0987654321", ""),
-        FleetVehicle("0 002", "Н321ВХ77", "other model", "1111111111", "private-foreign-vin"),
+        FleetVehicle("0 002", "Н321ВХ00", "other model", "1111111111", "private-foreign-vin"),
     )))
     try:
         yield CachedHistoryReader(store, source), tmp_path / "input.json"
@@ -202,7 +202,7 @@ async def test_deferred_pass_keeps_progress_and_read_errors_can_be_repaired(setu
 
 
 @pytest.mark.parametrize("changes", [
-    {"source_identity_verified": False}, {"plate": "Н321ВХ77"}, {"mileage": None}, {"mileage": 999},
+    {"source_identity_verified": False}, {"plate": "Н321ВХ00"}, {"mileage": None}, {"mileage": 999},
     {"document": SnapshotDocument(number="0001", date="01.12.2026 00:01:03")},
     {"document": SnapshotDocument(number="0001", date="01.12.2026")},
     {"document": SnapshotDocument(number="0003", date=ORDER.date)}, {"vehicle_display": PLATE},

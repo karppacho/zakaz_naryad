@@ -1,6 +1,5 @@
 """Verify that late or changing browser dialogs cannot trigger an unintended click."""
 
-import os
 
 import pytest
 from test_one_c_fill_form import editor  # noqa: F401
@@ -10,9 +9,7 @@ from zakaz.one_c_fill_form import _VEHICLE_SELECTION_STEP, _additional_window, _
 from zakaz.one_c_open_order import _open_old_card
 from zakaz.one_c_worker import OneCReadError
 
-pytestmark = pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in real Chromium integration",
-)
+pytestmark = pytest.mark.chrome
 
 _QUESTION = (
     "Существует незакрытый заказ-наряд Заказ-наряд 26112680001 от "
@@ -194,7 +191,7 @@ def test_stops_before_answering_unverified_dialog(editor, caplog, case):  # noqa
     }""", case)
     expected_error = "отменено" if case == "cancelled" else "дополнительное окно"
     with caplog.at_level("INFO", logger="zakaz.one_c_open_order"), pytest.raises(OneCReadError, match=expected_error):
-        _open_old_card(draft, window, ("А123ВС799", ""))
+        _open_old_card(draft, window, ("А123ВС000", ""))
     if case == "replaced_draft_tab":
         assert "reason=draft_tab_changed" in caplog.text
     if case in {"replaced_draft_page", "replaced_draft_root"}:

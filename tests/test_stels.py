@@ -53,7 +53,7 @@ async def test_stels_history_contract_and_request_boundaries(monkeypatch):
     unix_ms = int(START.timestamp() * 1000)
     common = {"lat": 55, "lon": 37, "sat": 6}
     session = FakeSession([
-        FakeResponse([{"uid": "a", "gosnumber": " М123ММ77 ", "name": " Kia М123ММ77 ",
+        FakeResponse([{"uid": "a", "gosnumber": " М123ММ00 ", "name": " Kia М123ММ00 ",
                        "customName": "В работе"}, {"uid": "missing-plate"}]),
         FakeResponse([
             {**common, "time": "2026-11-27T03:02:00+03:00", "speed": 0},
@@ -66,7 +66,7 @@ async def test_stels_history_contract_and_request_boundaries(monkeypatch):
     monkeypatch.setattr("zakaz.stels.aiohttp.ClientSession", lambda **kw: session)
     async with StelsClient("https://test.invalid/api/", "worker", "test") as client:
         assert await client.list_objects() == [
-            StelsObject("a", "М123ММ77", "Kia М123ММ77", "В работе"), StelsObject("missing-plate", ""),
+            StelsObject("a", "М123ММ00", "Kia М123ММ00", "В работе"), StelsObject("missing-plate", ""),
         ]
         assert await client.positions("a", START, START + timedelta(minutes=2)) == [
             point(0, 37), point(2, 37, True),

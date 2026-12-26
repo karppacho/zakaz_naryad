@@ -139,9 +139,9 @@ async def test_the_request_has_the_line_and_the_lists_and_nothing_private(servic
     model = FakeModel()
     suggester = suggester_for(service, model)
     content = Draft(
-        source_number="777", plate="А123ВС797", vin="XTA21099012345678", mileage=123456, model="Chery",
+        source_number="777", plate="А123ВС002", vin="XTA21099012345678", mileage=123456, model="Chery",
         source_customer="Заказчик Иванов Пётр", source_contractor="ИП Сидоров", total=1200,
-        works=[WorkLine(name="замена фильтра 80000000000 XTA21099012345678 А123ВС797", quantity=1, price=1200,
+        works=[WorkLine(name="замена фильтра 80000000000 XTA21099012345678 А123ВС002", quantity=1, price=1200,
                         amount=1200)])
     record = await stored(service, content)
     await resolve(service, record, suggester)
@@ -149,7 +149,7 @@ async def test_the_request_has_the_line_and_the_lists_and_nothing_private(servic
     assert model.requests == 1
     payload = model.payloads[0]
     wire = json.dumps(payload, ensure_ascii=False)
-    for private in ("А123ВС797", "XTA21099012345678", "80000000000", "123456", "Иванов", "Сидоров", "777", "200",
+    for private in ("А123ВС002", "XTA21099012345678", "80000000000", "123456", "Иванов", "Сидоров", "777", "200",
                     str(record.id)):
         assert private not in wire, private
     assert "image" not in wire and payload["store"] is False
@@ -277,7 +277,7 @@ async def test_the_model_is_asked_only_for_the_line_that_goes_to_a_question(serv
     await install(service, [*FILTERS, "РЕМОНТ ДВС", "Замена колодок"])
     model = FakeModel(CABIN, MEDIUM)
     suggester = suggester_for(service, model)
-    content = Draft(source_number="1", mileage=1, plate="М511ОО777", total=0, model="А", works=[
+    content = Draft(source_number="1", mileage=1, plate="М511ОО000", total=0, model="А", works=[
         WorkLine(name=CABIN, quantity=1, price=100, amount=100),        # the name is in the list: no question
         WorkLine(name="ремонт гбц", quantity=1, price=100, amount=100),  # a rule of the table: no question
         WorkLine(name="замена фильтра", quantity=1, price=0, amount=0),  # not paid: never asked
@@ -562,7 +562,7 @@ def _owner_choice(meaning, name, minute=1):
 
 
 def test_examples_and_history_are_cleaned_like_the_line():
-    secrets = ("а123вс797", "80000000000", "xta21099012345678")
+    secrets = ("а123вс002", "80000000000", "xta21099012345678")
     meaning = "замен фильтр " + " ".join(secrets)
     examples = pick_examples([_owner_choice(meaning, AIR), _owner_choice("80000000000", CABIN, 2)],
                              LineQuery("замена фильтра", ()), ITEMS)
@@ -574,7 +574,7 @@ def test_examples_and_history_are_cleaned_like_the_line():
 
 async def test_an_earlier_answer_with_plate_phone_and_vin_never_reaches_the_model(service):  # noqa: F811
     await install(service, [*FILTERS, "ТО ДВС"])
-    old = await stored(service, source("замена фильтра А123ВС797 80000000000 XTA21099012345678"))
+    old = await stored(service, source("замена фильтра А123ВС002 80000000000 XTA21099012345678"))
     await choose(service, old, (await resolve(service, old, None)).pending,
                  CatalogItem(id="catalog-a-0", name=AIR, code="0"))
     model = FakeModel()
@@ -582,7 +582,7 @@ async def test_an_earlier_answer_with_plate_phone_and_vin_never_reaches_the_mode
     await resolve(service, record, suggester_for(service, model))
     wire = json.dumps(model.payloads, ensure_ascii=False).casefold()
     assert model.requests == 1
-    for private in ("а123вс797", "a123bc797", "80000000000", "xta21099012345678"):
+    for private in ("а123вс002", "a123bc002", "80000000000", "xta21099012345678"):
         assert private not in wire, private
     examples = json.loads(model.payloads[0]["input"][0]["content"][0]["text"])["примеры"]
     assert len(examples) == 1 and examples[0]["работа"] == AIR and "фильтр" in examples[0]["строка"]

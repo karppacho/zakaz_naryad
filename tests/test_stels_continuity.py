@@ -115,7 +115,7 @@ async def test_real_daily_transfer_does_not_move_yesterdays_track_to_the_new_car
     from zakaz.stels_observation import last_observations
     from zakaz.stels_recovery import load_recovery
 
-    new_plate, new_code, new_vin = "Х456УР799", "V20", "XTA219010N1765432"
+    new_plate, new_code, new_vin = "Х456УР000", "V20", "XTA219010N1765432"
     await MileageLedger(sessions).save_day(PLATE, UID, _track(DAY), checked_at=NOW, binding_since=OLD)
     await baseline(sessions)
     store = HistoryStore(sessions)
@@ -215,7 +215,7 @@ async def test_return_from_a_vin_binding_to_direct_starts_a_new_period(sessions)
     from zakaz.stels_recovery import load_recovery
 
     await baseline(sessions)
-    new_plate, new_code, new_vin = "Х456УР799", "V20", "XTA219010N1765432"
+    new_plate, new_code, new_vin = "Х456УР000", "V20", "XTA219010N1765432"
     cars = (FleetVehicle(CODE, PLATE, "Car", "1111111111", VIN),
             FleetVehicle(new_code, new_plate, "Car", "2222222222", new_vin))
     for base in ("Alpha", "Beta", "Gamma"):

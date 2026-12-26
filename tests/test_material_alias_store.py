@@ -80,7 +80,7 @@ async def gearbox_stock(service, filter_card):
     await CatalogStore(service.sessions).replace("materials", materials, expected_count=2)
     async with service.sessions.begin() as session:
         session.add_all([
-            OilVehicleRow(code="1", plate="А123ВС777", model="EXEED LX", gearbox="АКПП",
+            OilVehicleRow(code="1", plate="А123ВС001", model="EXEED LX", gearbox="АКПП",
                           registration_certificate="1234567890"),
             OilStandardRow(model_key="EXEED LX", model="LX", make="EXEED", gearbox="АКПП",
                            gearbox_oil=oil.name, gearbox_litres="7"),
@@ -95,7 +95,7 @@ async def test_reopening_309_uses_confirmed_filter_unit_and_entered_quantity_for
     await catalog.replace("works", CatalogSnapshot(source_sha256="a" * 64, items=[
         CatalogItem(id="w", name=work)]), expected_count=1)
     await gearbox_stock(service, CatalogItem(id="filter", name=target.name))
-    raw = Draft(source_number="309", source_date=date(2026, 11, 26), plate="А123ВС777", mileage=10000, total=2500,
+    raw = Draft(source_number="309", source_date=date(2026, 11, 26), plate="А123ВС001", mileage=10000, total=2500,
                 works=[WorkLine(name=work, quantity=1, price=2500, amount=2500, part_codes=["DFT425"])],
                 materials=[MaterialProposal(name="Материал (DFT425)", article="DFT425", source_work=0,
                                             source="document; quantity_requires_review")])
@@ -126,7 +126,7 @@ async def test_old_317_pads_without_alias_use_piece_norm_in_preflight_and_review
     await catalog.replace("works", CatalogSnapshot(source_sha256="a" * 64, items=[
         CatalogItem(id="w", name="ЗАМЕНА КОЛОДОК ЗАДНИЕ К-Т")]), expected_count=1)
     await catalog.replace("materials", CatalogSnapshot(source_sha256="b" * 64, items=[pads]), expected_count=1)
-    raw = Draft(source_number="317", plate="А123ВС777", mileage=10000, total=1200, ocr_engine="openai:test",
+    raw = Draft(source_number="317", plate="А123ВС001", mileage=10000, total=1200, ocr_engine="openai:test",
                 works=[WorkLine(name="замена колодки (SP2545) зад", quantity=1, price=1200, amount=1200,
                                 part_codes=[article])],
                 materials=[MaterialProposal(name=pads.name, article=article, source_work=0, catalog_id=pads.id,
@@ -168,7 +168,7 @@ async def test_old_318_assigns_both_stock_pad_sets_when_preparing_an_order(servi
         CatalogItem(id="front-work", name="ЗАМЕНА ПЕРЕДНИХ КОЛОДОК К-Т"),
     ]), expected_count=2)
     await catalog.replace("materials", CatalogSnapshot(source_sha256="b" * 64, items=[rear, front]), expected_count=2)
-    raw = Draft(source_number="318", plate="А123ВС777", mileage=10000, total=2400, ocr_engine="openai:test",
+    raw = Draft(source_number="318", plate="А123ВС001", mileage=10000, total=2400, ocr_engine="openai:test",
                 works=[
                     WorkLine(name="замена колодки (SP1239)", quantity=1, price=1200, amount=1200, part_codes=["SP1239"]),
                     WorkLine(name="замена колодки (SP2279) X70", quantity=1, price=1200, amount=1200,
@@ -205,7 +205,7 @@ async def test_new_dft425_order_with_prefilled_norm_keeps_alias_through_review(s
     _, _, previous = await stored_draft(service, content=draft(source_article))
     await service.remember_material_alias(200, previous.id, previous.version, 0, target)
 
-    raw = Draft(source_number="319", source_date=date(2026, 12, 7), plate="А123ВС777", mileage=10000,
+    raw = Draft(source_number="319", source_date=date(2026, 12, 7), plate="А123ВС001", mileage=10000,
                 total=2500, ocr_engine="openai:test",
                 works=[WorkLine(name=work, quantity=1, price=2500, amount=2500, part_codes=[source_article])])
     aliases = await service.material_aliases([source_article])

@@ -58,11 +58,11 @@ async def test_manual_order_and_fresh_export_after_interrupted_first_sample(tmp_
         outcome = backend.contract_outcomes["Alpha"]
         assert outcome["exports"] == ["statuses"] and not outcome["closed"]
         with pytest.raises(OneCUnavailableError, match="Верните исходную форму Alpha"):
-            await worker.read_current("А123ВС799")
+            await worker.read_current("А123ВС000")
         assert not backend.manual_states
 
         backend.operator_return.set()
-        order = await worker.read_current("А123ВС799")
+        order = await worker.read_current("А123ВС000")
         assert order.document.number == "TEST-001" and order.mileage == 123456
         assert backend.manual_states == [(backend.original_order, backend.original_order)]
 

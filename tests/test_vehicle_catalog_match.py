@@ -2,7 +2,7 @@ import pytest
 
 from zakaz.vehicle_catalog_match import match_vehicle_catalog, visual_vin
 
-PLATE = "К123ХТ777"
+PLATE = "К123ХТ000"
 VIN = "ZZZAC2NHXLK000509"
 MIXED = "ZZZAC2NHХLK000509"
 DIFFERENT = "ZZZAC2NHXLK000510"
@@ -30,7 +30,7 @@ def match(row, cards, **kwargs):
 
 def test_unique_exact_uses_complete_catalog_and_keeps_original_order_identity():
     row = order()
-    result = match(row, [card(), card("013", OTHER_STS, DIFFERENT), card("014", OTHER_STS, VIN, "Х321ТК777")])
+    result = match(row, [card(), card("013", OTHER_STS, DIFFERENT), card("014", OTHER_STS, VIN, "Х321ТК000")])
     assert not result.issues
     record, = result.records
     assert record["basis"] == "master_full_vin"
@@ -82,7 +82,7 @@ def test_preserves_documentary_basis_and_separate_source(basis):
     ([card("013", OTHER_STS, "б/н")], False),
     ([card("013", OTHER_STS, VIN)], False),
     ([card("013", OTHER_STS, MIXED)], False),
-    ([card("013", OTHER_STS, DIFFERENT), card("013", OTHER_STS, DIFFERENT, "Х321ТК777")], False),
+    ([card("013", OTHER_STS, DIFFERENT), card("013", OTHER_STS, DIFFERENT, "Х321ТК000")], False),
 ])
 def test_own_certificate_and_other_order_certificate_prove_different_things(siblings, unique):
     cards = [card(), *siblings]

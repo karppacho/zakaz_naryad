@@ -24,7 +24,7 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-_PLATE = "А123ВС77"
+_PLATE = "А123ВС00"
 _NOW = datetime(2026, 12, 10, 9, tzinfo=UTC)
 _REPAIR_DATE = date(2026, 12, 9)
 

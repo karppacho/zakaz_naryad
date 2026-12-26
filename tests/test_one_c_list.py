@@ -1,6 +1,5 @@
 """Read-only history navigation against a synthetic 1C list in real Chrome."""
 
-import os
 import shutil
 import sys
 import threading
@@ -17,10 +16,9 @@ from zakaz.one_c_list import find_orders, find_plates, open_order
 from zakaz.one_c_search import OrderCandidate
 from zakaz.one_c_worker import OneCReadError, OrderVehicleReadError, _BrowserSession, _load_helpers
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                                reason="Opt-in real Chromium integration")
+pytestmark = pytest.mark.chrome
 
-PLATE = "А123ВС799"
+PLATE = "А123ВС000"
 HTML = """
 <!doctype html><meta charset="utf-8">
 <style>
@@ -54,9 +52,9 @@ function addFilter(name, prefix='form6') {
     const close=document.createElement('button'); close.className='trainClose'; close.title='Закрыть';
     close.onclick=()=>{ window.closedFilters.push(name); item.remove(); }; item.append(close);
 }
-const rowA = ['Т-001','15.11.2026 14:01:00','А123ВС799 - машина','100 000','замена фильтра','1 234,50'];
-const rowB = ['Т-002','16.11.2026 14:01:00','A123BC799','100 095','осмотр','700,00'];
-const other = ['ЧУЖОЙ','17.11.2026 14:01:00','А123ВС77','12','другая машина','100'];
+const rowA = ['Т-001','15.11.2026 14:01:00','А123ВС000 - машина','100 000','замена фильтра','1 234,50'];
+const rowB = ['Т-002','16.11.2026 14:01:00','A123BC000','100 095','осмотр','700,00'];
+const other = ['ЧУЖОЙ','17.11.2026 14:01:00','А123ВС00','12','другая машина','100'];
 window.items = [rowA, rowB, other];
 function line(values) {
     const row=document.createElement('div'); row.className='gridLine';
@@ -95,7 +93,7 @@ function showDocument() {
         '<div class="section" hidden></div><div class="section" hidden></div></div></div>';
     const panels=[...card.querySelectorAll('.section')];
     card.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>panels.forEach((p,n)=>p.hidden=n!==i));
-    const fields={'ТС1':'А123ВС799 - тест','Пробег':'100095','ПричинаОбращения':'Тест','Склад':'Тест'};
+    const fields={'ТС1':'А123ВС000 - тест','Пробег':'100095','ПричинаОбращения':'Тест','Склад':'Тест'};
     for (const [key,value] of Object.entries(fields)) {
         const field=document.createElement('input'); field.id='form7_'+key+'_i0'; field.value=value; panels[0].append(field);
     }
@@ -211,11 +209,11 @@ def test_plate_timeout_falls_back_to_one_complete_native_number_search(order_lis
     page.evaluate(NATIVE_PAGING)
     page.evaluate("""({number,date,plate,scenario}) => {
         const target = [number,date,plate,'12 300','',''];
-        const similar = [number+'9',date,'Х321ВА799','12 300','',''];
-        const foreign = ['77777777777',date,'Х321ВА799','12 300','Ссылка '+number,''];
+        const similar = [number+'9',date,'Х321ВА000','12 300','',''];
+        const foreign = ['77777777777',date,'Х321ВА000','12 300','Ссылка '+number,''];
         window.dataPages = [[similar, foreign, target]];
         if (scenario==='duplicate') window.dataPages[0].push([...target]);
-        if (scenario==='other_plate') target[2]='А123ВС77';
+        if (scenario==='other_plate') target[2]='А123ВС00';
         if (scenario==='other_second') target[1]=date.slice(0,-2)+'13';
         if (scenario==='other_mileage') target[3]='12 301';
         if (scenario==='no_mileage') target[3]='';
@@ -226,7 +224,7 @@ def test_plate_timeout_falls_back_to_one_complete_native_number_search(order_lis
             list.hidden = true; card.hidden = false;
             card.innerHTML = '<h1></h1><input id="form7_ТС1_i0"><input id="form7_Пробег_i0">';
             card.querySelector('h1').textContent = 'Заказ-наряд '+opened+' от '+date;
-            card.querySelector('#form7_ТС1_i0').value = (scenario==='wrong_form'?'А123ВС77':plate)+' - 0123456789';
+            card.querySelector('#form7_ТС1_i0').value = (scenario==='wrong_form'?'А123ВС00':plate)+' - 0123456789';
             card.querySelector('#form7_Пробег_i0').value = '12 300';
         };
     }""", {"number": order.number, "date": order.date, "plate": PLATE, "scenario": scenario})
@@ -286,7 +284,7 @@ def test_order_list_reads_vin_only_from_one_explicit_column(order_list, headings
 
 def test_search_from_card_waits_for_results_and_opens_only_selected_row(order_list):
     page, launcher, stop = order_list
-    choices = find_orders(page, launcher, "A123BC799", stop)
+    choices = find_orders(page, launcher, "A123BC000", stop)
     assert choices.complete
     assert [row.number for row in choices.candidates] == ["Т-001", "Т-002"]
     assert choices.candidates[0].plate == PLATE
@@ -345,10 +343,10 @@ def test_search_with_no_matching_rows_returns_complete_empty_result(order_list):
 
 
 @pytest.mark.parametrize(("query", "expected"), [
-    ("501", ["К501АР77", "М501ОТ77", "М501ОТ797"]),
-    ("м501от", ["М501ОТ77", "М501ОТ797"]),
-    ("501ОТ79", ["М501ОТ797"]),
-    ("М501ОТ77", ["М501ОТ77"]),
+    ("501", ["К501АР00", "М501ОТ00", "М501ОТ010"]),
+    ("м501от", ["М501ОТ00", "М501ОТ010"]),
+    ("501ОТ01", ["М501ОТ010"]),
+    ("М501ОТ00", ["М501ОТ00"]),
 ])
 def test_partial_search_follows_all_pages_and_matches_only_registration_column(order_list, query, expected):
     page, launcher, stop = order_list
@@ -357,11 +355,11 @@ def test_partial_search_follows_all_pages_and_matches_only_registration_column(o
         const row=(n,plate,description='осмотр')=>[
             String(n),'15.11.2026 12:00:00',plate,'12345',description,'50,00'];
         window.dataPages = [
-            [row(1,'М501ОТ797'),row(2,'М501ОТ797')],
-            [row(3,'А123ВС501'),row(4,'А123ВС77','номер узла 501')],
-            [row(5,'А123ВС501'),row(6,'А123ВС77','номер узла 501')],
-            [row(7,'К501АР77'),row(8,'M-501-OT 797')],
-            [row(8,'M-501-OT 797'),row(9,'М501ОТ77')],
+            [row(1,'М501ОТ010'),row(2,'М501ОТ010')],
+            [row(3,'А123ВС501'),row(4,'А123ВС00','номер узла 501')],
+            [row(5,'А123ВС501'),row(6,'А123ВС00','номер узла 501')],
+            [row(7,'К501АР00'),row(8,'M-501-OT 010')],
+            [row(8,'M-501-OT 010'),row(9,'М501ОТ00')],
         ];
     }""")
     assert find_plates(page, launcher, query, stop) == tuple(expected)

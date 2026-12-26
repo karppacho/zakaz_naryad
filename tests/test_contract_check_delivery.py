@@ -18,7 +18,7 @@ DAY = date(2026, 12, 9)
 def _record_completed_base(directory, base, *, day=DAY, mode="journal", plate_count=1):
     collected_at = datetime.fromisoformat(f"{day.isoformat()}T12:00:00+03:00")
     run_id = f"{base}-{day}"
-    plates = [f"А{number:03}АА77" for number in range(100, 100 + plate_count)]
+    plates = [f"А{number:03}АА00" for number in range(100, 100 + plate_count)]
     result = reconcile_contracts(
         base=base, as_of=day, source=run_id, deadline_source=mode,
         status_rows=[
@@ -117,8 +117,8 @@ async def test_digest_contains_all_three_complete_reports_and_does_not_repeat(tm
     for base in ("Alpha", "Beta", "Gamma"):
         assert f"{base} · 2026-12-09" in body
     for detail in (
-        "А100АА77", "Первый Тестовый Водитель", "Второй Тестовый Водитель",
-        "Договор № ТЕСТ-А100АА77", "Действующий", "по 2027-01-01",
+        "А100АА00", "Первый Тестовый Водитель", "Второй Тестовый Водитель",
+        "Договор № ТЕСТ-А100АА00", "Действующий", "по 2027-01-01",
         "Действующий договор оформлен на другого водителя",
     ):
         assert body.count(detail) >= 3
@@ -158,7 +158,7 @@ async def test_long_digest_is_one_document_without_truncating_the_last_base(tmp_
     assert file.filename == "contract-check-2026-12-09.txt"
     body = file.data.decode("utf-8")
     assert len(body.encode("utf-16-le")) // 2 > 4096
-    assert "Договор № ТЕСТ-А119АА77" in body.split("Gamma · 2026-12-09")[-1]
+    assert "Договор № ТЕСТ-А119АА00" in body.split("Gamma · 2026-12-09")[-1]
 
 
 async def test_unknown_delivery_result_prevents_repeating_the_send(tmp_path, fake_telegram):

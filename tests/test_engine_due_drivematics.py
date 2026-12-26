@@ -41,8 +41,8 @@ from zakaz.telematics_schedule import DRIVEMATICS_TIME, moscow_slot
 
 NOW = datetime(2026, 12, 1, 13, tzinfo=UTC)
 EXPORTED = NOW - timedelta(hours=2)
-PLATE = "А123ВС799"
-OTHER_PLATE = "В456ЕК799"
+PLATE = "А123ВС000"
+OTHER_PLATE = "В456ЕК000"
 VIN = "XTA219010B0001234"
 OTHER_VIN = "XWEHN512BK0001234"
 CODE = "001"
@@ -242,7 +242,7 @@ async def test_exactly_26_hours_is_fresh(databases):
     assert result.current_km == 20_100 and result.issue is None
 
 
-@pytest.mark.parametrize("number", ["A123 BC 799", ""])
+@pytest.mark.parametrize("number", ["A123 BC 000", ""])
 async def test_valid_alias_or_blank_number_needs_exact_vin_in_1c(databases, number):
     main, _ = databases
     await _write(main, _maintained())
@@ -288,7 +288,7 @@ async def test_absent_current_card_keeps_an_old_service_out_of_auto_alerts(datab
 async def test_two_vins_under_one_report_plate_both_require_review(databases):
     main, _ = databases
     await _write(main, _maintained())
-    await _report(main, FIRST, replace(FIRST, vin=OTHER_VIN, number="A123BC799"))
+    await _report(main, FIRST, replace(FIRST, vin=OTHER_VIN, number="A123BC000"))
     results = await collect_drivematics(main, NOW)
     assert len(results) == 2 and all(r.issue and r.service_id is None for r in results)
 
@@ -467,9 +467,9 @@ async def test_digest_uses_one_report_and_marks_missing_or_unconfirmed_members(d
     approve_roster(database, [VIN, OTHER_VIN], NOW.date(), 0, "Проверка состава", confirmed_at=slot)
 
     third_vin = "JH4KA8260MC000001"
-    third = replace(FIRST, vin=third_vin, number="А516ВК797")
+    third = replace(FIRST, vin=third_vin, number="А516ВК000")
     await _timed_report(reports, replace(FIRST, mileage_km=20_150), third, at=slot)
-    await _timed_report(reports, replace(FIRST, vin=third_vin, number="А516ВК797"), at=slot + timedelta(minutes=5))
+    await _timed_report(reports, replace(FIRST, vin=third_vin, number="А516ВК000"), at=slot + timedelta(minutes=5))
     result = await collect_digest(working, cutoff, database, morning_only=True, deadline=cutoff)
     assert result.drivematics.missing == 1
     assert result.drivematics.outside_roster == 1

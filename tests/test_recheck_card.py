@@ -1,6 +1,5 @@
 """Use a separate browser context to exercise the existing card's write boundary."""
 
-import os
 import threading
 from dataclasses import replace
 from datetime import date
@@ -18,11 +17,11 @@ from zakaz.one_c_recheck_card import inspect_recheck_card
 from zakaz.one_c_search import OrderCandidate
 from zakaz.one_c_worker import OneCReadError
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in browser check")
+pytestmark = pytest.mark.chrome
 
 NUMBER = "26121580001"
 DATE = "15.12.2026 10:54:36"
-PLATE = "А123ВС777"
+PLATE = "А123ВС001"
 CERTIFICATE = "1000000001"
 TAB = "openedCell_cmd_a1b2c3d4-1234-1234-1234-123456789abc"
 HEADING = f"Заказ-наряд {NUMBER} от {DATE}"

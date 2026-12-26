@@ -28,11 +28,11 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-PLATE = "А518ОМ797"
-OTHER_PLATE = "А518ХМ797"
+PLATE = "А518ОМ000"
+OTHER_PLATE = "А518ХМ000"
 VIN = "ZZZAB21B9PE000505"
 OTHER_VIN = "ZZZAB21B9PE000506"
-ORDER_318_PLATE = "Т513УХ797"
+ORDER_318_PLATE = "Т513УХ000"
 ORDER_318_VIN = "ZZZ8722Z2SB000511"
 ORDER_318_CROP_VIN = "ZZZ872222SB000511"
 ORDER_318_ALPHABET_NOTE = "plate: символы после 513 могут читаться как «ух» или «yx»."
@@ -159,12 +159,12 @@ async def order_318(intake):
             snapshot=snapshot.model_dump(mode="json"),
         ))
     calls = archive(processor, repair_order=whole(
-        source_number="318", plate_raw="т513yx797", vin=ORDER_318_VIN, model="Geely Atlas",
-        source_customer="demo fleet", plate_alternatives=["т513ух797"],
+        source_number="318", plate_raw="т513yx000", vin=ORDER_318_VIN, model="Geely Atlas",
+        source_customer="demo fleet", plate_alternatives=["т513ух000"],
         uncertainties=[ORDER_318_ALPHABET_NOTE],
         works=[{"name": "Диагностика", "quantity": "1", "price": "800", "amount": "800",
                 "part_codes": [], "performed": True}],
-    ), header={**header("т513ух797", ORDER_318_CROP_VIN), "customer": "demo fleet",
+    ), header={**header("т513ух000", ORDER_318_CROP_VIN), "customer": "demo fleet",
                "uncertain_positions": [ORDER_318_ALPHABET_NOTE]})
     _, record = await process(service, processor)
     return service, record, calls
@@ -175,8 +175,8 @@ def assert_order_318_only_needs_mileage(record):
     assert (draft.source_number, draft.plate, draft.model, draft.mileage) == (
         "318", ORDER_318_PLATE, "BELGEE X70", 1,
     )
-    assert (draft.photo_header_first.plate, draft.photo_header_first.vin) == ("т513yx797", ORDER_318_VIN)
-    assert (draft.photo_header_crop.plate, draft.photo_header_crop.vin) == ("т513ух797", ORDER_318_CROP_VIN)
+    assert (draft.photo_header_first.plate, draft.photo_header_first.vin) == ("т513yx000", ORDER_318_VIN)
+    assert (draft.photo_header_crop.plate, draft.photo_header_crop.vin) == ("т513ух000", ORDER_318_CROP_VIN)
     assert draft.vin == ORDER_318_VIN
     assert draft.photo_identity_issue is None
     assert draft.photo_mileage_basis.mileage == 165001
@@ -405,10 +405,10 @@ GENERIC_SYMBOL_NOTE = "Госномер прочитан неуверенно: �
     ("different-letters", ALPHABET_NOTE.replace("«a»", "«k»")),
     ("wrong-initial", ALPHABET_NOTE.replace("«А»", "«К»").replace("«a»", "«k»")),
     ("extra-vin-warning", ALPHABET_NOTE + " Также проверьте VIN."),
-    ("alternative-region", ALPHABET_NOTE + " Регион 797 или 197."),
+    ("alternative-region", ALPHABET_NOTE + " Регион 000 или 001."),
     ("different-letters", SLASH_NOTE.replace("a/А", "a/К")),
     ("wrong-initial", SLASH_NOTE.replace("a/А", "x/Х")),
-    ("alternative-region", SLASH_NOTE + " Регион 797 или 197."),
+    ("alternative-region", SLASH_NOTE + " Регион 000 или 001."),
     ("extra-vin-warning", SLASH_NOTE + " Также проверьте VIN."),
     ("structured-alternative", SLASH_NOTE),
     ("structured-alternative", GENERIC_SYMBOL_NOTE),
@@ -438,7 +438,7 @@ async def test_confirm_matching_photo_plate_against_current_card(intake, case, n
     crop = header(OTHER_PLATE if case == "other-plate" else PLATE, OTHER_VIN if case == "other-vin" else VIN)
     if case == "uncertain-crop":
         crop["uncertain_positions"] = [note]
-    raw = "a518ом797" if note == SLASH_NOTE else PLATE
+    raw = "a518ом000" if note == SLASH_NOTE else PLATE
     alternatives = [PLATE] if raw != PLATE else []
     if case == "structured-alternative":
         alternatives.append(OTHER_PLATE)
@@ -560,7 +560,7 @@ async def test_retyped_plate_uses_independent_evidence_not_warning_count(intake,
         crop = OpenAIOCRError("offline")
     notes = ["Госномер прочитан неуверенно: возможны спорные символы в plate_raw."]
     notes.append({
-        "different-region": "Госномер: регион 197 вместо 797.",
+        "different-region": "Госномер: регион 001 вместо 000.",
         "different-letter": "Госномер: в начале может быть К или А.",
         "different-digits": "Госномер: возможно, 207 вместо 518.",
         "vin-note": "VIN требует сверки.",
@@ -642,7 +642,7 @@ async def test_manual_plate_replaces_invalid_ocr_only_with_independent_identity(
         await store.save_history(PLATE, (OrderCandidate("prior", "13.11.2026", PLATE,
                                                       vin=OTHER_VIN if case == "bad-history" else VIN),))
     raw = {"missing": None, "missing-no-confirm": None, "valid-other-first": OTHER_PLATE,
-           "wrong-region": "051АOM197"}.get(case, "051АOM797")
+           "wrong-region": "051АOM001"}.get(case, "051АOM000")
     crop = {**header(None, None, None), "customer": "demo fleet", "uncertain_positions": ["vehicle line may be incomplete"]}
     if case == "no-crop":
         crop = OpenAIOCRError("offline")
@@ -704,11 +704,11 @@ async def test_manual_plate_replaces_invalid_ocr_only_with_independent_identity(
     assert not wrong.content.photo_plate_match and wrong.content.photo_identity_issue
 
 
-@pytest.mark.parametrize("alternative", [None, "А518VМ797", OTHER_PLATE])
+@pytest.mark.parametrize("alternative", [None, "А518VМ000", OTHER_PLATE])
 async def test_strong_history_match_preserves_automatic_and_transliterated_readings(intake, alternative):
     service, processor = intake
     store = HistoryStore(service.sessions)
-    plate = "А518ВМ797"
+    plate = "А518ВМ000"
     await store.replace_current_fleet(
         (FleetVehicle("110", plate, "EXEED LX", "1234567890", VIN),), started_at=datetime.now(UTC),
     )
@@ -803,8 +803,8 @@ async def test_empty_published_fleet_keeps_a_known_vehicle_pending(intake):
 
 async def test_exact_plate_accepts_legacy_v_transliteration_with_a_different_vin(intake):
     service, processor = intake
-    plate = "Т503АВ997"
-    note = "Сверьте госномер: Т503АВ997 или Т503АV997"
+    plate = "Т503АВ000"
+    note = "Сверьте госномер: Т503АВ000 или Т503АV000"
     async with service.sessions.begin() as session:
         session.add(FleetVehicleRow(code="1", plate=plate, registration=plate, model="EXEED LX"))
     await HistoryStore(service.sessions).save_history(plate, (
@@ -829,8 +829,8 @@ async def test_exact_plate_accepts_legacy_v_transliteration_with_a_different_vin
 ])
 async def test_legacy_alphabet_note_does_not_replace_identity_checks(intake, case):
     service, _ = intake
-    plate = "А514ХУ797"
-    note = ("Госномер прочитан как a514xy797; буквы a, x, y на фото могут быть "
+    plate = "А514ХУ000"
+    note = ("Госномер прочитан как a514xy000; буквы a, x, y на фото могут быть "
             "латинскими или кириллическими, нужна сверка.")
     if case == "wrong-digit":
         note = note.replace("514", "987")
@@ -847,9 +847,9 @@ async def test_legacy_alphabet_note_does_not_replace_identity_checks(intake, cas
     ))
     draft = Draft(
         source_number="333", source_date=date(2026, 12, 8), plate=plate,
-        plate_raw="А514ХУ797" if case == "manual" else "a514xy797", vin=VIN, mileage=59733,
+        plate_raw="А514ХУ000" if case == "manual" else "a514xy000", vin=VIN, mileage=59733,
         model="BELGEE X50", ocr_engine="openai:test", uncertainties=[note],
-        photo_header_first={**header("a514xy797", VIN, "59733"), "uncertain_positions": [note]},
+        photo_header_first={**header("a514xy000", VIN, "59733"), "uncertain_positions": [note]},
         photo_header_crop=header(plate, OTHER_VIN if case == "different-vin" else VIN, "59733 км"),
         photo_identity_issue="Госномер на фото прочитан неоднозначно. Сверьте его с оригиналом.",
     )
@@ -869,7 +869,7 @@ async def test_legacy_alphabet_note_does_not_replace_identity_checks(intake, cas
 @pytest.mark.parametrize("case", ["same-letter", "different-letter", "different-vin", "no-history", "duplicate-card"])
 async def test_first_letter_alphabet_does_not_make_two_plates(intake, case):
     service, processor = intake
-    plate = "Н520УС797"
+    plate = "Н520УС000"
     warning = "Госномер на фото читается неуверенно; возможны другие варианты букв в номере."
     alternative = "к" if case == "different-letter" else "h"
     async with service.sessions.begin() as session:
@@ -882,15 +882,15 @@ async def test_first_letter_alphabet_does_not_make_two_plates(intake, case):
         ))
     archive(
         processor,
-        repair_order=whole(plate_raw="h520yc797", mileage=140150, source_customer="demo fleet", works=[],
+        repair_order=whole(plate_raw="h520yc000", mileage=140150, source_customer="demo fleet", works=[],
                           total="0", uncertainties=[warning]),
-        header={**header("?520ус797", OTHER_VIN if case == "different-vin" else VIN, "140150 км"),
+        header={**header("?520ус000", OTHER_VIN if case == "different-vin" else VIN, "140150 км"),
                 "uncertain_positions": [f"plate: first character may be «н» or «{alternative}»"]},
     )
     _, record = await process(service, processor)
     draft = record.content
     assert draft.plate == plate
-    assert draft.photo_header_crop.plate == "?520ус797"
+    assert draft.photo_header_crop.plate == "?520ус000"
     if case != "same-letter":
         assert draft.photo_identity_issue or any(issue.field == "plate" for issue in validate_draft(draft))
         assert draft.photo_plate_match is None
@@ -900,7 +900,7 @@ async def test_first_letter_alphabet_does_not_make_two_plates(intake, case):
     assert draft.has_matching_photo_plate_proof
     assert warning not in draft.uncertainties
     legacy = draft.model_copy(update={
-        "plate_raw": "Н520ус797", "photo_plate_match": None,
+        "plate_raw": "Н520ус000", "photo_plate_match": None,
         "photo_identity_issue": "Госномер на фото прочитан неоднозначно. Сверьте его с оригиналом.",
     })
     async with service.sessions() as session:

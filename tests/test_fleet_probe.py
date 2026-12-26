@@ -16,7 +16,7 @@ from zakaz.fleet_sync import CachedHistoryReader
 from zakaz.one_c_search import FleetVehicle
 from zakaz.one_c_worker import OneCBackgroundDeferred, OneCReadError, OneCReadWorker
 
-CAR = FleetVehicle("00 01", "А123ВС77", "Test", "1111111111", "XTA210990Y1234567")
+CAR = FleetVehicle("00 01", "А123ВС00", "Test", "1111111111", "XTA210990Y1234567")
 OTHER = FleetVehicle("2", "", "Second", "", "")
 
 

@@ -35,7 +35,7 @@ from zakaz.storage import (
 
 NOW = datetime(2026, 12, 3, 10, 15, 30, tzinfo=UTC)
 DAY = timedelta(days=1)
-PLATE, OTHER_PLATE = "А123ВС777", "Х456УР799"
+PLATE, OTHER_PLATE = "А123ВС001", "Х456УР000"
 VIN = "XTA219010N1234567"
 TRACKER = StelsObject("tracker-1", "VIN234567", f"Автомобиль {PLATE}")
 OTHER = StelsObject("tracker-2", OTHER_PLATE, OTHER_PLATE)
@@ -299,7 +299,7 @@ async def test_two_cached_trackers_only_the_contested_one_pauses_and_restarts(se
     client = Registry()
     step = timedelta(hours=1)
     await mileage_daily.run_daily(sessions, client, now=NOW)
-    disputed = FleetVehicle("003", "Х001АХ77", "C", "3333333333", "ХTA219010N2234567")
+    disputed = FleetVehicle("003", "Х001АХ00", "C", "3333333333", "ХTA219010N2234567")
     await store.replace_current_fleet((*cars, disputed), started_at=NOW + step, base="Gamma")
     await mileage_daily.run_daily(sessions, client, now=NOW + step)
     assert _utc((await latest(sessions)).paused_at) == NOW + step

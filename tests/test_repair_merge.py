@@ -17,8 +17,8 @@ from zakaz.repair_merge import ArchiveRepair, RegisterRepair, merge_archive
 from zakaz.storage import Base
 from zakaz.vehicle_attachments import AttachmentLine, AttachmentParse, VehicleAttachmentStore
 
-PLATE = "А123ВС77"
-OTHER = "М501ОТ797"
+PLATE = "А123ВС00"
+OTHER = "М501ОТ000"
 DAY = date(2026, 11, 10)
 STAMP = datetime(2026, 11, 10, 12)
 TOTAL = Decimal("112.50")
@@ -56,7 +56,7 @@ def test_same_binary_same_vehicle_once_different_vehicles_require_attribution():
     rows, counts = merge_archive((), [ARCHIVE, replace(ARCHIVE, registration=OTHER)])
     assert {r[1] for r in rows} == {PLATE, OTHER}
     assert all(r[-1] is None for r in rows) and counts.review_rows == 2
-    rows, _ = merge_archive((), [replace(ARCHIVE, registration="A123BC 77")])
+    rows, _ = merge_archive((), [replace(ARCHIVE, registration="A123BC 00")])
     assert rows[0][1] == PLATE
 
 

@@ -35,8 +35,8 @@ from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument, SnapshotLine
 from zakaz.order_vin_queue import latest_old_orders_without_vin
 from zakaz.storage import Base, FleetOrderRow, FleetVehicleRow, ServiceMeta
 
-PLATE = "А123ВС77"
-OTHER = "М123КМ77"
+PLATE = "А123ВС00"
+OTHER = "М123КМ00"
 DAY = _last_due_day(datetime.now(UTC), ZoneInfo("Europe/Moscow"))
 
 
@@ -219,8 +219,8 @@ async def test_catalogue_search_and_live_fallback_for_new_vehicle(cache):
     await cache.ensure_current_fleet()
     await cache.store.save_register((), (PLATE, OTHER), started_at=datetime.now(UTC))
     assert await cache.search_plates("123") == (PLATE, OTHER)
-    cache.reader.search_plates.return_value = ("К777АА77",)
-    assert await cache.search_plates("777") == ("К777АА77",)
+    cache.reader.search_plates.return_value = ("К777АА00",)
+    assert await cache.search_plates("777") == ("К777АА00",)
     assert cache.reader.search_plates.await_count == 2
     await cache.store.save_history(OTHER, ())
     assert await cache.history(OTHER) == ()
@@ -273,7 +273,7 @@ async def test_full_source_refresh_handles_header_changes_backdating_and_hidden_
 
 async def test_failed_register_retries_the_export_without_individual_history_scan(cache):
     old = datetime.now(UTC) - timedelta(days=5)
-    historical = entries("В123ТТ99", 1)
+    historical = entries("В123ТТ00", 1)
     await cache.store.save_register((entries()[0], *historical), (PLATE,), started_at=old)
     cache.reader.order_register.side_effect = OneCReadError("Не подтверждена полнота общего реестра.")
     first = await cache.sync_fleet(DAY, pdf_limit=0)
@@ -398,15 +398,15 @@ async def test_cached_requests_during_long_register_scan_and_immediate_notice_on
         await asyncio.wait_for(started.wait(), 2)
         assert await asyncio.wait_for(cache.history(PLATE), 1) == rows
         with pytest.raises(OneCUnavailableError, match="сверка"):
-            await asyncio.wait_for(cache.history("С777АС77"), 1)
+            await asyncio.wait_for(cache.history("С777АС00"), 1)
     finally:
         finish.set()
         await job
 
 
 async def test_out_of_fleet_history_is_included_in_fragment_choices_with_coverage(cache):
-    outside = "В123ТТ99"
-    legacy = "С123ХХ99"
+    outside = "В123ТТ00"
+    legacy = "С123ХХ00"
     await cache.store.replace_fleet((FleetVehicle("legacy", legacy),))
     await cache.store.save_history(outside, entries(outside, 1))
     assert await cache.store.search_plates_with_coverage("123") == ((outside,), False)
@@ -424,7 +424,7 @@ async def test_out_of_fleet_history_is_included_in_fragment_choices_with_coverag
 
 
 @pytest.mark.parametrize("status", ["present", "absent", "error"])
-@pytest.mark.parametrize("plate", [PLATE, "В123ТТ99"])
+@pytest.mark.parametrize("plate", [PLATE, "В123ТТ00"])
 async def test_disappearing_row_requires_independent_confirmation_before_pdf_deletion(cache, status, plate):
     old = datetime.now(UTC) - timedelta(days=2)
     one, two, three = entries(plate, 3)
@@ -789,11 +789,11 @@ async def test_cached_requests_bypass_night_job_and_interactive_miss_is_next(cac
     job = asyncio.create_task(cache.sync_vehicle(OTHER, pdf_limit=1))
     await occupied.wait()
     assert await cache.history(PLATE) == entries()[:1]
-    interactive = asyncio.create_task(cache.history("А777ВВ77"))
+    interactive = asyncio.create_task(cache.history("А777ВВ00"))
     await asyncio.sleep(0)
     resume.set()
     await asyncio.gather(job, interactive)
-    assert trace == [OTHER, "А777ВВ77"]
+    assert trace == [OTHER, "А777ВВ00"]
 
 
 @pytest.mark.parametrize(("at", "first_day", "runs_now"), [
@@ -1132,7 +1132,7 @@ async def test_paused_overdue_fleet_sync_keeps_checkpoint_and_resumes_at_deadlin
 
 async def test_current_directory_snapshot_preserves_history_and_defends_new_forms(cache):
     from zakaz.one_c_fill import FillHeader, FillPlan
-    plate = "Р507АТ797"
+    plate = "Р507АТ000"
     old = (
         FleetVehicle("901", plate, "Volkswagen Polo", "9000000101"),
         FleetVehicle("9 003", plate, "Volkswagen Polo", "9000000102"),

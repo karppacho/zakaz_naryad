@@ -10,8 +10,8 @@ from zakaz.engine_due import (
 )
 
 DAY = date(2026, 12, 22)
-INVITE = EngineAlert("drivematics", "1c:a", "А123ВС77", "1c:2026:1", 10_000, 20_480, 480, "invite")
-CHECK = EngineAlert("stels", "1c:b", "М789ОР77", "1c:2026:2", 20_000, 30_550, 550, "verify")
+INVITE = EngineAlert("drivematics", "1c:a", "А123ВС00", "1c:2026:1", 10_000, 20_480, 480, "invite")
+CHECK = EngineAlert("stels", "1c:b", "М789ОР00", "1c:2026:2", 20_000, 30_550, 550, "verify")
 
 
 def message(*alerts):
@@ -20,15 +20,15 @@ def message(*alerts):
 
 
 def test_approved_message_is_grouped_by_action_then_car():
-    second = replace(INVITE, plate="В456ЕК77", vehicle_key="1c:c", overrun_km=320)
+    second = replace(INVITE, plate="В456ЕК00", vehicle_key="1c:c", overrun_km=320)
     gearbox = replace(second, unit="gearbox", overrun_km=210)
     assert message(CHECK, gearbox, second, INVITE) == (
         "ТО · 22 декабря\n\n"
         "Пригласить на ТО\n"
-        "А123ВС77 — ДВС, перепробег 480 км\n"
-        "В456ЕК77 — ДВС, перепробег 320 км; КПП, 210 км\n\n"
+        "А123ВС00 — ДВС, перепробег 480 км\n"
+        "В456ЕК00 — ДВС, перепробег 320 км; КПП, 210 км\n\n"
         "Уточнить у водителя показания одометра\n"
-        "М789ОР77 — запросить текущий пробег. По GPS возможен перепробег ДВС."
+        "М789ОР00 — запросить текущий пробег. По GPS возможен перепробег ДВС."
     )
 
 
@@ -50,7 +50,7 @@ def test_mixed_car_does_not_promote_the_estimate_to_an_invitation():
 
 
 def test_show_only_new_actions_and_never_publish_internal_review_rows():
-    issue = EngineReading("stels", "1c:c", "Т500АТ77", issue="Проверить привязку трекера")
+    issue = EngineReading("stels", "1c:c", "Т500АТ00", issue="Проверить привязку трекера")
     digest = evaluate([issue], {})
     digest.alerts = (CHECK, INVITE)
     body = format_maintenance_message(date(2027, 1, 1), [INVITE], digest)

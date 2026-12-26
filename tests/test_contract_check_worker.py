@@ -338,7 +338,7 @@ async def test_manual_job_preempts_alpha_and_only_proceeds_after_confirmed_resto
     collection = asyncio.create_task(reader.collect_contract_base("Alpha"))
     try:
         assert await asyncio.to_thread(entered.wait, 2)
-        manual = asyncio.create_task(reader.preview_fill(None) if modal else reader.read_current("А123ВС799"))
+        manual = asyncio.create_task(reader.preview_fill(None) if modal else reader.read_current("А123ВС000"))
         async with asyncio.timeout(2):
             while reader._job is None:
                 await asyncio.sleep(0)
@@ -350,14 +350,14 @@ async def test_manual_job_preempts_alpha_and_only_proceeds_after_confirmed_resto
                 await asyncio.wait_for(collection, 2)
             assert backend.preview_calls == 0
             with pytest.raises(OneCUnavailableError, match="Верните исходную форму"):
-                await reader.read_current("А123ВС799")
+                await reader.read_current("А123ВС000")
             with pytest.raises(OneCFillWaiting, match="Верните исходную форму"):
                 await reader.preview_fill(None)
             assert backend.writes == []
             assert page.form == "statuses" and page.modal
             page.modal = False
             page.form = "original-order-tab-and-fields"
-            assert await reader.read_current("А123ВС799") is page
+            assert await reader.read_current("А123ВС000") is page
         else:
             assert await asyncio.wait_for(manual, 2) is page
             with pytest.raises(OneCReadError, match="Сверка Alpha отложена"):
@@ -420,7 +420,7 @@ async def test_scheduled_alpha_work_defers_without_blocking_a_later_manual_pdf(
     backend = Browser(tmp_path, page)
     reader = worker(tmp_path, backend)
     entered, release = threading.Event(), threading.Event()
-    order = OrderCandidate("TEST-1", "01.01.2026", "А123ВС799")
+    order = OrderCandidate("TEST-1", "01.01.2026", "А123ВС000")
 
     def capture(tab, _base):
         tab.form = "statuses"
@@ -527,11 +527,11 @@ async def test_cancel_during_step_restores_same_form_or_blocks_later_read(tmp_pa
         assert await asyncio.to_thread(cleaned.wait, 2)
         if modal:
             with pytest.raises(OneCUnavailableError, match="Верните исходную форму"):
-                await asyncio.wait_for(reader.read_current("А123ВС799"), 2)
+                await asyncio.wait_for(reader.read_current("А123ВС000"), 2)
             assert backend.read_forms == [] and page.restores == []
             page.modal = False
             page.form = "original"
-        assert await asyncio.wait_for(reader.read_current("А123ВС799"), 2) is page
+        assert await asyncio.wait_for(reader.read_current("А123ВС000"), 2) is page
         assert backend.read_forms == ["original"]
         assert page.restores == ([] if modal else ["original"])
         assert not backend.closed and not page.closed
@@ -567,7 +567,7 @@ async def test_manual_order_wakes_broker_before_background_beta_report_is_ready(
     try:
         assert await asyncio.to_thread(reporting.wait, 2)
         assert await asyncio.wait_for(reader.current_fleet_vehicles(), 1) == "alpha-catalogue"
-        assert await asyncio.wait_for(reader.read_current("А123ВС799"), 1) is primary
+        assert await asyncio.wait_for(reader.read_current("А123ВС000"), 1) is primary
         assert not collection.done()
         assert polls[2] - polls[0] >= 0.035
         available.set()
@@ -597,7 +597,7 @@ async def test_unexpected_collection_error_preserves_browser_and_retry(tmp_path,
         assert "private" not in str(failed.value)
         assert not backend.closed
         assert await reader.collect_contract_base("Gamma") == "Gamma"
-        assert await reader.read_current("А123ВС799") is primary
+        assert await reader.read_current("А123ВС000") is primary
         assert backend.read_forms == ["original"]
     finally:
         await reader.close()

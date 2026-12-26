@@ -43,7 +43,7 @@ from zakaz.storage import Base, CurrentFleetVehicleRow, ServiceMeta
 NOW = datetime(2026, 12, 22, 12, tzinfo=UTC)
 CHECKED = NOW - timedelta(hours=1)
 PERIOD_START = CHECKED - timedelta(hours=1)
-PLATE, OTHER_PLATE = "А123ВС777", "Х456УР799"
+PLATE, OTHER_PLATE = "А123ВС001", "Х456УР000"
 VIN, OTHER_VIN = "XTA219010N1234567", "XWEHN512BK0009876"
 PROOF = Assignment(PLATE, "tracker-1", "001", VIN,
                    NOW - timedelta(days=5), PERIOD_START, "Монтажный акт 42, журнал СТЕЛС")

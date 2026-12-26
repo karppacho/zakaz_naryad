@@ -65,7 +65,7 @@ def image_bytes(color="white"):
 
 def complete_draft():
     return Draft(
-        plate="А123ВС797",
+        plate="А123ВС002",
         mileage=123456,
         works=[
             WorkLine(
@@ -101,10 +101,10 @@ async def store_vehicle_draft(service, draft, attachment):
 def openai_draft_with_plate_alternatives(*alternatives):
     return complete_draft().model_copy(update={
         "ocr_engine": "openai:test",
-        "plate": "Т503АВ997",
-        "plate_raw": "T503AB 997",
+        "plate": "Т503АВ000",
+        "plate_raw": "T503AB 000",
         "model": "BELGEE X50",
-        "uncertainties": ["Сверьте госномер: " + " или ".join(("Т503АВ997", *alternatives))],
+        "uncertainties": ["Сверьте госномер: " + " или ".join(("Т503АВ000", *alternatives))],
     })
 
 
@@ -117,20 +117,20 @@ async def add_plate_cards(service, *, fleet=(), oil=()):
 
 
 @pytest.mark.parametrize(("source_model", "fleet", "oil", "expected_model"), [
-    pytest.param("BELGEE X50", [("1", "Т503АВ997", "BELGEE X50")], [], "BELGEE X50", id="fleet"),
-    pytest.param("BELGEE X50", [], [("1", "Т503АВ997", "Belgee X50")], "BELGEE X50", id="oil"),
-    pytest.param(None, [("1", "Т503АВ997", "BELGEE X50")], [], "BELGEE X50", id="no-photo-model"),
-    pytest.param("Geely Atlas", [("9 028", "Т503АВ997", "BELGEE X70")],
-                 [("9028", "Т503АВ997", "Belgee X70")], "BELGEE X70", id="both"),
-    pytest.param("Geely Atlas", [("1", "Т503АВ997", "BELGEE X70")],
-                 [("1", "Т503АВ997", "Geely Atlas")], "BELGEE X70", id="stale-oil-model"),
-    pytest.param("Geely Atlas", [("1", "Т503АВ997", "BELGEE X70")],
-                 [("2", "Т503АВ997", "Geely Atlas")], "BELGEE X70", id="stale-oil-code"),
+    pytest.param("BELGEE X50", [("1", "Т503АВ000", "BELGEE X50")], [], "BELGEE X50", id="fleet"),
+    pytest.param("BELGEE X50", [], [("1", "Т503АВ000", "Belgee X50")], "BELGEE X50", id="oil"),
+    pytest.param(None, [("1", "Т503АВ000", "BELGEE X50")], [], "BELGEE X50", id="no-photo-model"),
+    pytest.param("Geely Atlas", [("9 028", "Т503АВ000", "BELGEE X70")],
+                 [("9028", "Т503АВ000", "Belgee X70")], "BELGEE X70", id="both"),
+    pytest.param("Geely Atlas", [("1", "Т503АВ000", "BELGEE X70")],
+                 [("1", "Т503АВ000", "Geely Atlas")], "BELGEE X70", id="stale-oil-model"),
+    pytest.param("Geely Atlas", [("1", "Т503АВ000", "BELGEE X70")],
+                 [("2", "Т503АВ000", "Geely Atlas")], "BELGEE X70", id="stale-oil-code"),
 ])
 async def test_save_photo_drops_ocr_v_alternative_for_one_matching_card(service, source_model, fleet, oil,
                                                                       expected_model):
     await add_plate_cards(service, fleet=fleet, oil=oil)
-    draft = openai_draft_with_plate_alternatives("Т503АV997").model_copy(update={"model": source_model})
+    draft = openai_draft_with_plate_alternatives("Т503АV000").model_copy(update={"model": source_model})
     _, page, record = await stored_draft(service, content=draft)
     expected = draft.model_copy(update={"uncertainties": [], "pages": [page.id], "model": expected_model})
     assert record.version == 1 and record.state == "ready_for_review"
@@ -140,18 +140,18 @@ async def test_save_photo_drops_ocr_v_alternative_for_one_matching_card(service,
 
 @pytest.mark.parametrize(("updates", "fleet", "oil"), [
     pytest.param({}, [], [], id="no-card"),
-    pytest.param({}, [("1", "Т503АВ997", "")], [], id="no-card-model"),
-    pytest.param({}, [("1", "Т503АВ997", "BELGEE X50"), ("2", "Т503АВ997", "BELGEE X70")], [],
+    pytest.param({}, [("1", "Т503АВ000", "")], [], id="no-card-model"),
+    pytest.param({}, [("1", "Т503АВ000", "BELGEE X50"), ("2", "Т503АВ000", "BELGEE X70")], [],
                  id="duplicate-fleet-cards"),
-    pytest.param({}, [("1", "Т503АВ197", "BELGEE X50")], [], id="different-card-region"),
-    pytest.param({"plate_raw": "Т50?АВ997"}, [("1", "Т503АВ997", "BELGEE X50")], [],
+    pytest.param({}, [("1", "Т503АВ001", "BELGEE X50")], [], id="different-card-region"),
+    pytest.param({"plate_raw": "Т50?АВ000"}, [("1", "Т503АВ000", "BELGEE X50")], [],
                  id="unclear-raw-plate"),
-    pytest.param({"plate": None}, [("1", "Т503АВ997", "BELGEE X50")], [], id="missing-selected-plate"),
-    pytest.param({"ocr_engine": "manual"}, [("1", "Т503АВ997", "BELGEE X50")], [], id="manual"),
+    pytest.param({"plate": None}, [("1", "Т503АВ000", "BELGEE X50")], [], id="missing-selected-plate"),
+    pytest.param({"ocr_engine": "manual"}, [("1", "Т503АВ000", "BELGEE X50")], [], id="manual"),
 ])
 async def test_save_photo_keeps_ocr_v_alternative_without_unique_matching_evidence(service, updates, fleet, oil):
     await add_plate_cards(service, fleet=fleet, oil=oil)
-    draft = openai_draft_with_plate_alternatives("Т503АV997").model_copy(update=updates)
+    draft = openai_draft_with_plate_alternatives("Т503АV000").model_copy(update=updates)
     _, _, record = await stored_draft(service, content=draft)
     assert record.state == "needs_clarification"
     assert record.content.uncertainties == draft.uncertainties
@@ -159,19 +159,19 @@ async def test_save_photo_keeps_ocr_v_alternative_without_unique_matching_eviden
 
 
 async def test_save_photo_removes_only_the_ocr_v_alternative_from_a_mixed_warning(service):
-    await add_plate_cards(service, fleet=[("1", "Т503АВ997", "BELGEE X50")])
-    draft = openai_draft_with_plate_alternatives("Т503АV997", "Т503АВ197")
+    await add_plate_cards(service, fleet=[("1", "Т503АВ000", "BELGEE X50")])
+    draft = openai_draft_with_plate_alternatives("Т503АV000", "Т503АВ001")
     draft.uncertainties.append("Сверьте цену второй позиции.")
     _, _, record = await stored_draft(service, content=draft)
     assert record.state == "needs_clarification"
     assert record.content.uncertainties == [
-        "Сверьте госномер: Т503АВ997 или Т503АВ197", "Сверьте цену второй позиции.",
+        "Сверьте госномер: Т503АВ000 или Т503АВ001", "Сверьте цену второй позиции.",
     ]
 
 
 async def test_save_photo_does_not_apply_fleet_model_with_another_full_plate_candidate(service):
-    await add_plate_cards(service, fleet=[("1", "Т503АВ997", "BELGEE X70")])
-    draft = openai_draft_with_plate_alternatives("Т503АВ197").model_copy(update={"model": "Geely Atlas"})
+    await add_plate_cards(service, fleet=[("1", "Т503АВ000", "BELGEE X70")])
+    draft = openai_draft_with_plate_alternatives("Т503АВ001").model_copy(update={"model": "Geely Atlas"})
     _, _, saved = await stored_draft(service, content=draft)
     assert saved.content.model == "Geely Atlas"
     assert saved.content.uncertainties == draft.uncertainties
@@ -182,12 +182,12 @@ async def test_save_photo_does_not_apply_fleet_model_with_another_full_plate_can
 async def test_unique_fleet_model_is_used_on_save_and_manual_plate_edit(service, attachment):
     from zakaz.bot import edit_draft
 
-    await add_plate_cards(service, fleet=[("1", "А123ВС797", "BELGEE X70"), ("2", "Т503АВ997", "BELGEE X50")])
-    source = complete_draft().model_copy(update={"model": "Geely Atlas", "plate_raw": "A123BC 797"})
+    await add_plate_cards(service, fleet=[("1", "А123ВС002", "BELGEE X70"), ("2", "Т503АВ000", "BELGEE X50")])
+    source = complete_draft().model_copy(update={"model": "Geely Atlas", "plate_raw": "A123BC 002"})
     _, _, created = await store_vehicle_draft(service, source, attachment)
     assert created.state == "ready_for_review"
     assert created.content.model == "BELGEE X70"
-    assert created.content.plate_raw == "A123BC 797"
+    assert created.content.plate_raw == "A123BC 002"
     assert created.content.is_supplier_pdf is (attachment == "pdf")
     assert created.content.works == source.works
     assert created.content.total == source.total
@@ -197,11 +197,11 @@ async def test_unique_fleet_model_is_used_on_save_and_manual_plate_edit(service,
     assert event["details"]["source_model"] == "Geely Atlas"
     assert event["details"]["after"]["model"] == "BELGEE X70"
 
-    edited = edit_draft(created.content, "plate", "T503AB 997")
+    edited = edit_draft(created.content, "plate", "T503AB 000")
     saved = await service.replace_draft(200, created.id, created.version, edited)
     assert saved.version == 2 and saved.state == "ready_for_review"
-    assert saved.content.plate == "Т503АВ997"
-    assert saved.content.plate_raw == "T503AB 997"
+    assert saved.content.plate == "Т503АВ000"
+    assert saved.content.plate_raw == "T503AB 000"
     assert saved.content.model == "BELGEE X50"
     assert saved.content.works == source.works
     assert saved.content.is_supplier_pdf is (attachment == "pdf")
@@ -547,11 +547,11 @@ async def test_restart_preserves_drafts_and_recovers_interrupted_processing(serv
 
 
 async def test_bot_start_revises_saved_ocr_v_alternative_once(service):
-    draft = openai_draft_with_plate_alternatives("Т503АV997")
+    draft = openai_draft_with_plate_alternatives("Т503АV000")
     _, _, record = await stored_draft(service, content=draft)
     assert record.version == 1 and record.state == "needs_clarification"
     assert record.content.uncertainties == draft.uncertainties
-    await add_plate_cards(service, fleet=[("1", "Т503АВ997", "BELGEE X50")])
+    await add_plate_cards(service, fleet=[("1", "Т503АВ000", "BELGEE X50")])
 
     expected = record.content.model_copy(update={"version": 2, "uncertainties": []})
     await service.initialize(recover_interrupted=True)
@@ -577,7 +577,7 @@ async def test_bot_start_retries_pending_oil_for_a_single_dated_engine_service(s
         ]), expected_count=2,
     )
     async with service.sessions.begin() as session:
-        session.add(OilVehicleRow(code="1", plate="А123ВС797", model="EXEED LX", gearbox="АКПП",
+        session.add(OilVehicleRow(code="1", plate="А123ВС002", model="EXEED LX", gearbox="АКПП",
                                   registration_certificate=""))
 
     source = complete_draft().model_copy(update={
@@ -646,7 +646,7 @@ async def test_bot_start_retries_pending_oil_for_a_single_dated_engine_service(s
 
 
 async def test_bot_start_refreshes_open_drafts_from_fleet_once(service):
-    plate = "Р506УМ797"
+    plate = "Р506УМ000"
     source = complete_draft().model_copy(update={"plate": plate, "plate_raw": plate, "model": "Geely Atlas"})
     source.works[0].name = "ТО ДВС"
     source.materials = [MaterialProposal(name="Фильтр", article="FA2966", quantity=1, unit="шт")]

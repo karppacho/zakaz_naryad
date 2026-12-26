@@ -50,7 +50,7 @@ async def test_status_reports_lag_and_hides_odometer_from_an_old_binding(tmp_pat
     sessions = async_sessionmaker(engine)
     now = datetime.now(UTC)
     today = now.astimezone(MSK).date()
-    plate = "А123ВС77"
+    plate = "А123ВС00"
     try:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
@@ -59,7 +59,7 @@ async def test_status_reports_lag_and_hides_odometer_from_an_old_binding(tmp_pat
             session.add_all([
                 MileageVehicle(plate=plate, since=today, checked_at=now, status="binding_review",
                                detail="Трекер заменён.", reading_km=76543, reading_at=now),
-                MileageVehicle(plate="А456ВС77", since=today - timedelta(days=5),
+                MileageVehicle(plate="А456ВС00", since=today - timedelta(days=5),
                                checked_at=now, through=today - timedelta(days=3), status="partial"),
             ])
         lines = await _status(path, plate)
@@ -85,7 +85,7 @@ async def test_status_separates_current_binding_partial_version_and_legacy_track
     def to_ms(moment):
         return int(moment.timestamp() * 1000)
 
-    plate, other = "А123ВС77", "А456ВС77"
+    plate, other = "А123ВС00", "А456ВС00"
     stamp = (start - timedelta(days=40)).astimezone(MSK).strftime("%d.%m.%Y %H:%M:%S")
     order = OrderCandidate("reference", stamp, plate, 10000)
     try:
@@ -154,7 +154,7 @@ async def test_operator_cli_requires_explicit_database_date_and_basis(tmp_path, 
     monkeypatch.setattr(mileage_commands, "stels_client", lambda _: None)
     moment = datetime.now(UTC) - timedelta(minutes=5)
     timestamp = moment.isoformat()
-    plate = "А123ВС77"
+    plate = "А123ВС00"
     try:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)

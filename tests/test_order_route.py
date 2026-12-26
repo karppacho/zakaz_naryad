@@ -8,7 +8,7 @@ from zakaz.one_c_search import FleetVehicle
 from zakaz.one_c_worker import OneCReadError
 from zakaz.order_route import choose_base, confirm_route, validate_route
 
-PLATE = "Р123СУ797"
+PLATE = "Р123СУ000"
 VIN = "XTA12345678901234"
 RECORD = FleetVehicle("1", PLATE, "BELGEE X70", "1111111111", VIN, "Филиал Б")
 Beta = FleetVehicle("2", PLATE, "BELGEE X70", "2222222222", VIN)
@@ -29,7 +29,7 @@ def test_division_decides_and_target_uses_its_own_certificate():
     with pytest.raises(OneCReadError):
         validate_route(replace(plan, route=None))
     with pytest.raises(OneCReadError):
-        validate_route(replace(plan, header=replace(plan.header, plate="В456ВВ777")))
+        validate_route(replace(plan, header=replace(plan.header, plate="В456ВВ000")))
 
 
 @pytest.mark.parametrize("division", [None, "", "   ", "—", "Не указано", "Филиал Б / Север"])
@@ -39,7 +39,7 @@ def test_missing_or_unclear_division_never_defaults_to_alpha(division):
 
 
 @pytest.mark.parametrize("change", [{"vin": "XTA12345678901235"}, {"model": "Другая"},
-                                    {"registration_certificate": None}, {"registration": "В456ВВ777"}])
+                                    {"registration_certificate": None}, {"registration": "В456ВВ000"}])
 def test_cross_base_identity_conflict_stops(change):
     with pytest.raises(OneCReadError):
         confirm_route(PLATE, RECORD.model, VIN, RECORD, replace(Beta, **change))

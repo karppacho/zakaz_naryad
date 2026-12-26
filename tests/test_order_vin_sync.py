@@ -14,7 +14,7 @@ from zakaz.one_c_search import OrderCandidate
 from zakaz.order_vin_sync import backfill_cached_order_vins, order_vin_sync_loop
 from zakaz.storage import Base, FleetOrderRow
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 VIN = "XTA219010B0001234"
 ORDER = OrderCandidate("00606", "05.11.2026 08:45:30", PLATE)
 

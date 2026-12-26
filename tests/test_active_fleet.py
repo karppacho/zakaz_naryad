@@ -9,8 +9,8 @@ from zakaz.fleet_store import HistoryStore
 from zakaz.one_c_search import FleetVehicle
 from zakaz.storage import Base, FleetVehicleRow
 
-PLATE = "А123ВС77"
-SECOND = "В456ЕК799"
+PLATE = "А123ВС00"
+SECOND = "В456ЕК000"
 VIN = "XTA219010B0001234"
 OTHER = "XWEHN512BK0001234"
 NOW = datetime(2026, 12, 16, tzinfo=UTC)
@@ -112,7 +112,7 @@ async def test_cached_suffix_requires_all_three_readable_catalogues_and_unique_t
 async def test_suffix_veto_is_local_to_a_real_competitor(store, problem, allow):
     for base in ("Alpha", "Beta"):
         await store.replace_current_fleet((car("1"),), started_at=NOW, base=base)
-    safe = car("2", "М666ХО77", "XWEHN512BK0007654")
+    safe = car("2", "М666ХО00", "XWEHN512BK0007654")
     await store.replace_current_fleet((safe, car("3", SECOND, problem)), started_at=NOW, base="Gamma")
     fleet = await active(store)
     assert fleet.suffix_is_unique(VIN) is allow

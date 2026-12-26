@@ -21,8 +21,8 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-PLATE = "А123ВС77"
-SECOND = "В123ВС77"
+PLATE = "А123ВС00"
+SECOND = "В123ВС00"
 NOW = datetime(2026, 11, 27, 12, tzinfo=UTC)
 
 
@@ -61,7 +61,7 @@ async def test_independent_engine_and_gearbox_services(sessions):
             row("105", "28.11.2026 9:10:11", 10900, works=[("ТО АКПП", 1)]),
             row("106", "26.11.2026 8:10:11", 1000, plate=SECOND),
         ])
-    data = await load_maintenance_anchors(sessions, now=NOW, plates=["A123BC77"])
+    data = await load_maintenance_anchors(sessions, now=NOW, plates=["A123BC00"])
     assert set(data) == {PLATE}
     item = data[PLATE]
     assert item.mileage == 10400

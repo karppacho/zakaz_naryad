@@ -1,6 +1,14 @@
+import os
 from pathlib import Path
 
 import pytest
+
+
+def pytest_runtest_setup(item):
+    for marker, flag in (("chrome", "ZAKAZ_RUN_BROWSER_CHECK"),
+                         ("contract_edge", "ZAKAZ_RUN_CONTRACT_EDGE")):
+        if item.get_closest_marker(marker) and os.environ.get(flag) != "1":
+            pytest.skip(f"Set {flag}=1 to run these browser checks")
 
 
 @pytest.fixture

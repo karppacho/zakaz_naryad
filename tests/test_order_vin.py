@@ -71,7 +71,7 @@ def test_ignores_customer_equipment_body_and_unlabelled_serials(end):
 
 
 def test_pdf_registration_for_another_car_cannot_supply_a_vin():
-    assert order_document_vin_from_text(snapshot(), f"Гос. №: А123ВС77\nVIN: {VIN}") is None
+    assert order_document_vin_from_text(snapshot(), f"Гос. №: А123ВС00\nVIN: {VIN}") is None
 
 
 @pytest.mark.parametrize("value", [None, 12345678901234567, "0" * 17, "X" * 17, VIN[:-1],

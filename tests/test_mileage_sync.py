@@ -24,7 +24,7 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 START = datetime(2026, 11, 25, 10, tzinfo=UTC)
 
 
@@ -35,9 +35,9 @@ def row(number, stamp, km):
 
 
 def test_both_uid_and_plate_must_be_unambiguous():
-    assert match_objects([StelsObject("1", PLATE), StelsObject("1", "B456BC77")]) == {}
-    assert match_objects([StelsObject("1", PLATE), StelsObject("2", "A123BC77")]) == {}
-    assert match_objects([StelsObject("1", PLATE), StelsObject("1", "A123BC77")]) == {PLATE: "1"}
+    assert match_objects([StelsObject("1", PLATE), StelsObject("1", "B456BC00")]) == {}
+    assert match_objects([StelsObject("1", PLATE), StelsObject("2", "A123BC00")]) == {}
+    assert match_objects([StelsObject("1", PLATE), StelsObject("1", "A123BC00")]) == {PLATE: "1"}
 
 
 @pytest.mark.parametrize("case", ["legacy", "full_after_legacy", "interrupted", "proved"])
@@ -116,7 +116,7 @@ async def test_readonly_history_and_incremental_mileage_with_rebase(tmp_path, au
     class Stels:
         calls = []
         name = PLATE
-        registration = vin if auto_match else "A123BC77"
+        registration = vin if auto_match else "A123BC00"
         extra_objects = ()
 
         async def list_objects(self):
@@ -181,7 +181,7 @@ async def test_readonly_history_and_incremental_mileage_with_rebase(tmp_path, au
                     assert await sync_mileage(source, store, client, later) == (0, [], 0)
                     assert client.calls == calls_before
                     client.extra_objects = ()
-                client.name = "В456ВС77"
+                client.name = "В456ВС00"
                 assert await sync_mileage(source, store, client, end) == (0, [], 0)
                 assert client.calls == calls_before
             with pytest.raises(ValueError, match="отдельный файл"):

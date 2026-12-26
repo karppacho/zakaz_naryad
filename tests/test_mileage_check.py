@@ -20,7 +20,7 @@ from zakaz.mileage_ledger import MileageLedger
 from zakaz.stels import GpsPoint, StelsObject
 from zakaz.storage import CURRENT_FLEET_CATALOGUE, Base, CurrentFleetVehicleRow, ServiceMeta
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 START = datetime(2026, 10, 10, 7, tzinfo=UTC)
 
 
@@ -134,7 +134,7 @@ async def test_live_limit_is_checked_before_network_and_disputed_uid_gets_no_pos
     with pytest.raises(ValueError, match="двух суток"):
         await check._run(PLATE, "2026-10-10", "2026-10-20", False, True, None)
     client = FakeStels([fix(0, 37), fix(5, 37.01)])
-    client.objects = [StelsObject("u1", PLATE, "А765ВС77")]
+    client.objects = [StelsObject("u1", PLATE, "А765ВС00")]
     with pytest.raises(ValueError, match="связи госномера"):
         await check.mileage_report(client, PLATE, check.MileagePeriod(START, START + timedelta(hours=5)))
     assert not client.calls

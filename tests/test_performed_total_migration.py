@@ -26,7 +26,7 @@ def test_only_proven_unsubmitted_human_edits_get_a_new_revision(tmp_path):
     tables = schema.tables
     drafts, audit = tables["drafts"], tables["audit_events"]
     jobs, choices = tables["fill_jobs"], tables["draft_work_choices"]
-    first = Draft(source_number="101", plate="О512ОВ797", mileage=100, total=62000,
+    first = Draft(source_number="101", plate="О512ОВ000", mileage=100, total=62000,
                   works=[WorkLine(name="Термостат", amount=6000, quantity=1, price=6000,
                                   one_c_name="Замена термостата", work_decision_revision="original"),
                          WorkLine(name="Ремонт", amount=56000, quantity=1, price=56000)]).model_dump(mode="json")

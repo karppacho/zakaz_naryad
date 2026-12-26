@@ -29,7 +29,7 @@ def database(tmp_path):
         with engine.begin() as conn:
             conn.execute(ServiceMeta.__table__.insert(), dict(key=CURRENT_FLEET_CATALOGUE, value="2026-12-22T19:00:00+00:00"))
             for i, (model, gearbox, _) in enumerate(STANDARDS, 1):
-                plate = f"А10{i}ВС799"
+                plate = f"А10{i}ВС000"
                 conn.execute(OilStandardRow.__table__.insert(), dict(
                     model_key=f"LADA {model.upper()}", make="Lada", model=model, gearbox=gearbox,
                     engine_oil="ДВС", engine_litres="4", gearbox_oil="КПП", gearbox_litres="5",
@@ -66,7 +66,7 @@ async def test_only_confirmed_intervals_change_and_overrun_starts_after_the_limi
         intervals = await load_gearbox_intervals(sessions)
     assert len(intervals) == 3
     for i, (_, _, expected) in enumerate(STANDARDS, 1):
-        plate = f"А10{i}ВС799"
+        plate = f"А10{i}ВС000"
         actual = intervals[plate, str(i)]
         assert actual == expected
         for extra in (0, 1):

@@ -24,7 +24,7 @@ ALIASES = {PAPER_ARTICLE: ALIAS}
 
 
 def lamp_order(*, quantity=2, name=LAMP_WORK, **work_fields):
-    return Draft(source_number="318", plate="А123ВС777", mileage=10000, ocr_engine="openai:test",
+    return Draft(source_number="318", plate="А123ВС001", mileage=10000, ocr_engine="openai:test",
                  total=600, works=[WorkLine(name=name, quantity=quantity, price=300, amount=600,
                                            part_codes=[PAPER_ARTICLE], **work_fields)])
 

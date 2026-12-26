@@ -3,7 +3,6 @@
 import copy
 import importlib.util
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -177,7 +176,7 @@ def test_short_grid_is_only_saved_after_all_counted_rows_appear(reader, kit, tmp
 @pytest.mark.parametrize("material_counts,confirmed_empty", [([0], True), ([], False)])
 def test_history_order_with_optional_fields_and_empty_rendered_table(reader, kit, tmp_path, material_counts, confirmed_empty):
     meta = metadata()
-    meta["general"] = {"vehicle": "А123ВС799 - Тестовая машина"}
+    meta["general"] = {"vehicle": "А123ВС000 - Тестовая машина"}
     meta["tab_counts"]["customer_materials"] = material_counts
     frame = Frame(kit.ONE_C_URL, meta)
     page = Page([frame], kit.ONE_C_URL)
@@ -196,7 +195,7 @@ def test_history_order_with_optional_fields_and_empty_rendered_table(reader, kit
     capture(session, "works")
     frame.tables = [table("materials_observed", 0)]
     snapshot = load_one_c_snapshot(capture(session, "materials"))
-    assert snapshot.plate == "А123ВС799" and snapshot.mileage is None
+    assert snapshot.plate == "А123ВС000" and snapshot.mileage is None
     assert len(snapshot.works) == 1 and snapshot.materials == []
     assert snapshot.source_row_counts_verified == confirmed_empty
     assert ("materials.row_count_unverified" in snapshot.issues) == (not confirmed_empty)
@@ -206,7 +205,7 @@ def test_history_order_with_optional_fields_and_empty_rendered_table(reader, kit
 @pytest.mark.parametrize("mirrored", [False, True])
 def test_history_reads_customer_and_sto_tables_separately(reader, kit, tmp_path, empty, mirrored):
     meta = metadata()
-    meta["general"] = {"vehicle": "А123ВС799"}
+    meta["general"] = {"vehicle": "А123ВС000"}
     meta["tab_counts"].update(customer_materials=[] if empty else [1], sto_materials=[] if empty else [1])
     frame = Frame(kit.ONE_C_URL, meta)
     page = Page([frame], kit.ONE_C_URL)
@@ -429,10 +428,7 @@ def test_reset_starts_new_file_preserving_previous_document(reader, kit, tmp_pat
     assert json.loads(second.read_text(encoding="utf-8"))["document"]["number"] == "TEST-002"
 
 
-@pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-    reason="Opt-in real Chromium check: ZAKAZ_RUN_BROWSER_CHECK=1",
-)
+@pytest.mark.chrome
 def test_actual_browser_three_sections_counts_headings_and_private_fields(tmp_path, kit):
     chromium = kit.find_chrome() if sys.platform == "win32" else shutil.which("chromium")
     python = sys.executable if sys.platform == "win32" else sys._base_executable
@@ -575,7 +571,7 @@ with sync_playwright() as pw:
     old = 'Заказ-наряд TEST-001 от 12.11.2026 12:13:21'
     active = f'<div id="VW_page2headerTopLine_title" class="toplineBoxTitle" title="{selected}"></div>'
     tab = f'<div id="openedCell_cmd_11111111-2222-3333-4444-555555555555" class="openedItem dots select" title="{selected}">{selected}</div>'
-    general_input = '<input id="form2_ТС1_i0" value="А123ВС799">'
+    general_input = '<input id="form2_ТС1_i0" value="А123ВС000">'
     def metadata_for(header, selected_tab, heading=''):
         page.set_content(general_input + header + '<div id="openedCell_cont"><div class="openedItem dots">' +
                          old + '</div>' + selected_tab + '</div>' + heading)

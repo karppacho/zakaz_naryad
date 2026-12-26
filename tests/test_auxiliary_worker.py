@@ -26,7 +26,7 @@ PERIOD = Period(date(2026, 12, 21), date(2026, 12, 22))
 
 
 def job(base):
-    return PdfJob(OrderKey(base, "А123ВС77", "26122280001", "22.12.2026 12:00:00"), "revision")
+    return PdfJob(OrderKey(base, "А123ВС00", "26122280001", "22.12.2026 12:00:00"), "revision")
 
 
 @pytest.fixture
@@ -69,7 +69,7 @@ async def test_auxiliary_exports_share_worker_without_starting_or_writing(broker
     assert worker._thread.ident != threading.get_ident()
     backend.start.assert_called_once()
     with pytest.raises(OneCReadError):
-        await worker.history("А123ВС77", base="Gamma")
+        await worker.history("А123ВС00", base="Gamma")
     with pytest.raises(OneCReadError):
         await worker.export_base_register(ExportStore(tmp_path, "Alpha"), PERIOD)
     with pytest.raises(OneCReadError):
@@ -132,7 +132,7 @@ async def test_real_request_cancels_auxiliary_read_before_taking_the_browser(bro
     assert await asyncio.to_thread(started.wait, 2)
     with pytest.raises(OneCBackgroundDeferred):
         await worker.export_base_pdf(store, job(store.base))
-    assert await worker.read_current("А123ВС77") == "order"
+    assert await worker.read_current("А123ВС00") == "order"
     with pytest.raises(OneCBackgroundDeferred):
         await active
 
@@ -157,7 +157,7 @@ async def test_manual_order_interrupts_batch_at_outer_cache_lock(broker, tmp_pat
         assert await asyncio.to_thread(entered.wait, 2)
         async with cache._interactive_browser(for_fill=for_fill):
             assert cleaned.is_set()
-            assert await worker.read_current("А123ВС77") == "manual"
+            assert await worker.read_current("А123ВС00") == "manual"
     finally:
         with pytest.raises(ExportError, match="^busy$"):
             await task
@@ -194,7 +194,7 @@ async def test_manual_request_before_export_starts_never_returns_false_success(b
         await asyncio.sleep(0)
         assert worker._job is not None
         cancelled = worker._job.cancelled
-        manual = asyncio.create_task(worker.read_current("А123ВС77"))
+        manual = asyncio.create_task(worker.read_current("А123ВС00"))
         assert await asyncio.to_thread(cancelled.wait, 1)
         resume.set()
         assert await asyncio.wait_for(manual, 2) == "manual"
@@ -249,7 +249,7 @@ async def test_cancelled_caller_does_not_release_browser_before_actual_cleanup(b
     with pytest.raises(asyncio.CancelledError):
         await task
     assert await asyncio.to_thread(restoring.wait, 1)
-    manual = asyncio.create_task(worker.read_current("А123ВС77"))
+    manual = asyncio.create_task(worker.read_current("А123ВС00"))
     try:
         await asyncio.sleep(0.06)
         assert not manual.done()
@@ -280,7 +280,7 @@ async def test_interrupted_restore_protects_only_affected_base_until_original_is
     store = ExportStore(tmp_path, "Beta")
     task = asyncio.create_task(worker.export_base_register(store, PERIOD))
     assert await asyncio.to_thread(entered.wait, 1)
-    assert await worker.read_current("А123ВС77") == "manual"
+    assert await worker.read_current("А123ВС00") == "manual"
     with pytest.raises(AuxiliaryReadError) as error:
         await task
     assert error.value.stage == "restore"
@@ -289,7 +289,7 @@ async def test_interrupted_restore_protects_only_affected_base_until_original_is
     with pytest.raises(OneCReadError, match="Beta"):
         await worker.collect_contract_base("Beta")
     with pytest.raises(OneCReadError, match="Beta"):
-        await worker.history("А123ВС77", base="Beta")
+        await worker.history("А123ВС00", base="Beta")
     assert "Beta" in backend._auxiliary_restore_pending
     proof.verify_restored_origin.side_effect = None
     monkeypatch.setattr(adapter, "refresh_browser_register", lambda *_: "restored")

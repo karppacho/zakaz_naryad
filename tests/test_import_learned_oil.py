@@ -19,7 +19,7 @@ async def test_import_preserves_confirmed_oil_until_workbook_changes_the_pair(tm
     url = f"sqlite+aiosqlite:///{tmp_path / 'learned-oil.db'}"
     engine = create_async_engine(url)
     sessions = async_sessionmaker(engine)
-    cards = [dict(code="9042", plate="Т503АВ997", model=MODEL, gearbox=GEARBOX, registration_certificate="")]
+    cards = [dict(code="9042", plate="Т503АВ000", model=MODEL, gearbox=GEARBOX, registration_certificate="")]
     marker = json.dumps({
         "source": "telegram", "name": OIL, "litres": "6.00", "catalog_id": "catalogue:1", "article": None,
         "repair_date": CONFIRMATION_DATE, "confirmed_at": "2026-12-03T13:00:00+00:00",

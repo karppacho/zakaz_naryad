@@ -30,7 +30,7 @@ from zakaz.one_c_search import FleetVehicle
 from zakaz.one_c_worker import OneCReadWorker, _BrowserSession, _load_helpers
 
 PERIOD = Period(date(2026, 12, 21), date(2026, 12, 22))
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 NUMBER = "26122280001"
 URL = f"https://{_HOST}"
 
@@ -130,12 +130,12 @@ def install_form(page, scenario="stock"):
             tab.append(close);caller.after(tab);caller.classList.remove('select');
             list.hidden=true;card.hidden=false;
             card.innerHTML='<h1 id="VW_page8headerTopLine_title" class="toplineBoxTitle"></h1>'+
-                '<input id="form8_ТС1_i0" value="А123ВС77 - 1234567890">'+
+                '<input id="form8_ТС1_i0" value="А123ВС00 - 1234567890">'+
                 '<input id="form8_Пробег_i0" value="7100">'+
                 '<button id="form8_ФормаПечать">Печать</button>'+
                 '<button id="form8_ФормаДокументЗаявкиНаРемонтПечатьЗаказНаряда">Печать заказ-наряда</button>';
             card.firstElementChild.textContent=card.firstElementChild.title=title;
-            if(window.wrongVehicle) document.querySelector('#form8_ТС1_i0').value='М501ОТ797 - 1234567890';
+            if(window.wrongVehicle) document.querySelector('#form8_ТС1_i0').value='М501ОТ000 - 1234567890';
             card.lastElementChild.onclick=()=>{
                 window.printCount++;
                 const dialog=document.createElement('section');card.append(dialog);

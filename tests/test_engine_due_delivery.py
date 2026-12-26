@@ -35,9 +35,9 @@ CHAT_ID = 101
 NOW = datetime(2026, 12, 1, 16, tzinfo=UTC)
 DAY = timedelta(days=1)
 FIRST = EngineAlert(
-    "drivematics", "VIN:first", "А123ВС799", "service1", 100_000, 110_200, 200, "invite"
+    "drivematics", "VIN:first", "А123ВС000", "service1", 100_000, 110_200, 200, "invite"
 )
-SECOND = EngineAlert("stels", "VIN:second", "М456ЕК799", "service1", 90_000, 100_250, 250, "verify")
+SECOND = EngineAlert("stels", "VIN:second", "М456ЕК000", "service1", 90_000, 100_250, 250, "verify")
 ENGINE_SHARED = replace(FIRST, service_id="1c:2026:123")
 GEARBOX_SHARED = replace(ENGINE_SHARED, unit="gearbox")
 
@@ -412,7 +412,7 @@ async def test_interruption_stops_unknown_delivery_from_repeating_after_restart(
 
 async def test_manual_receipt_import_and_daily_replay(sessions):
     bot = Bot()
-    extra = replace(FIRST, plate="В222АС777", vehicle_key="card:extra", service_id="other")
+    extra = replace(FIRST, plate="В222АС000", vehicle_key="card:extra", service_id="other")
     assert await deliver_digest(sessions, bot, CHAT_ID, digest(FIRST), NOW) == "sent"
     assert await record_confirmed_receipt(sessions, CHAT_ID, 449, NOW, "full", (FIRST, SECOND))
     assert not await record_confirmed_receipt(sessions, CHAT_ID, 449, NOW, "full", (FIRST, SECOND))

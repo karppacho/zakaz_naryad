@@ -28,7 +28,7 @@ from zakaz.work_clarification import WorkClarification
 
 
 def source(name="Замена фильтра", price=1200):
-    return Draft(source_number="107", mileage=12300, plate="М511ОО777", total=price, model="А",
+    return Draft(source_number="107", mileage=12300, plate="М511ОО000", total=price, model="А",
                  works=[WorkLine(name=name, quantity=1, price=price, amount=price)])
 
 

@@ -1,6 +1,5 @@
 """Exercise the durable 1C write boundary without a live Alpha session."""
 
-import os
 import threading
 from contextlib import contextmanager, nullcontext
 from dataclasses import replace
@@ -26,8 +25,7 @@ from zakaz.one_c_test_save import (
 )
 from zakaz.one_c_worker import OneCReadError, _BrowserSession
 
-BROWSER = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                             reason="Opt-in real Chromium integration")
+BROWSER = pytest.mark.chrome
 NUMBER = "26112080017"
 DATE = "20.11.2026 11:00:00"
 
@@ -453,7 +451,7 @@ def test_native_save_refuses_only_the_current_unsaved_orders_new_mileage_warning
             setTimeout(() => {
                 if (scenario === 'register_new_order' || scenario === 'register_modal_new_order') {
                     // The rendered register stays unchanged until a fresh search.
-                    window.items.push(['26112080017', date, 'А123ВС799', '7000', 'Осмотр', '50']);
+                    window.items.push(['26112080017', date, 'А123ВС000', '7000', 'Осмотр', '50']);
                 }
                 const dirty = modalClose ? creation + '*' : creation + ' *';
                 caption.textContent = heading.title = heading.textContent = dirty;
@@ -474,7 +472,7 @@ def test_native_save_refuses_only_the_current_unsaved_orders_new_mileage_warning
                     row.querySelector('.gridBoxText').textContent = 'Ошибка проверки статуса заказа.';
                     panel.querySelector('.gridBody').append(row);
                 }
-                if (scenario === 'different_vehicle') section.querySelector('#form5_ТС1_i0').value = 'В456СТ799';
+                if (scenario === 'different_vehicle') section.querySelector('#form5_ТС1_i0').value = 'В456СТ000';
                 if (scenario === 'modal') {
                     const modal = document.createElement('div');
                     modal.id = 'modalSurface';
@@ -584,7 +582,7 @@ def test_native_mileage_rejection_requires_confirmed_readback_before_save(comple
         field.onblur = () => {
             if (scenario === 'late_replacement') return;
             field.value = scenario === 'zero' ? '0' : scenario === 'invalid' ? '7,1' : '7 100';
-            if (scenario === 'vehicle_changed') section.querySelector('#form5_ТС1_i0').value = 'В456СТ799';
+            if (scenario === 'vehicle_changed') section.querySelector('#form5_ТС1_i0').value = 'В456СТ000';
             if (scenario === 'unknown_window') {
                 const overlay = document.createElement('div');
                 overlay.id = 'modalSurface';
@@ -771,7 +769,7 @@ def test_number_absent_in_response_uses_only_verified_register_readback(complete
                 const heading = document.querySelector('.toplineBoxTitle');
                 tab.title = tab.textContent = heading.title = heading.textContent = caption;
                 document.querySelector('#form5_Пробег_i0').value = mileage;
-                if (foreign) document.querySelector('#form5_ТС1_i0').value = 'А321ВС799';
+                if (foreign) document.querySelector('#form5_ТС1_i0').value = 'А321ВС000';
             }""", [f"Заказ-наряд №{NUMBER} от {DATE}", "7 050" if variant == "mismatch" else "7 000",
                       variant == "other-vehicle"])
         form = _NewForm(page, page.main_frame, "form5", "openedCell_cmd_ed086bc2-4334-4bbf-9160-bb136caf47ae",
@@ -798,7 +796,7 @@ def test_number_absent_in_response_uses_only_verified_register_readback(complete
     "known_before", "ambiguous", "incomplete", "day_only", "day_only_nearby", "duplicate_number",
 ])
 def test_register_refuses_insufficient_proof_before_opening_a_form(monkeypatch, variant):
-    plate = "А123ВС799"
+    plate = "А123ВС000"
     current = OrderCandidate(NUMBER, DATE.split()[0] if variant == "day_only" else DATE, plate)
     candidates = (current,)
     if variant == "ambiguous":
@@ -818,7 +816,7 @@ def test_register_refuses_insufficient_proof_before_opening_a_form(monkeypatch, 
 
 
 def test_readback_does_not_open_a_duplicate_native_number(monkeypatch):
-    selected = OrderCandidate(NUMBER, DATE, "А123ВС799")
+    selected = OrderCandidate(NUMBER, DATE, "А123ВС000")
     browser = SimpleNamespace(launcher=object(), _background_order_tab=lambda *_: nullcontext(SimpleNamespace(frames=[])))
 
     def duplicate(*_):
@@ -838,7 +836,7 @@ def test_readback_requires_a_new_native_tab(already_open, expected_maintenance, 
     from zakaz.one_c_fill_maintenance import MAINTENANCE_MARKS, MAINTENANCE_MARKS_MATCH
 
     tab_id = "openedCell_cmd_ed086bc2-4334-4bbf-9160-bb136caf47ae"
-    selected = OrderCandidate(NUMBER, DATE, "А123ВС799")
+    selected = OrderCandidate(NUMBER, DATE, "А123ВС000")
     page = object()
     frame = Mock()
     fields = {

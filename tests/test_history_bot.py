@@ -26,7 +26,7 @@ from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument, SnapshotLine, pa
 
 
 def rows(count):
-    return tuple(OrderCandidate(number=f"TEST-{n:02}", date=f"{n:02}.11.2026", plate="А123ВС77")
+    return tuple(OrderCandidate(number=f"TEST-{n:02}", date=f"{n:02}.11.2026", plate="А123ВС00")
                  for n in range(count, 0, -1))
 
 
@@ -127,7 +127,7 @@ def buttons(msg):
 
 
 def test_history_button_shows_reason_from_1c_and_formats_missing_values():
-    plate = "А123ВС77"
+    plate = "А123ВС00"
     page = _HistoryView(plate, (
         OrderCandidate("1", "17.11.2026 12:50:01", plate, 124500, ("Другая работа",), reason=" Замена\n масла 🛠 "),
         OrderCandidate("2", "08.10.2026", plate, 0, reason="   "),
@@ -142,7 +142,7 @@ def test_history_button_shows_reason_from_1c_and_formats_missing_values():
 
 
 def test_colliding_history_buttons_keep_visible_identity_and_original_callbacks():
-    plate = "А123ВС77"
+    plate = "А123ВС00"
     reason = "Плановое техническое обслуживание и замена "
     orders = tuple(OrderCandidate(number, f"17.11.2026 {time}", plate, 114000, reason=reason + item)
                    for number, time, item in (("01", "12:10:21", "масла"), ("01", "09:15:00", "свечей"),
@@ -156,24 +156,24 @@ def test_colliding_history_buttons_keep_visible_identity_and_original_callbacks(
     assert [button.callback_data for button in buttons] == [f"hist:{view.token}:{i}" for i in range(3)]
 
 
-PLATES = ("А501ВС77", "В501ЕК197", "Е501КН50", "М501ОТ797", "Р501УХ777", "С501КО77", "Т501МА97")
+PLATES = ("А501ВС00", "В501ЕК001", "Е501КН00", "М501ОТ000", "Р501УХ000", "С501КО00", "Т501МА00")
 
 
 @pytest.mark.parametrize(("request_text", "searched"), [
-    ("м501от", "М501ОТ"), ("m 501", "М501"), ("501", "501"), ("М501ОТ797", None),
+    ("м501от", "М501ОТ"), ("m 501", "М501"), ("501", "501"), ("М501ОТ000", None),
 ])
 async def test_unique_plate_opens_history_without_an_intermediate_choice(history_flow, request_text, searched):
     f = history_flow
-    f.reader.search_plates.return_value = ("М501ОТ797",)
+    f.reader.search_plates.return_value = ("М501ОТ000",)
     f.reader.history.side_effect = lambda plate: tuple(OrderCandidate(o.number, o.date, plate) for o in rows(7))
     await f.update(request_text)
     if searched:
         f.reader.search_plates.assert_awaited_once_with(searched)
     else:
         f.reader.search_plates.assert_not_awaited()
-    f.reader.history.assert_awaited_once_with("М501ОТ797")
+    f.reader.history.assert_awaited_once_with("М501ОТ000")
     first, = delivery(f)
-    assert first.text.startswith("История заказов · М501ОТ797") and len(buttons(first)) == 6
+    assert first.text.startswith("История заказов · М501ОТ000") and len(buttons(first)) == 6
 
 
 async def test_fragment_choice_paging_select_and_history_share_one_message(history_flow):
@@ -194,9 +194,9 @@ async def test_fragment_choice_paging_select_and_history_share_one_message(histo
     await f.update(data=buttons(first)[0].callback_data)
     f.reader.history.assert_not_awaited()
     await f.update(data=buttons(current)[3].callback_data)
-    f.reader.history.assert_awaited_once_with("М501ОТ797")
+    f.reader.history.assert_awaited_once_with("М501ОТ000")
     history = delivery(f)[-1]
-    assert history.text.startswith("История заказов · М501ОТ797") and len(buttons(history)) == 6
+    assert history.text.startswith("История заказов · М501ОТ000") and len(buttons(history)) == 6
     await f.update(data=buttons(history)[-1].callback_data)
     assert "6–7 из 7" in delivery(f)[-1].text
     assert sum(isinstance(m, SendMessage) for m in delivery(f)) == 1
@@ -227,9 +227,9 @@ async def test_empty_and_wrong_fragment_matches_never_open_history(history_flow)
     f = history_flow
     await f.update("м501")
     assert "не найден" in delivery(f)[-1].text and delivery(f)[-1].reply_markup is None
-    f.reader.search_plates.return_value = ("М501ОТ797", "А321ВС77")
+    f.reader.search_plates.return_value = ("М501ОТ000", "А321ВС00")
     await f.update("м501")
-    assert not delivery(f)[-1].reply_markup and "А321ВС77" not in delivery(f)[-1].text
+    assert not delivery(f)[-1].reply_markup and "А321ВС00" not in delivery(f)[-1].text
     f.reader.history.assert_not_awaited()
 
 
@@ -238,7 +238,7 @@ async def test_access_rechecked_between_unique_lookup_and_history(history_flow):
 
     async def revoke(query):
         f.access.role = None
-        return ("М501ОТ797",)
+        return ("М501ОТ000",)
 
     f.reader.search_plates.side_effect = revoke
     await f.update("501")
@@ -256,17 +256,17 @@ async def test_unsuccessful_choice_can_retry_in_the_same_message(history_flow):
     f.reader.history.return_value = ()
     await f.update(data=selected)
     error = delivery(f)[-1]
-    assert isinstance(error, EditMessageText) and "Заказов для М501ОТ797 в 1С не найдено" in error.text
-    f.reader.history.return_value = tuple(OrderCandidate(o.number, o.date, "М501ОТ797") for o in rows(7))
+    assert isinstance(error, EditMessageText) and "Заказов для М501ОТ000 в 1С не найдено" in error.text
+    f.reader.history.return_value = tuple(OrderCandidate(o.number, o.date, "М501ОТ000") for o in rows(7))
     await f.update(data=buttons(error)[3].callback_data)
     restored = delivery(f)[-1]
-    assert restored.text.startswith("История заказов · М501ОТ797") and restored.message_id == error.message_id == 50
+    assert restored.text.startswith("История заказов · М501ОТ000") and restored.message_id == error.message_id == 50
     assert sum(isinstance(m, SendMessage) for m in delivery(f)) == 1
 
 
 async def test_refused_edit_keeps_one_history_message_and_the_same_button_can_retry(history_flow, monkeypatch):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     first, = delivery(f)
     more = buttons(first)[-1].callback_data
     send = type(f.bot).__call__
@@ -290,8 +290,8 @@ async def test_refused_edit_keeps_one_history_message_and_the_same_button_can_re
 
 async def test_plate_history_pages_and_detail_edit_the_same_message(history_flow):
     f = history_flow
-    await f.update("a123bc77")
-    f.reader.history.assert_awaited_once_with("А123ВС77")
+    await f.update("a123bc00")
+    f.reader.history.assert_awaited_once_with("А123ВС00")
     first, = delivery(f)
     initial = buttons(first)
     assert isinstance(first, SendMessage) and "1–5 из 7" in first.text
@@ -317,7 +317,7 @@ async def test_plate_history_pages_and_detail_edit_the_same_message(history_flow
     assert back.text == "Назад к истории"
     assert detail.chat_id == 42 and detail.message_id == 50
     file = detail.media.media
-    assert file.data == PDF_BYTES and file.filename == "Заказ-наряд_TEST-02_А123ВС77.pdf"
+    assert file.data == PDF_BYTES and file.filename == "Заказ-наряд_TEST-02_А123ВС00.pdf"
     await f.update(data=back.callback_data)
     menu = delivery(f)[-1]
     assert isinstance(menu, SendMessage) and menu.text == second.text
@@ -332,7 +332,7 @@ async def test_plate_history_pages_and_detail_edit_the_same_message(history_flow
 
 async def test_repeated_press_uploads_the_selected_order_only_once(history_flow):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     action = buttons(delivery(f)[0])[0].callback_data
     await asyncio.gather(f.update(data=action), f.update(data=action))
     f.reader.history_order_with_pdf.assert_awaited_once_with(rows(7)[0])
@@ -353,7 +353,7 @@ async def test_missing_pdf_keeps_details_and_the_return_button(history_flow, mon
             return await send(bot, method, request_timeout)
 
         monkeypatch.setattr(type(f.bot), "__call__", refuse_upload)
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     first, = delivery(f)
     await f.update(data=buttons(first)[0].callback_data)
     detail = delivery(f)[-1]
@@ -366,7 +366,7 @@ async def test_missing_pdf_keeps_details_and_the_return_button(history_flow, mon
 
 async def test_failed_return_to_list_keeps_the_same_pdf_navigation(history_flow, monkeypatch):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     first, = delivery(f)
     await f.update(data=buttons(first)[0].callback_data)
     card, = documents(f)
@@ -389,7 +389,7 @@ async def test_failed_return_to_list_keeps_the_same_pdf_navigation(history_flow,
 
 async def test_failed_deletion_preserves_new_menu_and_old_card_cannot_issue_another(history_flow, monkeypatch):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     first, = delivery(f)
     await f.update(data=buttons(first)[0].callback_data)
     back, = buttons(documents(f)[0])
@@ -412,7 +412,7 @@ async def test_failed_deletion_preserves_new_menu_and_old_card_cannot_issue_anot
 
 async def test_confirm_uncertain_pdf_edit_without_reuploading(history_flow, monkeypatch):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     first, = delivery(f)
     send = type(f.bot).__call__
     confirmed = []
@@ -467,13 +467,13 @@ async def test_confirm_uncertain_caption_page_and_keep_navigation(history_flow, 
 @pytest.mark.parametrize("condition", ["foreign", "other_message", "group", "role", "superseded", "old_page", "expired"])
 async def test_history_rejects_stale_and_foreign_callbacks_without_reads(history_flow, condition, monkeypatch):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     page = buttons(delivery(f)[-1])
     action = page[0].callback_data
     if condition == "role":
         f.access.role = "admin"
     elif condition == "superseded":
-        await f.update("А123ВС77")
+        await f.update("А123ВС00")
     elif condition == "old_page":
         await f.update(data=page[-1].callback_data)
     elif condition == "expired":
@@ -494,7 +494,7 @@ async def test_history_requires_worker_in_private_chat_and_standalone_plate(hist
         f.access.role = "admin"
     if condition == "disabled":
         f.controller.settings.one_c_read_enabled = False
-    await f.update({"not_plate": "текст", "extra_text": "заказ А123ВС77"}.get(condition, "А123ВС77"),
+    await f.update({"not_plate": "текст", "extra_text": "заказ А123ВС00"}.get(condition, "А123ВС00"),
                    group=condition == "group")
     f.reader.history.assert_not_awaited()
 
@@ -502,7 +502,7 @@ async def test_history_requires_worker_in_private_chat_and_standalone_plate(hist
 async def test_history_empty_and_revoked_access_do_not_disclose_order(history_flow):
     f = history_flow
     f.reader.history.return_value = ()
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     assert "не найд" in delivery(f)[0].text.lower() and delivery(f)[0].reply_markup is None
     f.calls.clear()
 
@@ -511,11 +511,11 @@ async def test_history_empty_and_revoked_access_do_not_disclose_order(history_fl
         return rows(1)
 
     f.reader.history.side_effect = revoke
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     assert not any("TEST-" in msg.text for msg in delivery(f))
 
 
-@pytest.mark.parametrize("text", ["А123ВС77", "м501", "501"])
+@pytest.mark.parametrize("text", ["А123ВС00", "м501", "501"])
 async def test_active_editor_keeps_plate_message(history_flow, text):
     from zakaz.bot_editing import DraftEdit
 
@@ -532,7 +532,7 @@ async def test_active_editor_keeps_plate_message(history_flow, text):
 @pytest.mark.parametrize("changed", ["plate", "document", "role"])
 async def test_selected_history_details_must_match_and_access_must_persist(history_flow, changed):
     f = history_flow
-    await f.update("А123ВС77")
+    await f.update("А123ВС00")
     action = buttons(delivery(f)[-1])[0].callback_data
     f.calls.clear()
 
@@ -542,7 +542,7 @@ async def test_selected_history_details_must_match_and_access_must_persist(histo
             f.access.role = None
         else:
             result.snapshot = result.snapshot.model_copy(update=(
-                {"plate": "В321ХХ77"} if changed == "plate" else
+                {"plate": "В321ХХ00"} if changed == "plate" else
                 {"document": SnapshotDocument(number="OTHER", date=row.date)}))
         return result
 

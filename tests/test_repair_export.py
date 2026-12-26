@@ -18,9 +18,9 @@ from zakaz.repair_export import RepairExport, load_repair_export
 from zakaz.storage import Base, ServiceMeta
 
 START = datetime(2026, 11, 20, 19, tzinfo=UTC)
-PLATE = "А123ВС77"
-AMBIGUOUS = "М501ОТ797"
-NO_MODEL = "Т321ТТ77"
+PLATE = "А123ВС00"
+AMBIGUOUS = "М501ОТ000"
+NO_MODEL = "Т321ТТ00"
 ORDER = OrderCandidate("00606", "05.11.2026 8:45:30", PLATE, total=Decimal("0.00"), reason="Замена масла")
 
 

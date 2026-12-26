@@ -25,7 +25,7 @@ MODEL = "gemini-test-flash"
 def document():
     return {
         "source_number": "324", "source_date": "2026-10-15",
-        "plate_raw": "а123вс77", "vin": "ZZZAB21B0PE000501", "model": "Exeed LX",
+        "plate_raw": "а123вс00", "vin": "ZZZAB21B0PE000501", "model": "Exeed LX",
         "mileage": None, "total": "1250.00", "uncertainties": [],
         "works": [
             {"name": "ремонт", "quantity": "1.00", "price": "1250.00", "amount": "1250.00",
@@ -86,7 +86,7 @@ def test_vision_request_and_structured_result_preserve_unknowns(monkeypatch, ima
     draft = draft_from_ocr(result, page_id="photo-a")
     assert len(calls) == 1 and calls[0][0] == "POST"
     assert draft.ocr_engine == f"gemini:{MODEL}"
-    assert draft.plate == "А123ВС77"
+    assert draft.plate == "А123ВС00"
     assert draft.vin == "ZZZAB21B0PE000501"
     assert draft.mileage is None
     assert draft.works[1].quantity == Decimal("2")
@@ -149,7 +149,7 @@ def test_untrusted_model_fields_are_rejected_without_echo(monkeypatch, image_pat
 
 def test_ambiguous_identifiers_and_date_are_flagged_not_repaired(monkeypatch, image_path):
     value = document()
-    value.update(plate_raw="а12?вс77", vin="ZZZAB?1B0PE000501", mileage=0,
+    value.update(plate_raw="а12?вс00", vin="ZZZAB?1B0PE000501", mileage=0,
                  source_date="2026-02-31", uncertainties=["Уточните артикул"])
 
     async def fake_request(*args):
@@ -157,7 +157,7 @@ def test_ambiguous_identifiers_and_date_are_flagged_not_repaired(monkeypatch, im
 
     monkeypatch.setattr(gemini, "_request_json", fake_request)
     draft = GeminiOCR(SecretStr(KEY), MODEL).recognize(image_path).draft
-    assert draft.plate_raw == "а12?вс77"
+    assert draft.plate_raw == "а12?вс00"
     assert draft.plate is draft.vin is draft.mileage is draft.source_date is None
     assert set(draft.uncertainties) == {
         "Уточните артикул", "Не удалось прочитать исходную дату документа",
@@ -167,15 +167,15 @@ def test_ambiguous_identifiers_and_date_are_flagged_not_repaired(monkeypatch, im
 
 def test_zero_on_a_letter_place_is_read_as_the_letter_o_but_the_raw_reading_stays(monkeypatch, image_path):
     value = document()
-    value.update(plate_raw="А1230С77")
+    value.update(plate_raw="А1230С00")
 
     async def fake_request(*args):
         return response(value)
 
     monkeypatch.setattr(gemini, "_request_json", fake_request)
     draft = GeminiOCR(SecretStr(KEY), MODEL).recognize(image_path).draft
-    assert draft.plate_raw == "А1230С77"
-    assert draft.plate == "А123ОС77"
+    assert draft.plate_raw == "А1230С00"
+    assert draft.plate == "А123ОС00"
     assert "Госномер не прочитан однозначно" not in draft.uncertainties
 
 
@@ -338,12 +338,13 @@ def test_cli_uses_selected_gemini_backend(monkeypatch, image_path, tmp_path):
     output = tmp_path / "result.json"
     result = CliRunner().invoke(app, ["ocr", str(image_path), "--output", str(output)])
     assert result.exit_code == 0, result.output
-    data = json.loads(output.read_text())
+    raw = output.read_text(encoding="utf-8")
+    data = json.loads(raw)
     assert data["draft"]["ocr_engine"] == f"gemini:{MODEL}"
     assert data["draft"]["works"][1]["amount"] == "0.00"
     assert data["draft"]["works"][2]["amount"] is None
     assert "mileage_required" in {issue["code"] for issue in data["issues"]}
-    assert KEY not in output.read_text() + result.output
+    assert KEY not in raw + result.output
 
 
 def test_cli_missing_key_explains_required_variable(monkeypatch, tmp_path):

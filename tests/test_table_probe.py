@@ -2,7 +2,6 @@
 
 import importlib.util
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -152,7 +151,8 @@ def test_failed_atomic_write_preserves_snapshot_and_cleans_temporary_file(
 def test_external_frame_is_never_evaluated(probe, kit, tmp_path):
     external = Frame("https://external.example/Alpha/ru/?token=private-secret", [table()])
     frame = Frame(kit.ONE_C_URL, [table()])
-    report = json.loads(saved(probe.TableProbeSession(), tmp_path, kit, [external, frame]).read_text())
+    path = saved(probe.TableProbeSession(), tmp_path, kit, [external, frame])
+    report = json.loads(path.read_text(encoding="utf-8"))
     assert external.evaluations == 0
     assert frame.evaluations == 1
     assert "external.example" not in json.dumps(report)
@@ -215,10 +215,7 @@ def test_caps_bound_nodes_paths_classes_and_counts(probe, kit, tmp_path):
     assert all(0 <= value <= 1000000 for value in snapshot["counts"].values())
 
 
-@pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-    reason="Opt-in real Chromium check: ZAKAZ_RUN_BROWSER_CHECK=1",
-)
+@pytest.mark.chrome
 def test_actual_browser_custom_td_headers_and_private_values(probe, kit, tmp_path):
     chromium = kit.find_chrome() if sys.platform == "win32" else shutil.which("chromium")
     python = sys.executable if sys.platform == "win32" else sys._base_executable

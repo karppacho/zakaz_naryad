@@ -9,7 +9,7 @@ from zakaz.fleet_excel import verify_fleet_excel
 from zakaz.one_c_search import FleetVehicle
 
 HEADERS = ("Код", "Госномер", "Модель", "СТС", "VIN", "Подразделение", "Статус ТС", "Не загружать штрафы")
-CAR = ("0001", "А123ВС77", "Тестовая модель", "0012345678", "00012345678901234", "Тестовое", "На линии")
+CAR = ("0001", "А123ВС00", "Тестовая модель", "0012345678", "00012345678901234", "Тестовое", "На линии")
 OTHER = ("0002", "", "Резервная модель", "", "", "", "")
 
 
@@ -90,7 +90,7 @@ def test_visible_count_and_workbook_total_are_checked_independently():
 
 
 @pytest.mark.parametrize(("column", "value"), [
-    (0, "0041"), (1, "Х123ХХ77"), (2, "Другая модель"), (3, "9912345678"),
+    (0, "0041"), (1, "Х123ХХ00"), (2, "Другая модель"), (3, "9912345678"),
     (4, "00012345678901235"), (5, "Резерв"), (6, "В ремонте"),
 ])
 def test_each_confirmed_visible_field_is_cross_checked(column, value):

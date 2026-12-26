@@ -30,7 +30,7 @@ def make_record():
         state="needs_clarification",
         reviewed_version=None,
         content=Draft(
-            plate="A123BC797",
+            plate="A123BC002",
             mileage=123456,
             total=Decimal("100"),
             works=[
@@ -91,9 +91,9 @@ def test_photo_card_omits_shop_note_after_engine_service_filters_but_keeps_sourc
 
 def test_edit_protects_internal_references_and_validates_mileage():
     original = make_record().content
-    result = edit_draft(original, "plate", "a 777 bc 797")
-    assert result.plate == "А777ВС797"
-    assert original.plate == "А123ВС797"
+    result = edit_draft(original, "plate", "a 777 bc 000")
+    assert result.plate == "А777ВС000"
+    assert original.plate == "А123ВС002"
     with pytest.raises(ValueError):
         edit_draft(original, "vehicle_ref", "forged-reference")
     with pytest.raises(ValueError):
@@ -114,7 +114,7 @@ def test_edit_work_and_material_quantities_independently():
 @pytest.mark.parametrize("old_quantity", ["2", "1"])
 def test_edit_work_quantity_recalculates_stale_row_amount(old_quantity):
     draft = Draft(
-        plate="К509ОН797", mileage=251500, total=Decimal("1200"),
+        plate="К509ОН000", mileage=251500, total=Decimal("1200"),
         works=[
             WorkLine(name="Замена шаровой", quantity=1, price=600, amount=600),
             WorkLine(name="ТО ДВС", quantity=Decimal(old_quantity), price=600, amount=1200),

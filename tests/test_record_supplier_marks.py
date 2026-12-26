@@ -1,6 +1,5 @@
 """Verify the repair marks Alpha saves for a supplier PDF."""
 
-import os
 from datetime import UTC, datetime
 from unittest.mock import Mock
 
@@ -18,7 +17,7 @@ from zakaz.one_c_fill_form import _fill_fields
 from zakaz.one_c_test_save import save_new_test_order
 from zakaz.one_c_worker import OneCReadError
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in browser check")
+pytestmark = pytest.mark.chrome
 MARKS = ["ТО", "Техническое Обслуживание"]
 CHIPS = "#form5_ТипыРемонтов .chipsItem"
 

@@ -1,7 +1,6 @@
 """Exercise the official vehicle directory, its native output and targeted list helpers."""
 
 import asyncio
-import os
 import shutil
 import sys
 import threading
@@ -74,8 +73,8 @@ document.querySelector('#openedCell_cmd_orders').onclick=()=>{
 };
 const body=document.querySelector('#form6_Список .gridBody'), turns=[...document.querySelectorAll('.turn')];
 window.pages=[
-  [['X123AB77','Первая','unused','00001'],['','Вторая','unused','00002']],
-  [['','Вторая','unused','00002'],['2019','Третья','unused','00003'],['X123AB77','Четвёртая','unused','00004']]
+  [['X123AB00','Первая','unused','00001'],['','Вторая','unused','00002']],
+  [['','Вторая','unused','00002'],['2019','Третья','unused','00003'],['X123AB00','Четвёртая','unused','00004']]
 ];
 let current=0;
 function render(i) {
@@ -201,8 +200,6 @@ def export_timeout(monkeypatch):
 
 @pytest.fixture
 def browser():
-    if os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1":
-        pytest.skip("Opt-in Chromium integration")
     playwright = pytest.importorskip("playwright.sync_api")
     _, launcher = _load_helpers(Path(__file__).resolve().parents[1] / "tools/windows_1c")
     executable = launcher.find_chrome() if sys.platform == "win32" else shutil.which("chromium")
@@ -234,6 +231,7 @@ def directory(browser):
     ("Beta", "Не загружать штрафы"),
     ("Gamma", "Не выгружать штрафы"),
 ])
+@pytest.mark.chrome
 def test_auxiliary_catalogue_reads_only_selected_base_without_native_input(browser, monkeypatch, base, label):
     from playwright.sync_api import ElementHandle, Locator
 
@@ -408,6 +406,7 @@ def _navigation_fixture(page, origin, fault=""):
     ("Gamma", "existing", "", ["existing", "restore"], "Договоры"),
     ("Beta", "fleet", "", [], "Автомобили"),
 ])
+@pytest.mark.chrome
 def test_background_fleet_opens_own_view_and_returns_to_safe_form(background_directory, monkeypatch,
                                                             base, origin, fault, actions, active):
     from playwright.sync_api import ElementHandle, Locator, Page
@@ -435,6 +434,7 @@ def test_background_fleet_opens_own_view_and_returns_to_safe_form(background_dir
     assert tabs["Alpha"].evaluate("actions") == []
 
 
+@pytest.mark.chrome
 def test_loading_auxiliary_tab_does_not_navigate_until_same_workspace_is_ready(background_directory):
     session, tabs, stop = background_directory
     target = tabs["Beta"]
@@ -463,6 +463,7 @@ def test_loading_auxiliary_tab_does_not_navigate_until_same_workspace_is_ready(b
     ("operator after press", ["press"]),
     ("unconfirmed", ["theme", "menu"]),
 ])
+@pytest.mark.chrome
 def test_background_fleet_leaves_ambiguous_or_interrupted_navigation_alone(background_directory, monkeypatch,
                                                                       fault, actions):
     from zakaz import one_c_fleet
@@ -480,6 +481,7 @@ def test_background_fleet_leaves_ambiguous_or_interrupted_navigation_alone(backg
     assert target.locator('.openedItem[title="Автомобили"]').count() == 0
 
 
+@pytest.mark.chrome
 def test_background_fleet_stops_for_trusted_operator_input_before_return(background_directory, monkeypatch):
     from zakaz import one_c_fleet
 
@@ -503,6 +505,7 @@ def test_background_fleet_stops_for_trusted_operator_input_before_return(backgro
     assert target.locator(".openedItem.select").inner_text() == "Автомобили"
 
 
+@pytest.mark.chrome
 def test_background_fleet_never_retries_unconfirmed_return(background_directory, monkeypatch):
     from zakaz import one_c_fleet
 
@@ -520,6 +523,7 @@ def test_background_fleet_never_retries_unconfirmed_return(background_directory,
 
 
 @pytest.mark.parametrize("base", ["Beta", "Gamma"])
+@pytest.mark.chrome
 def test_background_fleet_direct_text_does_not_turn_the_verified_grid(background_directory, base, monkeypatch):
     from playwright.sync_api import ElementHandle, Locator, Page
 
@@ -616,6 +620,7 @@ def _fleet_menu_without_output(page, *, fault=""):
     }""", fault)
 
 
+@pytest.mark.chrome
 def test_missing_fleet_export_is_not_an_export_timeout(directory):
     page, launcher, stop = directory
     _fleet_menu_without_output(page)
@@ -626,6 +631,7 @@ def test_missing_fleet_export_is_not_an_export_timeout(directory):
 
 
 @pytest.mark.parametrize("mode", ["no-more", "late", "normal"])
+@pytest.mark.chrome
 def test_current_directory_direct_toolbar_output_without_paging(background_directory, mode):
     session, tabs, stop = background_directory
     page = tabs["Alpha"]
@@ -656,6 +662,7 @@ def test_current_directory_direct_toolbar_output_without_paging(background_direc
     "missing-middle", "repeated", "hidden-output", "hidden-title", "hidden-aria-label",
     "busy", "unchecked", "no-id", "unexpected-check",
 ])
+@pytest.mark.chrome
 def test_inconclusive_menu_does_not_authorize_paging(background_directory, fault, monkeypatch, caplog):
     from zakaz import contract_check_browser
 
@@ -690,15 +697,16 @@ def _paged_current_fixture(page, *, menu_fault=""):
     page.evaluate("""() => {
         fleet.querySelector('.gridHead .gridLine').insertAdjacentHTML(
             'beforeend', '<span class="gridBox">VIN</span>');
-        const a = ['А111ВС77', 'First', '9999999999', '0001', 'XTA210990Y1234567'];
+        const a = ['А111ВС00', 'First', '9999999999', '0001', 'XTA210990Y1234567'];
         const b = ['', 'Blank plate', '9999999998', '0002', ''];
-        const c = ['А111ВС77', 'Other', '9999999997', '0003', 'XTA210990Y1234568'];
-        const d = ['В222ВС77', 'Last', '9999999996', '0004', 'XTA210990Y1234569'];
+        const c = ['А111ВС00', 'Other', '9999999997', '0003', 'XTA210990Y1234568'];
+        const d = ['В222ВС00', 'Last', '9999999996', '0004', 'XTA210990Y1234569'];
         window.pages = [[a, b], [b, c], [c, d]];
         render(1);
     }""")
 
 
+@pytest.mark.chrome
 def test_confirmed_menu_ignores_nested_empty_decoration_not_a_command(background_directory):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
@@ -708,6 +716,7 @@ def test_confirmed_menu_ignores_nested_empty_decoration_not_a_command(background
 
 
 @pytest.mark.parametrize("base", ["Alpha", "Beta", "Gamma"])
+@pytest.mark.chrome
 def test_current_directory_without_output_uses_one_verified_pass(background_directory, base, monkeypatch):
     from playwright.sync_api import ElementHandle, Locator, Page
 
@@ -733,6 +742,7 @@ def test_current_directory_without_output_uses_one_verified_pass(background_dire
 
 
 @pytest.mark.parametrize(("base", "origin"), [("Alpha", "orders"), ("Beta", "home"), ("Gamma", "journal")])
+@pytest.mark.chrome
 def test_one_pass_restores_original_tab_and_never_opens_a_card(background_directory, base, origin):
     session, tabs, stop = background_directory
     page = tabs[base]
@@ -748,6 +758,7 @@ def test_one_pass_restores_original_tab_and_never_opens_a_card(background_direct
 
 
 @pytest.mark.parametrize("fault", ["gap", "duplicate", "changed", "cancel", "missing-vin", "filter"])
+@pytest.mark.chrome
 def test_one_pass_does_not_publish_or_retry_on_fault(background_directory, fault):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
@@ -784,13 +795,14 @@ def _read_paging_path(session, base, page, cancelled):
         ) for row in rows)
 
 
+@pytest.mark.chrome
 def test_background_paging_does_not_click_after_in_place_turn_on_mousedown(background_directory):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
     page.evaluate("""() => {
         const [a, b] = pages[1];
-        const c = ['А111ВС77', 'Test', '9999999999', '9060'];
-        const d = ['В111ВС77', 'Test', '9999999998', '9061'];
+        const c = ['А111ВС00', 'Test', '9999999999', '9060'];
+        const d = ['В111ВС00', 'Test', '9999999998', '9061'];
         window.pages = [[a, b], [b, c], [c, d]];
         render(0);
         turns[1].onmousedown = () => {
@@ -813,6 +825,7 @@ def test_background_paging_does_not_click_after_in_place_turn_on_mousedown(backg
     ("modal", "открыто окно"), ("filter", "Не загружать штрафы"), ("skip", "изменились или повторяются"),
     ("changed", "изменились или повторяются"), ("wrong-grid", "полный список"), ("overlay", "полный список"),
 ])
+@pytest.mark.chrome
 def test_background_paging_aborts_without_retry_or_partial_result(background_directory, failure, message):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
@@ -845,6 +858,7 @@ def test_background_paging_aborts_without_retry_or_partial_result(background_dir
 
 
 @pytest.mark.parametrize("reason", ["cancel", "operator", "unconfirmed-end"])
+@pytest.mark.chrome
 def test_background_paging_does_not_click_filters_after_interruption(background_directory, reason):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
@@ -883,16 +897,16 @@ def _current_fleet_fixture(page, *, lag=0, label="Не загружать штр
         const check = document.getElementById(base + 'Использование');
         const value = document.getElementById(base + 'Значение_i0');
         const full = [[
-            ['Р507АТ797','Volkswagen Polo','9000000101','901'],
-            ['Р507АТ797','Volkswagen Polo','9000000102','9 003'],
+            ['Р507АТ000','Volkswagen Polo','9000000101','901'],
+            ['Р507АТ000','Volkswagen Polo','9000000102','9 003'],
         ], [
-            ['Р507АТ797','Volkswagen Polo','9000000102','9 003'],
-            ['Р507АТ797','Volkswagen Polo','9000000103','9 002'],
+            ['Р507АТ000','Volkswagen Polo','9000000102','9 003'],
+            ['Р507АТ000','Volkswagen Polo','9000000103','9 002'],
         ]];
         function populate() {
             if (check.classList.contains('select')) {
                 window.pages = value.value === 'Нет'
-                    ? [[full[0][1]], [full[0][1], ['А510ХС797','BELGEE X50','9000000501','9059']]]
+                    ? [[full[0][1]], [full[0][1], ['А510ХС000','BELGEE X50','9000000501','9059']]]
                     : [[full[0][0], full[1][1]]];
             } else {
                 window.pages = full;
@@ -922,10 +936,11 @@ def _current_fleet_fixture(page, *, lag=0, label="Не загружать штр
 
 @pytest.mark.parametrize("lag", [0, 700])
 @pytest.mark.parametrize("label", ["Не загружать штрафы", "Не выгружать штрафы"])
+@pytest.mark.chrome
 def test_current_and_historical_directory_use_separate_filters(directory, lag, label):
     page, launcher, stop = directory
     _current_fleet_fixture(page, lag=lag, label=label)
-    registration = "Р507АТ797"
+    registration = "Р507АТ000"
     check = page.locator('button.check')
     value = page.locator('input[id$="Значение_i0"]')
     assert check.get_attribute('class') == "check"
@@ -945,6 +960,7 @@ def test_current_and_historical_directory_use_separate_filters(directory, lag, l
 
 
 @pytest.mark.parametrize("initially_active", [False, True])
+@pytest.mark.chrome
 def test_alpha_filter_uses_native_checkbox_class(directory, initially_active):
     page, launcher, stop = directory
     _current_fleet_fixture(page)
@@ -965,8 +981,8 @@ def test_alpha_filter_uses_native_checkbox_class(directory, initially_active):
 
     rows = fleet_vehicles(page, launcher, stop, current=True)
 
-    assert [row for row in rows if row.registration == "Р507АТ797"] == [
-        FleetVehicle("9 003", "Р507АТ797", "Volkswagen Polo", "9000000102", ""),
+    assert [row for row in rows if row.registration == "Р507АТ000"] == [
+        FleetVehicle("9 003", "Р507АТ000", "Volkswagen Polo", "9000000102", ""),
     ]
     assert page.locator(".checkbox.zoomI.select").count() == 1
     assert page.locator(".editInput").input_value() == "Нет"
@@ -976,6 +992,7 @@ def test_alpha_filter_uses_native_checkbox_class(directory, initially_active):
     "missing", "foreign-search", "lost-on-return", "incomplete-output",
     "unknown-checkbox", "duplicate-checkbox", "duplicate-caption", "unknown-value",
 ])
+@pytest.mark.chrome
 def test_current_directory_rejects_unconfirmed_filter_instead_of_returning_partial_rows(directory, bad_state):
     page, launcher, stop = directory
     _current_fleet_fixture(page)
@@ -1018,7 +1035,7 @@ def test_current_directory_rejects_unconfirmed_filter_instead_of_returning_parti
             case 'incomplete-output':
                 input.value = 'Нет';
                 check.click();
-                window.pages.push([['С519УН797','BELGEE X50','9000000502','9057']]);
+                window.pages.push([['С519УН000','BELGEE X50','9000000502','9057']]);
                 window.outputFault = 'missingFirst';
         }
     }""", bad_state)
@@ -1028,6 +1045,7 @@ def test_current_directory_rejects_unconfirmed_filter_instead_of_returning_parti
 
 
 @pytest.mark.parametrize("current", [True, False])
+@pytest.mark.chrome
 def test_failed_directory_read_restores_original_filter(directory, current):
     page, launcher, stop = directory
     _current_fleet_fixture(page)
@@ -1047,17 +1065,19 @@ def test_failed_directory_read_restores_original_filter(directory, current):
     assert page.evaluate("nav") == []
 
 
+@pytest.mark.chrome
 def test_direct_directory_keeps_blank_foreign_and_reused_numbers_and_returns_to_orders(directory):
     page, launcher, stop = directory
     page.evaluate("render(1)")
     assert fleet_vehicles(page, launcher, stop) == (
-        FleetVehicle("00001", "X123AB77", "Первая", "unused", ""), FleetVehicle("00002", "", "Вторая", "unused", ""),
-        FleetVehicle("00003", "2019", "Третья", "unused", ""), FleetVehicle("00004", "X123AB77", "Четвёртая", "unused", ""),
+        FleetVehicle("00001", "X123AB00", "Первая", "unused", ""), FleetVehicle("00002", "", "Вторая", "unused", ""),
+        FleetVehicle("00003", "2019", "Третья", "unused", ""), FleetVehicle("00004", "X123AB00", "Четвёртая", "unused", ""),
     )
     assert page.evaluate("nav") == []
     assert _list_field(page, launcher, stop).get_attribute("id").startswith("form7_")
 
 
+@pytest.mark.chrome
 def test_colindex_binds_values_with_virtualized_or_reordered_columns(directory):
     page, launcher, stop = directory
     page.evaluate("""() => {
@@ -1078,10 +1098,11 @@ def test_colindex_binds_values_with_virtualized_or_reordered_columns(directory):
             ...pages[0].map(row=>[...row,'','','','',''])].map(row=>row.join(String.fromCharCode(9))).join(String.fromCharCode(10));
     }""")
     assert fleet_vehicles(page, launcher, stop) == (
-        FleetVehicle("00001", "X123AB77", "Первая", "unused", ""), FleetVehicle("00002", "", "Вторая", "unused", ""),
+        FleetVehicle("00001", "X123AB00", "Первая", "unused", ""), FleetVehicle("00002", "", "Вторая", "unused", ""),
     )
 
 
+@pytest.mark.chrome
 def test_native_identity_columns_preserve_raw_vin_and_distinguish_blank_from_unavailable(directory):
     page, launcher, stop = directory
     page.evaluate("""() => {
@@ -1102,15 +1123,15 @@ def test_native_identity_columns_preserve_raw_vin_and_distinguish_blank_from_una
             row.prepend(value);
         }
         window.nativeText = [['Гос номер','Модель','СТС','Код','VIN'],
-            ['X123AB77','Первая','0012345678','00001','ZZZAC2NHХLK000509'],
+            ['X123AB00','Первая','0012345678','00001','ZZZAC2NHХLK000509'],
             ['','Вторая','','00002','']].map(row=>row.join(String.fromCharCode(9))).join(String.fromCharCode(10));
     }""")
     field = _fleet_field(page, launcher, stop)
     assert _wait_chunk(page, launcher, field, stop)["rows"] == [
-        ["00001", "X123AB77", "Первая"], ["00002", "", "Вторая"],
+        ["00001", "X123AB00", "Первая"], ["00002", "", "Вторая"],
     ]
     assert fleet_vehicles(page, launcher, stop) == (
-        FleetVehicle("00001", "X123AB77", "Первая", "0012345678", "ZZZAC2NHХLK000509"),
+        FleetVehicle("00001", "X123AB00", "Первая", "0012345678", "ZZZAC2NHХLK000509"),
         FleetVehicle("00002", "", "Вторая", "", ""),
     )
     page.evaluate("""() => {
@@ -1134,6 +1155,7 @@ def test_native_identity_columns_preserve_raw_vin_and_distinguish_blank_from_una
     "window.pages[1][0][1]='Изменено во время чтения'",
     "window.pages[1][2][3]='00001'",
 ])
+@pytest.mark.chrome
 def test_incomplete_or_changing_directory_is_not_returned(directory, fault):
     page, launcher, stop = directory
     page.evaluate(fault)
@@ -1141,6 +1163,7 @@ def test_incomplete_or_changing_directory_is_not_returned(directory, fault):
         fleet_vehicles(page, launcher, stop)
 
 
+@pytest.mark.chrome
 def test_explicit_empty_directory_and_open_tab(directory):
     page, launcher, stop = directory
     page.evaluate("""() => {
@@ -1151,6 +1174,7 @@ def test_explicit_empty_directory_and_open_tab(directory):
     assert fleet_vehicles(page, launcher, stop) == ()
 
 
+@pytest.mark.chrome
 def test_cancellation_does_not_start_navigation(directory):
     page, launcher, stop = directory
     stop.set()
@@ -1159,6 +1183,7 @@ def test_cancellation_does_not_start_navigation(directory):
     assert page.locator("#orders").is_visible()
 
 
+@pytest.mark.chrome
 def test_direct_export_rejects_only_selected_without_submitting(directory):
     page, launcher, stop = directory
     page.evaluate("window.outputFault = 'onlySelected'")
@@ -1171,6 +1196,7 @@ def test_direct_export_rejects_only_selected_without_submitting(directory):
     assert page.locator(".openedItem.select").inner_text() == "Автомобили"
 
 
+@pytest.mark.chrome
 def test_direct_export_waits_for_document_growth_without_redispatching(directory):
     page, launcher, stop = directory
     page.evaluate("""() => {
@@ -1183,6 +1209,7 @@ def test_direct_export_waits_for_document_growth_without_redispatching(directory
     assert page.evaluate("nav") == []
 
 
+@pytest.mark.chrome
 def test_cancelled_native_output_restores_auxiliary_origin_without_closing_foreign_tab(background_directory):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
@@ -1206,6 +1233,7 @@ def test_cancelled_native_output_restores_auxiliary_origin_without_closing_forei
     assert page.evaluate("nav") == []
 
 
+@pytest.mark.chrome
 def test_unconfirmed_export_after_ok_does_not_navigate_away(background_directory, monkeypatch):
     from zakaz import contract_check_browser
 
@@ -1226,6 +1254,7 @@ def test_unconfirmed_export_after_ok_does_not_navigate_away(background_directory
     assert page.evaluate("nav") == []
 
 
+@pytest.mark.chrome
 def test_direct_export_reads_identity_and_division_even_if_not_rendered_in_grid(directory):
     page, launcher, stop = directory
     _current_fleet_fixture(page)
@@ -1234,8 +1263,8 @@ def test_direct_export_reads_identity_and_division_even_if_not_rendered_in_grid(
         headings[2].style.display = 'none';
         for (const row of body.children) row.children[2].style.display = 'none';
         window.nativeText = [['Гос номер','Модель','СТС','Код','VIN','Подразделение ТС','Статус ТС'],
-            ['Р507АТ797','Volkswagen Polo','9000000102','9 003','ZZZAC2NHХLK000509','ДЕМОСЕРВИС','На линии'],
-            ['А510ХС797','BELGEE X50','9000000501','9059','','Резерв',''],
+            ['Р507АТ000','Volkswagen Polo','9000000102','9 003','ZZZAC2NHХLK000509','ДЕМОСЕРВИС','На линии'],
+            ['А510ХС000','BELGEE X50','9000000501','9059','','Резерв',''],
             ['2','','','','','','']].map(row=>row.join(String.fromCharCode(9))).join(String.fromCharCode(10));
         fleet.querySelector('input[id$="Значение_i0"]').value = 'Нет';
         fleet.querySelector('button.check').click();
@@ -1243,18 +1272,19 @@ def test_direct_export_reads_identity_and_division_even_if_not_rendered_in_grid(
     }""")
 
     assert fleet_vehicles(page, launcher, stop, current=True, include_division=True) == (
-        FleetVehicle("9 003", "Р507АТ797", "Volkswagen Polo", "9000000102", "ZZZAC2NHХLK000509", "ДЕМОСЕРВИС", "На линии"),
-        FleetVehicle("9059", "А510ХС797", "BELGEE X50", "9000000501", "", "Резерв", ""),
+        FleetVehicle("9 003", "Р507АТ000", "Volkswagen Polo", "9000000102", "ZZZAC2NHХLK000509", "ДЕМОСЕРВИС", "На линии"),
+        FleetVehicle("9059", "А510ХС000", "BELGEE X50", "9000000501", "", "Резерв", ""),
     )
     assert page.evaluate("nav") == []
 
 
+@pytest.mark.chrome
 def test_current_direct_export_from_middle_matches_differently_spaced_sts(background_directory):
     session, tabs, stop = background_directory
     page = tabs["Beta"]
     page.evaluate("""() => {
         const [first, second] = pages[1];
-        const third = ['Т001ТТ197','Третья','0033445566','000000003'];
+        const third = ['Т001ТТ004','Третья','0033445566','000000003'];
         second[2] = '90 0000 0501';
         window.pages = [[first], [second], [third]];
         const headers = fleet.querySelectorAll('.gridHead .gridBox');
@@ -1281,6 +1311,7 @@ def test_current_direct_export_from_middle_matches_differently_spaced_sts(backgr
     (False, "TEST001", 1), (True, "TEST001", 0), (False, "OTHER", 0),
 ])
 @pytest.mark.parametrize("mode", ["prefetch_pdf", "receipt_pdf", "vehicle", "vehicle_error"])
+@pytest.mark.chrome
 def test_prefetch_closes_only_its_new_matching_order(directory, tmp_path, already_open, number, expected_closes, mode,
                                                      monkeypatch):
     page, launcher, stop = directory
@@ -1288,7 +1319,7 @@ def test_prefetch_closes_only_its_new_matching_order(directory, tmp_path, alread
     session = _BrowserSession(tmp_path, helpers, launcher.ONE_C_URL)
     session.document, session.launcher = _load_helpers(helpers)
     session.context = page.context
-    row = OrderCandidate("TEST001", "15.11.2026" if mode == "prefetch_pdf" else "15.11.2026 12:00:00", "Т321ТТ77",
+    row = OrderCandidate("TEST001", "15.11.2026" if mode == "prefetch_pdf" else "15.11.2026 12:00:00", "Т321ТТ00",
                          mileage=32100)
     page.evaluate("""n => {
         const title = 'Заказ-наряд '+n+' от 15.11.2026 12:00:00';
@@ -1298,7 +1329,7 @@ def test_prefetch_closes_only_its_new_matching_order(directory, tmp_path, alread
             orders.hidden=true;
             const card=document.createElement('div');
             card.innerHTML='<div class="toplineBoxTitle" style="height:20px" id="VW_page9headerTopLine_title"></div>'
-                +'<input id="form9_ТС1_i0" value="Т321ТТ77 - 0000123456"><input id="form9_Пробег_i0" value="32 100">';
+                +'<input id="form9_ТС1_i0" value="Т321ТТ00 - 0000123456"><input id="form9_Пробег_i0" value="32 100">';
             document.body.append(card); card.firstChild.title=title;
             const tab=document.createElement('div'); tab.id='openedCell_cmd_11111111-2222-3333-4444-555555555555';
             tab.className='openedItem dots select';tab.title=title;
@@ -1338,7 +1369,7 @@ def test_prefetch_closes_only_its_new_matching_order(directory, tmp_path, alread
             assert "sensitive" not in str(error.value)
         else:
             snapshot = session.check_order_vehicle(row.plate, row, stop)
-            assert snapshot.source_identity_verified and snapshot.vehicle_display == "Т321ТТ77 - 0000123456"
+            assert snapshot.source_identity_verified and snapshot.vehicle_display == "Т321ТТ00 - 0000123456"
             assert snapshot.mileage == 32100 and snapshot.works == snapshot.materials == []
     assert page.evaluate("window.closes") == expected_closes
 
@@ -1361,7 +1392,7 @@ async def test_directory_queue_uses_its_own_timeout_and_discards_cancelled_job(t
         def fleet_vehicles(self, cancelled):
             if cancelled.wait(2):
                 self.stopped.set()
-            return (FleetVehicle("001", "О123ОО77"),)
+            return (FleetVehicle("001", "О123ОО00"),)
 
         current_fleet_vehicles = fleet_vehicles
 

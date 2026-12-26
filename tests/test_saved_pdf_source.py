@@ -1,6 +1,5 @@
 """Verify native saved-order PDF lookup with an isolated history database."""
 
-import os
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -27,7 +26,7 @@ from zakaz.one_c_worker import (
 from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 from zakaz.storage import Base
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 NUMBER = "26120480007"
 DAY = date(2026, 12, 4)
 ORDER = OrderCandidate(NUMBER, "04.12.2026 13:15:30", PLATE, mileage=321, total=Decimal("525"))
@@ -76,7 +75,7 @@ async def test_live_exact_order_lookup_preserves_existing_history_and_cache(brow
     previous_document = await browser.store.document(old)
     browser.reader.history.return_value = (replace(ORDER, number=NUMBER + "1"),
                                             replace(ORDER, date="03.12.2026"),
-                                            replace(ORDER, plate="М123ВС97"), ORDER)
+                                            replace(ORDER, plate="М123ВС09"), ORDER)
     browser.reader.history_order_with_pdf.return_value = document()
 
     assert await lookup(browser) == (ORDER, document().pdf)
@@ -89,7 +88,7 @@ async def test_live_exact_order_lookup_preserves_existing_history_and_cache(brow
 
 @pytest.mark.parametrize("orders", [
     (replace(ORDER, number=NUMBER + "1"),),
-    (replace(ORDER, plate="М123ВС97"),),
+    (replace(ORDER, plate="М123ВС09"),),
     (replace(ORDER, date="03.12.2026"),),
     (ORDER, replace(ORDER, date="04.12.2026 14:15:30", mileage=322)),
     (replace(ORDER, mileage=322),),
@@ -103,11 +102,11 @@ async def test_missing_ambiguous_or_mismatched_list_identity_is_never_printed(br
 
 @pytest.mark.parametrize("bad_document", [
     document(snapshot_order=replace(ORDER, date="04.12.2026 13:15:31")),
-    document(snapshot_order=replace(ORDER, plate="М123ВС97")),
+    document(snapshot_order=replace(ORDER, plate="М123ВС09")),
     document(snapshot_order=replace(ORDER, mileage=322)),
     document(verified=False),
     document(printed_order=replace(ORDER, date="03.12.2026")),
-    document(printed_order=replace(ORDER, plate="М123ВС97")),
+    document(printed_order=replace(ORDER, plate="М123ВС09")),
     document(printed_order=replace(ORDER, number=NUMBER + "1")),
     replace(document(), pdf=None),
 ])
@@ -170,7 +169,7 @@ def test_saved_pdf_checks_all_alpha_frames_without_touching_open_document(modal,
         _BrowserSession.require_saved_pdf_browser_idle(backend)
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in Chromium integration")
+@pytest.mark.chrome
 def test_refresh_requeries_same_plate_after_new_order_appears(order_list):  # noqa: F811
     page, launcher, stop = order_list
     assert [row.number for row in find_orders(page, launcher, BROWSER_PLATE, stop).candidates] == ["Т-001", "Т-002"]
@@ -215,7 +214,7 @@ _REACTIVATE_SAVED_TAB = """() => {
     close.onclick = () => { window.closedSavedTabs.push(tabId); stale.remove(); openList(); };
     card.innerHTML = `<section id="page7"><div id="VW_page7headerTopLine_title" class="toplineBoxTitle"
         title="${identity}">${identity}</div><div id="form7_container">
-        <input id="form7_ТС1_i0" value="А123ВС799 - машина"></div></section>`;
+        <input id="form7_ТС1_i0" value="А123ВС000 - машина"></div></section>`;
     stale.classList.add('select');
     body.ondblclick = event => {
         window.opened.push(event.target.closest('.gridLine').firstChild.textContent);
@@ -232,7 +231,7 @@ _REACTIVATE_SAVED_TAB = """() => {
 }"""
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in Chromium integration")
+@pytest.mark.chrome
 @pytest.mark.parametrize("mode", ["owned", "ordinary-history", "dirty", "foreign", "modal", "wrong-date", "wrong-plate"])
 def test_reactivated_tab_reopens_only_clean_exact_saved_order(order_list, session, monkeypatch, mode):  # noqa: F811
     page, launcher, stop = order_list
@@ -247,7 +246,7 @@ def test_reactivated_tab_reopens_only_clean_exact_saved_order(order_list, sessio
     elif mode == "wrong-date":
         page.evaluate("rowB[1] = '16.11.2026 14:02:00'")
     elif mode == "wrong-plate":
-        page.locator('#form7_ТС1_i0').evaluate("field => field.value = 'М123ВС799 - машина'")
+        page.locator('#form7_ТС1_i0').evaluate("field => field.value = 'М123ВС000 - машина'")
     selected = find_orders(page, launcher, BROWSER_PLATE, stop).candidates[1]
 
     def read_current(plate, cancelled, *, expected, for_pdf):

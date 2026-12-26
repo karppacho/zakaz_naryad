@@ -1,6 +1,5 @@
 """Zero-price photo orders must still prove the source, stock rows and the actual save."""
 
-import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -16,7 +15,7 @@ from zakaz.photo_reading import PhotoWorkReading
 
 def zero_draft():
     return Draft(
-        plate="А123ВС799", model="Лада", mileage=7000, total=0,
+        plate="А123ВС000", model="Лада", mileage=7000, total=0,
         works=[
             WorkLine(name="Замена фильтра", quantity=1, price=0, amount=0, part_codes=["M123"]),
             WorkLine(name="Замена помпы", quantity=1, price=0, amount=0, part_codes=["P456"]),
@@ -108,7 +107,7 @@ def test_empty_grid_or_zero_sum_alone_never_proves_free_work(case):
     assert result.pending and not result.saved_number
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in isolated Chrome")
+@pytest.mark.chrome
 @pytest.mark.parametrize("case", ["ok", "extra-work", "wrong-total", "denied", "changed-material"])
 def test_zero_order_checks_empty_work_grid_and_stock_before_only_save(completed_editor, monkeypatch, case):  # noqa: F811
     from zakaz import one_c_fill_form, one_c_fill_rows

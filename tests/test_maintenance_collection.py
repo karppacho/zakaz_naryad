@@ -21,9 +21,9 @@ from zakaz.engine_due import EngineDigest, EngineReading, SourceUnavailable, eva
 from zakaz.telematics_schedule import DRIVEMATICS_TIME, moscow_slot
 
 NOW = datetime(2026, 12, 22, 7, 30, tzinfo=UTC)
-ENGINE = EngineReading("drivematics", "1c:one", "А001АА77", "order:1", 10_000, 20_150)
+ENGINE = EngineReading("drivematics", "1c:one", "А001АА00", "order:1", 10_000, 20_150)
 GEARBOX = replace(ENGINE, service_km=5_000, current_km=35_001, interval_km=30_000)
-OTHER = replace(ENGINE, source="stels", plate="А002АА77", vehicle_key="1c:two")
+OTHER = replace(ENGINE, source="stels", plate="А002АА00", vehicle_key="1c:two")
 INTERVALS = {(ENGINE.plate, "one"): GEARBOX.interval_km}
 
 
@@ -63,7 +63,7 @@ async def test_mixed_units_share_time_and_keep_both_alerts_for_one_order(sources
 
 @pytest.mark.parametrize("conflict", [
     {"vehicle_key": "1c:other"},
-    {"plate": "А003АА77"},
+    {"plate": "А003АА00"},
 ])
 async def test_conflict_between_units_blocks_even_when_other_unit_is_not_due(sources, conflict):
     matching_odometer = GEARBOX.service_km + GEARBOX.interval_km

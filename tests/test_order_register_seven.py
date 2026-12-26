@@ -19,8 +19,8 @@ COLUMNS = {
 }
 SELECTED = tuple(COLUMNS.values())
 HEADER = "\t".join(SELECTED)
-FIRST = ["14.09.2025 9:05:00", "Т-101", "А123ВС799", "WVWZZZ1JZXW000001", "15 001", "", "1 001,25"]
-SECOND = ["14.09.2025 9:14:00", "Т-102", "А123ВС799", "", "", "", ""]
+FIRST = ["14.09.2025 9:05:00", "Т-101", "А123ВС000", "WVWZZZ1JZXW000001", "15 001", "", "1 001,25"]
+SECOND = ["14.09.2025 9:14:00", "Т-102", "А123ВС000", "", "", "", ""]
 UNINDEXED = ["15.09.2025 11:10:00", "Т-103", "", "", "", "", ""]
 
 
@@ -64,7 +64,7 @@ def test_native_multiline_fields_and_literal_quotes_keep_the_register_projection
 
 
 def test_native_duplicate_with_another_plate_and_zero_padded_hour_is_rejected():
-    duplicate = ["14.09.2025 09:05:00", FIRST[1], "М234ВС799", *FIRST[3:]]
+    duplicate = ["14.09.2025 09:05:00", FIRST[1], "М234ВС000", *FIRST[3:]]
     with pytest.raises(ContractSourceError, match="повторяется"):
         parse(document(FIRST, duplicate), source(FIRST))
 
@@ -112,7 +112,7 @@ def test_native_column_order_and_windows_line_endings_do_not_change_fields():
     document(FIRST, [*SECOND[:4], "опечатка", *SECOND[5:]]),
     document(FIRST, [SECOND[0], "", *SECOND[2:]]),
     document(FIRST, [*SECOND[:1], "Т-\n102", *SECOND[2:]]),
-    document(FIRST, [*FIRST[:2], "А123ВС77", *FIRST[3:]]),
+    document(FIRST, [*FIRST[:2], "А123ВС00", *FIRST[3:]]),
     document(FIRST, SECOND, header=HEADER + "\tработы"),
     document(FIRST, SECOND, header=HEADER.replace("vin", "пробег")),
 ])

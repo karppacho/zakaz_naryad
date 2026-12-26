@@ -9,23 +9,23 @@ from zakaz.parser import extract_part_codes, parse_order
 EXAMPLES = Path(__file__).parents[1] / "examples"
 
 
-def test_transcribed_order_101_retains_zero_work_and_operation_count():
+def test_sample_order_101_retains_zero_work_and_operation_count():
     draft = parse_order((EXAMPLES / "order_101.txt").read_text(encoding="utf-8"), page_id="page-a")
     assert draft.source_number == "101"
     assert draft.source_date == date(2026, 6, 15)
-    assert draft.plate == "М501ОТ797"
-    assert draft.mileage == 123450
-    assert draft.model == "Exeed LX"
-    assert draft.vin == "ZZZAB21B0PE000501"
+    assert draft.plate == "А101АА00"
+    assert draft.mileage == 64000
+    assert draft.model == "Renault Logan"
+    assert draft.vin == "ZZZTEST0000000101"
     assert len(draft.works) == 8
     assert len(draft.paid_works) == 4
-    assert draft.total == Decimal("12000")
+    assert draft.total == Decimal("5300")
     assert draft.works[-1].quantity == Decimal("2")
-    assert draft.works[-1].part_codes == ["BR.F.2.13", "9.7.38.", "FA258"]
-    assert draft.works[4].part_codes == ["LDK7RAIU"]
+    assert draft.works[-1].part_codes == ["LP.F.1.01", "1.2.03.", "LT101"]
+    assert draft.works[4].part_codes == ["WP101"]
     assert draft.works[4].price == 0
-    assert "ЗАМЕНА СВЕЧИ ЗАЖИГАНИЯ" in draft.reason
-    assert "LDK7RAIU" not in draft.reason
+    assert "ЗАМЕНА ЩЁТОК СТЕКЛООЧИСТИТЕЛЯ" in draft.reason
+    assert "WP101" not in draft.reason
     assert all(row.source_page == "page-a" for row in draft.works)
     assert draft.materials == []  # Quantity inference belongs to the business-rule layer.
     # The parser does not supply material proposals or a verified service kit.
@@ -37,7 +37,10 @@ def test_transcribed_order_101_retains_zero_work_and_operation_count():
 def test_empty_mileage_does_not_become_zero_or_previous_value():
     draft = parse_order((EXAMPLES / "order_102.txt").read_text(encoding="utf-8"))
     assert draft.mileage is None
-    assert draft.total == Decimal("6600")
+    assert draft.plate == "А102АА00"
+    assert draft.model == "Skoda Rapid"
+    assert draft.vin == "ZZZTEST0000000102"
+    assert draft.total == Decimal("2400")
     assert len(draft.works) == 2
     assert any(issue.code == "mileage_required" for issue in validate_draft(draft))
 
@@ -113,21 +116,21 @@ def test_unknown_operation_count_remains_unknown():
 
 def test_uncertain_plate_vin_mileage_not_guessed():
     draft = parse_order(
-        "Марка и модель ТС: Exeed LX, гос. номер: м50?от797, VIN: ZZZAB?1B0PE000501, "
-        "год: , пробег: 12?450 км\n"
+        "Марка и модель ТС: Renault Logan, гос. номер: а10?аа00, VIN: ZZZTE?T0000000101, "
+        "год: , пробег: 64?00 км\n"
         "Наименования работ\n1 проверка 1.00 0,00 0,00\nИтого работ\n"
         "Итого по заказ-наряду: 0,00"
     )
     assert draft.plate is None
     assert draft.vin is None
     assert draft.mileage is None
-    assert draft.plate_raw == "м50?от797"
+    assert draft.plate_raw == "а10?аа00"
 
 
 def test_zero_on_a_letter_place_of_the_plate_is_read_as_the_letter_o():
-    draft = parse_order("Марка и модель ТС: Exeed LX, гос. номер: А1230С77, VIN: ZZZAB21B0PE000501")
-    assert draft.plate_raw == "А1230С77"
-    assert draft.plate == "А123ОС77"
+    draft = parse_order("Марка и модель ТС: Renault Logan, гос. номер: А1230С00, VIN: ZZZTEST0000000101")
+    assert draft.plate_raw == "А1230С00"
+    assert draft.plate == "А123ОС00"
 
 
 def test_no_work_section_does_not_parse_recommendations_as_work():
@@ -152,11 +155,11 @@ def test_uncertain_article_is_flagged_instead_of_silently_dropped():
 
 def test_ambiguous_vin_leaves_same_review_as_readable_vin():
     text = (EXAMPLES / "order_101.txt").read_text(encoding="utf-8").replace(
-        "ZZZAB21B0PE000501", "ZZZAB?1B0PE000501"
+        "ZZZTEST0000000101", "ZZZTE?T0000000101"
     )
     draft = parse_order(text)
-    assert draft.plate == "М501ОТ797"
-    assert draft.mileage == 123450
+    assert draft.plate == "А101АА00"
+    assert draft.mileage == 64000
     assert draft.vin is None
     original = parse_order((EXAMPLES / "order_101.txt").read_text(encoding="utf-8"))
     assert draft.uncertainties == original.uncertainties

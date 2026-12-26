@@ -10,7 +10,7 @@ from zakaz.one_c_order_vehicle import read_order_vehicle
 from zakaz.one_c_search import FleetVehicle
 from zakaz.one_c_worker import OneCReadError, _load_helpers
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 VIN = "XWEA241BYM0000123"
 CARD_TAB = "#openedCell_cmd_71fbf120-3686-4424-9c2a-0e3783d35c2e"
 SEARCH_FIELD = 'input[id$="СписокСтрокаПоиска_i0"]'
@@ -247,8 +247,6 @@ window.configure = options => {
 
 @pytest.fixture(scope="module")
 def isolated_chrome():
-    if os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1":
-        pytest.skip("Opt-in Chromium integration")
     playwright = pytest.importorskip("playwright.sync_api")
     _, launcher = _load_helpers(Path(__file__).resolve().parents[1] / "tools/windows_1c")
     executable = launcher.find_chrome() if os.name == "nt" else shutil.which("chromium")
@@ -293,13 +291,14 @@ def _assert_searches_cleared(page, *plates):
 
 
 @pytest.mark.parametrize("division_caption", ("Подразделение", "Подразделение ТС"))
+@pytest.mark.chrome
 def test_alpha_searches_full_plate_without_status_filter(catalogue, division_caption):
-    other = _row("А123ВС777", "002")
-    vehicle = _row("a 123 bc 77")
+    other = _row("А123ВС001", "002")
+    vehicle = _row("a 123 bc 00")
     browser, page = catalogue("Alpha", [[other], [vehicle]], divisionCaption=division_caption,
                               filteredPages=[[other]])
-    result = read_order_vehicle(browser, "a 123 bc 77", threading.Event())
-    assert result == FleetVehicle("001", "a 123 bc 77", "Kia Rio", "0012345678", VIN, "ДЕМОСЕРВИС", "На линии")
+    result = read_order_vehicle(browser, "a 123 bc 00", threading.Event())
+    assert result == FleetVehicle("001", "a 123 bc 00", "Kia Rio", "0012345678", VIN, "ДЕМОСЕРВИС", "На линии")
     _assert_searches_cleared(page, PLATE)
     assert page.evaluate("actions") == ["filter", "filter"]
     assert page.locator("#fines .check.select").count() == 1
@@ -308,8 +307,9 @@ def test_alpha_searches_full_plate_without_status_filter(catalogue, division_cap
 
 
 @pytest.mark.parametrize(("base", "division"), (("Alpha", "ДЕМОСЕРВИС"), ("Beta", None)))
+@pytest.mark.chrome
 def test_missing_columns_use_new_native_card_by_exact_code(catalogue, base, division):
-    browser, page = catalogue(base, [[_row("А123ВС777", "002")], [_row()]], hideDivision=True, hideVin=True,
+    browser, page = catalogue(base, [[_row("А123ВС001", "002")], [_row()]], hideDivision=True, hideVin=True,
                               cardDivision=bool(division), newFleet=True)
     result = read_order_vehicle(browser, PLATE, threading.Event())
     assert result == FleetVehicle("001", PLATE, "Kia Rio", "0012345678", VIN, division, "На линии")
@@ -320,6 +320,7 @@ def test_missing_columns_use_new_native_card_by_exact_code(catalogue, base, divi
 
 
 @pytest.mark.parametrize(("card_vin", "expected"), ((True, VIN), (False, "")))
+@pytest.mark.chrome
 def test_beta_checks_native_card_for_vin_when_list_cell_is_empty(catalogue, card_vin, expected):
     browser, page = catalogue("Beta", [[_row(vin="")]], hideDivision=True, cardVin=card_vin)
     vehicle = read_order_vehicle(browser, PLATE, threading.Event())
@@ -328,6 +329,7 @@ def test_beta_checks_native_card_for_vin_when_list_cell_is_empty(catalogue, card
 
 
 @pytest.mark.parametrize("technical_division_id", ("Подразделение", "ПодразделениеТС"))
+@pytest.mark.chrome
 def test_native_guid_and_grouped_code_with_compact_division_control(catalogue, technical_division_id):
     browser, page = catalogue("Alpha", [[_row(code="9 031")]], hideDivision=True, cardCode="9031",
                               technicalDivisionId=technical_division_id)
@@ -337,6 +339,7 @@ def test_native_guid_and_grouped_code_with_compact_division_control(catalogue, t
     assert page.locator(CARD_TAB).count() == 0
 
 
+@pytest.mark.chrome
 def test_native_colindex_reads_status_to_the_right_of_viewport_after_reordering(catalogue):
     browser, page = catalogue(
         "Alpha", [[_row(vehicle_status="Служебная поездка", other_statuses="На линии")]], clipRight=True,
@@ -355,6 +358,7 @@ def test_native_colindex_reads_status_to_the_right_of_viewport_after_reordering(
     (None, "Служебная поездка", {"hideDivision": True}),
     ("Филиал Б", None, {"hideStatus": True}),
 ])
+@pytest.mark.chrome
 def test_alpha_accepts_one_confirmed_trigger_when_other_field_is_unavailable(catalogue, division, status, flags):
     browser, page = catalogue("Alpha", [[_row(division=division, vehicle_status=status)]], **flags)
     vehicle = read_order_vehicle(browser, PLATE, threading.Event())
@@ -363,6 +367,7 @@ def test_alpha_accepts_one_confirmed_trigger_when_other_field_is_unavailable(cat
 
 
 @pytest.mark.parametrize("compact", (False, True))
+@pytest.mark.chrome
 def test_alpha_checks_exact_status_in_native_card_when_column_is_missing(catalogue, compact):
     browser, page = catalogue(
         "Alpha", [[_row(division=None, other_statuses="На линии")]], hideStatus=True, hideDivision=True,
@@ -374,6 +379,7 @@ def test_alpha_checks_exact_status_in_native_card_when_column_is_missing(catalog
     assert page.evaluate("actions") == ["open-001", "close-001"]
 
 
+@pytest.mark.chrome
 def test_alpha_reads_division_from_card_without_status(catalogue):
     browser, page = catalogue(
         "Alpha", [[_row()]], hideDivision=True, hideStatus=True, divisionValue="Филиал Б", cardStatus=False,
@@ -384,6 +390,7 @@ def test_alpha_reads_division_from_card_without_status(catalogue):
 
 
 @pytest.mark.parametrize("caption", ("Подстатус ТС", "Статус загрузки штрафов"))
+@pytest.mark.chrome
 def test_neighbor_statuses_in_list_and_card_do_not_prove_vehicle_status(catalogue, caption):
     browser, page = catalogue(
         "Alpha", [[_row(other_statuses="Служебная поездка")]], hideStatus=True,
@@ -395,6 +402,7 @@ def test_neighbor_statuses_in_list_and_card_do_not_prove_vehicle_status(catalogu
     assert page.evaluate("actions") == ["open-001", "close-001"]
 
 
+@pytest.mark.chrome
 def test_beta_does_not_require_routing_fields(catalogue):
     browser, page = catalogue("Beta", [[_row()]], hideDivision=True, hideStatus=True)
     vehicle = read_order_vehicle(browser, PLATE, threading.Event())
@@ -403,8 +411,9 @@ def test_beta_does_not_require_routing_fields(catalogue):
 
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
+@pytest.mark.chrome
 def test_every_lookup_searches_native_field_without_paging(catalogue, base):
-    other = "А123ВС777"
+    other = "А123ВС001"
     browser, page = catalogue(base, [[_row()], [_row(other, "002")]])
     assert read_order_vehicle(browser, PLATE, threading.Event()).code == "001"
     assert read_order_vehicle(browser, other, threading.Event()).code == "002"
@@ -414,6 +423,7 @@ def test_every_lookup_searches_native_field_without_paging(catalogue, base):
 
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
+@pytest.mark.chrome
 def test_next_lookup_reads_changed_certificate_from_source(catalogue, base):
     browser, page = catalogue(base, [[_row()]])
     assert read_order_vehicle(browser, PLATE, threading.Event()).registration_certificate == "0012345678"
@@ -423,6 +433,7 @@ def test_next_lookup_reads_changed_certificate_from_source(catalogue, base):
     assert page.evaluate("actions") == []
 
 
+@pytest.mark.chrome
 def test_alpha_reads_changed_card_division_on_next_lookup(catalogue):
     browser, page = catalogue("Alpha", [[_row()]], hideDivision=True)
     assert read_order_vehicle(browser, PLATE, threading.Event()).division == "ДЕМОСЕРВИС"
@@ -436,6 +447,7 @@ def test_alpha_reads_changed_card_division_on_next_lookup(catalogue):
     ("division", "ДЕМОСЕРВИС", "Филиал Б"),
     ("vehicle_status", "На линии", "Служебная поездка"),
 ])
+@pytest.mark.chrome
 def test_alpha_reads_changed_routing_field_on_next_lookup(catalogue, field, original, changed):
     browser, page = catalogue("Alpha", [[_row()]])
     assert getattr(read_order_vehicle(browser, PLATE, threading.Event()), field) == original
@@ -445,8 +457,9 @@ def test_alpha_reads_changed_routing_field_on_next_lookup(catalogue, field, orig
     assert page.evaluate("actions") == []
 
 
+@pytest.mark.chrome
 def test_card_lookup_searches_beyond_current_directory_page_without_paging(catalogue):
-    other, last = "А123ВС777", "А123ВС97"
+    other, last = "А123ВС001", "А123ВС09"
     pages = [[_row()], [_row(other, "002", division="")], [_row(last, "003")]]
     browser, page = catalogue("Alpha", pages)
 
@@ -459,8 +472,9 @@ def test_card_lookup_searches_beyond_current_directory_page_without_paging(catal
 
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
+@pytest.mark.chrome
 def test_missing_plate_clears_own_search_without_scanning_or_opening_cards(catalogue, base):
-    other, last = "А123ВС777", "А123ВС97"
+    other, last = "А123ВС001", "А123ВС09"
     browser, page = catalogue(base, [[_row(other, "002")], [_row(last, "003")]],
                               filteredPages=[[_row(other, "002")]])
     with pytest.raises(OneCReadError, match="нет единственной карточки"):
@@ -473,8 +487,9 @@ def test_missing_plate_clears_own_search_without_scanning_or_opening_cards(catal
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
 @pytest.mark.parametrize("split_pages", (False, True), ids=("same-page", "multiple-pages"))
+@pytest.mark.chrome
 def test_duplicate_plate_clears_own_search_without_opening_cards(catalogue, base, split_pages):
-    browser, page = catalogue(base, [[_row()], [_row("a 123 bc 77", "002")]], hideVin=True,
+    browser, page = catalogue(base, [[_row()], [_row("a 123 bc 00", "002")]], hideVin=True,
                               splitSearchPages=split_pages)
     with pytest.raises(OneCReadError, match="нет единственной карточки"):
         read_order_vehicle(browser, PLATE, threading.Event())
@@ -484,10 +499,11 @@ def test_duplicate_plate_clears_own_search_without_opening_cards(catalogue, base
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
 @pytest.mark.parametrize("target_page", [0, 1, 2])
+@pytest.mark.chrome
 def test_only_filtered_pages_are_checked_before_opening_exact_card(catalogue, base, target_page):
-    pages = [[_row("М123КМ77", "002")], [_row("А123ВС777", "003")]]
+    pages = [[_row("М123КМ00", "002")], [_row("А123ВС001", "003")]]
     pages.insert(target_page, [_row()])
-    pages.insert(1, [_row("Е456КТ77", "004")])
+    pages.insert(1, [_row("Е456КТ00", "004")])
     browser, page = catalogue(base, pages, splitSearchPages=True, hideVin=True, searchStart=1)
     assert read_order_vehicle(browser, PLATE, threading.Event()).code == "001"
     _assert_searches_cleared(page, PLATE)
@@ -497,8 +513,9 @@ def test_only_filtered_pages_are_checked_before_opening_exact_card(catalogue, ba
     )
 
 
+@pytest.mark.chrome
 def test_search_lost_during_paging_never_turns_unfiltered_directory(catalogue):
-    pages = [[_row()], [_row("А123ВС777", "002")], [_row("М123КМ77", "003")]]
+    pages = [[_row()], [_row("А123ВС001", "002")], [_row("М123КМ00", "003")]]
     browser, page = catalogue("Alpha", pages, splitSearchPages=True, hideVin=True)
     page.evaluate("""() => {
         turns[1].onclick = () => { actions.push('lost-search'); setOperatorSearch(''); };
@@ -510,8 +527,9 @@ def test_search_lost_during_paging_never_turns_unfiltered_directory(catalogue):
 
 
 @pytest.mark.parametrize("base", ("Alpha", "Beta"))
+@pytest.mark.chrome
 def test_existing_operator_search_is_left_in_place(catalogue, base):
-    operator_plate = "А123ВС777"
+    operator_plate = "А123ВС001"
     browser, page = catalogue(base, [[_row(), _row(operator_plate, "002")]], foreignSearch=operator_plate)
     with pytest.raises(OneCReadError, match="посторонний поиск"):
         read_order_vehicle(browser, PLATE, threading.Event())
@@ -521,9 +539,10 @@ def test_existing_operator_search_is_left_in_place(catalogue, base):
     assert page.locator('.gridBody [colindex="0"] b span').text_content() == operator_plate
 
 
-@pytest.mark.parametrize("operator_plate", ["А123ВС777", "123"])
+@pytest.mark.parametrize("operator_plate", ["А123ВС001", "123"])
+@pytest.mark.chrome
 def test_operator_search_replacing_own_query_is_left_in_place(catalogue, operator_plate):
-    browser, page = catalogue("Alpha", [[_row(), _row("А123ВС777", "002")]], hideVin=True,
+    browser, page = catalogue("Alpha", [[_row(), _row("А123ВС001", "002")]], hideVin=True,
                               replacementSearch=operator_plate)
     with pytest.raises(OneCReadError):
         read_order_vehicle(browser, PLATE, threading.Event())
@@ -533,6 +552,7 @@ def test_operator_search_replacing_own_query_is_left_in_place(catalogue, operato
     assert page.locator("#openedCell_cmd_fleet").evaluate("tab => tab.classList.contains('select')")
 
 
+@pytest.mark.chrome
 def test_search_changed_before_input_is_never_cleared(catalogue):
     browser, page = catalogue("Alpha", [[_row()]])
     page.locator(SEARCH_FIELD).evaluate("field => field.onfocus = () => setOperatorSearch('123')")
@@ -543,6 +563,7 @@ def test_search_changed_before_input_is_never_cleared(catalogue):
     assert page.locator("#openedCell_cmd_fleet").evaluate("tab => tab.classList.contains('select')")
 
 
+@pytest.mark.chrome
 def test_search_highlight_in_neighboring_column_does_not_confirm_plate_match(catalogue):
     browser, page = catalogue("Alpha", [[_row()]], hideVin=True, highlightColumn=1)
     with pytest.raises(OneCReadError, match="подтвердила поиск"):
@@ -552,10 +573,11 @@ def test_search_highlight_in_neighboring_column_does_not_confirm_plate_match(cat
 
 
 @pytest.mark.parametrize(("pages", "flags", "match"), [
-    ([[_row(), _row("А123ВС777", "002")]], {"incomplete": True}, "полный список"),
+    ([[_row(), _row("А123ВС001", "002")]], {"incomplete": True}, "полный список"),
     ([[_row()]], {"dirtyOrder": True}, "несохранённые изменения"),
     ([[_row()]], {"hideDivision": True, "foreignCard": True}, "уже открыта карточка"),
 ])
+@pytest.mark.chrome
 def test_rejects_unconfirmed_reference_without_opening_a_card(catalogue, pages, flags, match):
     browser, page = catalogue("Alpha", pages, **flags)
     with pytest.raises(OneCReadError, match=match):
@@ -566,9 +588,10 @@ def test_rejects_unconfirmed_reference_without_opening_a_card(catalogue, pages, 
 
 @pytest.mark.parametrize(("flags", "match", "actions"), [
     ({"cardCode": "002"}, "по коду", ["open-001"]),
-    ({"cardPlate": "А123ВС777"}, "по коду", ["open-001", "close-001"]),
+    ({"cardPlate": "А123ВС001"}, "по коду", ["open-001", "close-001"]),
     ({"cardStatus": "Служебная поездка"}, "различаются", ["open-001", "close-001"]),
 ])
+@pytest.mark.chrome
 def test_card_must_confirm_exact_identity_and_consistent_status(catalogue, flags, match, actions):
     browser, page = catalogue("Alpha", [[_row()]], hideDivision=True, **flags)
     with pytest.raises(OneCReadError, match=match):
@@ -576,6 +599,7 @@ def test_card_must_confirm_exact_identity_and_consistent_status(catalogue, flags
     assert page.evaluate("actions") == actions
 
 
+@pytest.mark.chrome
 def test_related_card_label_does_not_supply_missing_division(catalogue):
     browser, page = catalogue("Alpha", [[_row()]], hideDivision=True, cardDivision=False, wrongLabel=True)
     vehicle = read_order_vehicle(browser, PLATE, threading.Event())

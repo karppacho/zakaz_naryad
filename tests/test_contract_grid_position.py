@@ -18,7 +18,7 @@ WINDOW = 25
 STEP = WINDOW - 1
 PAGE_COUNT = 102
 ROWS = tuple(
-    (f"Т-{number}", "01.01.2019 10:11:12", "Расторгнут", "А001АА777",
+    (f"Т-{number}", "01.01.2019 10:11:12", "Расторгнут", "А001АА000",
      "Тестов Иван", "01.01.2019", "10.01.2019")
     for number in range(WINDOW + STEP * (PAGE_COUNT - 1))
 )

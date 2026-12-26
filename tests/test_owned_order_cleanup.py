@@ -1,6 +1,5 @@
 """Discard only our own, still unnumbered editor after a declined reference lookup."""
 
-import os
 
 import pytest
 from test_one_c_fill_form import editor  # noqa: F401
@@ -8,8 +7,7 @@ from test_one_c_list import chromium, order_list  # noqa: F401
 
 from zakaz.one_c_fill_form import _NewForm
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                                reason="Opt-in real Chromium integration")
+pytestmark = pytest.mark.chrome
 
 
 @pytest.mark.parametrize("scenario", ["missing", "delayed_button", "foreign", "unknown", "numbered",
@@ -30,7 +28,7 @@ def test_close_after_failed_vehicle_lookup(editor, scenario):  # noqa: F811
         window.foreign = addOrderTab('manual', 'Заказ-наряд №00025 от 20.11.2026');
         const popup = document.createElement('div');
         popup.id = 'editDropDown';
-        popup.textContent = '«А123ВС799» не найдено.';
+        popup.textContent = '«А123ВС000» не найдено.';
         document.body.append(popup);
         if (scenario === 'numbered') {
             const number = document.createElement('input');

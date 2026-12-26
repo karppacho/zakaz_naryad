@@ -81,7 +81,7 @@ async def test_role_keyboard_and_open_draft_without_commands(editing):  # noqa: 
         ["Новая пачка", "Черновики"], ["История по авто", "Очередь 1С"], ["Помощь"]]
     assert "/" not in reply.text
     await editing.text("Черновики")
-    await click(editing, "№324 · М123ВС77")
+    await click(editing, "№324 · М123ВС00")
     assert "324" in editing.bot.calls[-1].text
     await editing.text("Очередь 1С")
     assert "нет заданий" in editing.bot.calls[-1].text
@@ -103,7 +103,7 @@ async def test_drafts_keyboard_sends_one_menu_for_multiple_batches(editing):  # 
     await click(editing, "Ещё пачки")
     older_page = editing.bot.calls[-1]
     assert isinstance(older_page, EditMessageText) and older_page.message_id == first_page.message_id
-    await click(editing, "№324 · М123ВС77")
+    await click(editing, "№324 · М123ВС00")
     assert "324" in editing.bot.calls[-1].text
     assert sum(isinstance(method, SendMessage) for method in editing.bot.calls) == 1
 
@@ -136,7 +136,7 @@ async def test_drafts_navigation_edits_one_message_through_six_batches(editing):
             assert buttons["Начать обработку"] == f"process:{batch.id}"
             await editing.callback(buttons["Ещё пачки"], message=current)
     assert "Ещё пачки" not in buttons
-    assert buttons["№324 · М123ВС77"] == f"done:{editing.record.id}"
+    assert buttons["№324 · М123ВС00"] == f"done:{editing.record.id}"
 
     await editing.callback(buttons["В начало списка"], message=current)
     assert editing.bot.calls[-1].text == first_page.text
@@ -310,7 +310,7 @@ async def test_manual_reconciliation_stores_candidate_without_confirming_save(ed
     await editing.callback(review_button(card), message=card)
     await wait_job(editing, "test_save", "uncertain")
     await editing.text("Черновики")
-    assert card_button(editing.bot, "№324 · М123ВС77")[1] == editing.bot.responses[-1][1]
+    assert card_button(editing.bot, "№324 · М123ВС00")[1] == editing.bot.responses[-1][1]
     await editing.text("Очередь 1С")
     await click(editing, "№ 324 · в. 1 · тестовая запись")
     await click(editing, "Указать номер из 1С")

@@ -2,7 +2,6 @@
 
 import importlib.util
 import json
-import os
 import runpy
 import shutil
 import subprocess
@@ -374,10 +373,7 @@ def test_load_diagnostics_bounds_events_and_excludes_external_dom(tmp_path):
     assert page.evaluations == 0
 
 
-@pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-    reason="Opt-in browser check: ZAKAZ_RUN_BROWSER_CHECK=1; requires sandbox-capable Chromium",
-)
+@pytest.mark.chrome
 def test_actual_browser_omits_field_values_and_browser_secrets(tmp_path):
     """Use a synthetic site fulfilled in-process, never the production server."""
     chromium = kit.find_chrome() if sys.platform == "win32" else shutil.which("chromium")

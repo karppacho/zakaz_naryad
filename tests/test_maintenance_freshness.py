@@ -15,7 +15,7 @@ from zakaz.storage import ServiceMeta
 
 sessions = outbox.sessions
 NOW = outbox.NOW
-READING = EngineReading("stels", "1c:one", "А001АА77", "1c:2026:1", 10_000, 40_001, interval_km=30_000)
+READING = EngineReading("stels", "1c:one", "А001АА00", "1c:2026:1", 10_000, 40_001, interval_km=30_000)
 
 
 @pytest.mark.parametrize("both", [False, True])

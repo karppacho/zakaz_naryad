@@ -1,6 +1,5 @@
 """Exercise the stock modal backdrop separately from its export controls."""
 
-import os
 from contextlib import closing
 from pathlib import Path
 
@@ -9,10 +8,7 @@ import pytest
 from zakaz import contract_check_browser as browser
 from zakaz.contract_check_source import ContractSourceError
 
-pytestmark = pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_CONTRACT_EDGE") != "1",
-    reason="Optional isolated headless Edge integration",
-)
+pytestmark = pytest.mark.contract_edge
 
 _BASE = "Gamma"
 _URL = "https://one-c.example.invalid:8443/Gamma/ru/"

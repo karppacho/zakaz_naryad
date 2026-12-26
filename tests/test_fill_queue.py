@@ -29,7 +29,7 @@ CERTIFICATE = "1234567890"
 
 @pytest.fixture
 def plan():
-    return prepare_fill(Draft(plate="А001ВС77", mileage=700))
+    return prepare_fill(Draft(plate="А001ВС00", mileage=700))
 
 
 @pytest.fixture

@@ -10,12 +10,12 @@ from zakaz.one_c_register import CompleteRegister, _parse_register
 
 HEADERS = ["номер", "дата заказ-наряда", "тс", "пробег", "работы", "сумма", "причина обращения", "vin"]
 COLUMNS = dict(zip(("number", "date", "plate", "mileage", "works", "total", "reason", "vin"), HEADERS))
-ROW = ["Т-001", "15.11.2026 14:01:00", "A123BC799 - машина", "100 000", "замена фильтра", "1 234,50",
+ROW = ["Т-001", "15.11.2026 14:01:00", "A123BC000 - машина", "100 000", "замена фильтра", "1 234,50",
        "первая\nвторая строка", "wvwzzz1jzxw000001"]
-SECOND = ["Т-002", "15.11.2026 15:01:00", "А123ВС799", "100001", "", "0", "", ""]
+SECOND = ["Т-002", "15.11.2026 15:01:00", "А123ВС000", "100001", "", "0", "", ""]
 UNSUPPORTED = ["Т-003", "16.11.2026", "скрытый госномер", "", "", "", "", ""]
 VISIBLE = {
-    **dict(zip(COLUMNS, ROW)), "plate": "А123ВС799", "reason": "первая вторая строка", "vin": "WVWZZZ1JZXW000001",
+    **dict(zip(COLUMNS, ROW)), "plate": "А123ВС000", "reason": "первая вторая строка", "vin": "WVWZZZ1JZXW000001",
 }
 
 
@@ -35,7 +35,7 @@ def test_native_register_maps_reordered_columns_and_preserves_values():
     raw = document(*(list(reversed(row)) for row in (ROW, SECOND, UNSUPPORTED)), headers=list(reversed(HEADERS)))
     first, second = _parse_register(raw, source(VISIBLE))
     assert (first.plate, first.number, first.date, first.mileage, first.works, str(first.total), first.reason, first.vin) == (
-        "А123ВС799", "Т-001", ROW[1], 100000, ("замена фильтра",), "1234.50", "первая вторая строка",
+        "А123ВС000", "Т-001", ROW[1], 100000, ("замена фильтра",), "1234.50", "первая вторая строка",
         "WVWZZZ1JZXW000001",
     )
     assert second.number == "Т-002" and second.reason == "" and second.vin is None

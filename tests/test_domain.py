@@ -18,7 +18,7 @@ from zakaz.domain import (
 
 
 def good_draft(**kwargs):
-    values = dict(plate="м501от797", mileage=123450,
+    values = dict(plate="м501от000", mileage=123450,
                   works=[WorkLine(name="ремонт гбц", quantity=1, price=35000, amount=35000),
                          WorkLine(name="замена свечей (LDK7RAIU)", quantity=1, price=0, amount=0)],
                   total=35000)
@@ -67,16 +67,16 @@ def test_stored_draft_drops_only_the_obsolete_vin_warning():
 
 def test_saved_openai_draft_ignores_only_equivalent_plate_spelling():
     stored = good_draft().model_dump()
-    stored.update(plate="a515ом797", ocr_engine="openai:gpt-5.4-mini", uncertainties=[
-        "Госномер на фото читается в смешанном написании латиницей и кириллицей: a515ом797.",
-        "Госномер на фото читается в смешанном написании латиницей и кириллицей: a515ом197.",
-        "Нечитаемая цифра региона: 797 или 197.",
+    stored.update(plate="a515ом000", ocr_engine="openai:gpt-5.4-mini", uncertainties=[
+        "Госномер на фото читается в смешанном написании латиницей и кириллицей: a515ом000.",
+        "Госномер на фото читается в смешанном написании латиницей и кириллицей: a515ом001.",
+        "Нечитаемая цифра региона: 000 или 001.",
         "Сверьте цену и сумму второй работы.",
     ])
     assert Draft.model_validate(stored).uncertainties == stored["uncertainties"][1:]
 
 
-@pytest.mark.parametrize("plate_raw", ["p506ym797", "р506ум797", "р506ym 797"])
+@pytest.mark.parametrize("plate_raw", ["p506ym000", "р506ум000", "р506ym 000"])
 @pytest.mark.parametrize("vin_note", [
     "VIN читается неуверенно, поэтому не указан.",
     "VIN на фото читается неуверенно и выглядит неполным, поэтому указан null.",
@@ -87,11 +87,11 @@ def test_saved_openai_draft_ignores_only_equivalent_plate_spelling():
 def test_vehicle_ocr_warnings_cleanup_preserves_identity_and_other_warnings(plate_raw, vin_note):
     script = "Госномер на фото может содержать кириллические буквы; переписан как видимый текст."
     remaining = [
-        "Сверьте госномер: Р506УМ797 или Р506УМ197",
-        "Сверьте госномер: Р506УМ797 или Р50?УМ797",
-        "Регион читается как 79? или 197.",
+        "Сверьте госномер: Р506УМ000 или Р506УМ001",
+        "Сверьте госномер: Р506УМ000 или Р50?УМ000",
+        "Регион читается как 00? или 001.",
         "Госномер прочитан неуверенно: первая буква может быть как «р», так и латинская «t».",
-        "Госномер может читаться как p506ym197; это тот же госномер.",
+        "Госномер может читаться как p506ym001; это тот же госномер.",
         "VIN не совпадает с карточкой автомобиля.",
         "VIN на фото читается неуверенно: символ после Z может быть 0 или O, поэтому VIN не указан.",
         "VIN оставлен пустым, поскольку читается частично. Госномер и цена не читаются.",
@@ -101,7 +101,7 @@ def test_vehicle_ocr_warnings_cleanup_preserves_identity_and_other_warnings(plat
         "Цена запчасти не читается",
     ]
     stored = good_draft(
-        plate="Р506УМ797", plate_raw=plate_raw, model="Geely Atlas", ocr_engine="openai:gpt-5.4-mini",
+        plate="Р506УМ000", plate_raw=plate_raw, model="Geely Atlas", ocr_engine="openai:gpt-5.4-mini",
         version=3, uncertainties=[vin_note, script, *remaining],
     ).model_dump(mode="json")
     saved = Draft.model_validate(stored)
@@ -116,19 +116,19 @@ def test_vehicle_ocr_warnings_cleanup_preserves_identity_and_other_warnings(plat
     "Госномер на фото содержит латинские буквы.",
     "Госномер прочитан неуверенно: первая буква может быть как «р», так и латинская «p».",
     "Госномер читается неуверенно: первая буква может быть латинская «p» или кириллическая «р».",
-    "Госномер может читаться как p506ym797; в plate_alternatives не добавляю, "
+    "Госномер может читаться как p506ym000; в plate_alternatives не добавляю, "
     "так как альтернативное прочтение не меняет машину.",
-    "Госномер на фото может читаться как «p506ym797», написание отличается только алфавитом.",
+    "Госномер на фото может читаться как «p506ym000», написание отличается только алфавитом.",
 ])
 def test_vehicle_ocr_warnings_omit_only_equivalent_plate_spellings(warning):
     draft = good_draft(
-        plate="Р506УМ797", plate_raw="р506ум797", ocr_engine="openai:test", uncertainties=[warning],
+        plate="Р506УМ000", plate_raw="р506ум000", ocr_engine="openai:test", uncertainties=[warning],
     )
     assert normalize_vehicle_ocr_warnings(draft).uncertainties == []
 
 
 @pytest.mark.parametrize(("plate", "raw"), [
-    (None, None), ("Р506УМ", "р506ум"), ("Р506УМ797", "p506ym197"), ("Р506УМ797", None),
+    (None, None), ("Р506УМ", "р506ум"), ("Р506УМ000", "p506ym001"), ("Р506УМ000", None),
 ])
 def test_vehicle_ocr_warning_requires_a_matching_full_source_plate(plate, raw):
     warning = "Госномер на фото может содержать кириллические буквы; переписан как видимый текст."
@@ -333,9 +333,9 @@ def test_supplier_price_validation_detects_mismatch_and_missing_material_amount(
 
 
 def test_normalize_plate_without_guessing_digits():
-    assert normalize_plate(" m 501 ot 797 ") == "М501ОТ797"
-    assert normalize_plate("м50Iот797") == "М50IОТ797"
-    assert "plate_required" in {issue.code for issue in validate_draft(good_draft(plate="М50IОТ797"))}
+    assert normalize_plate(" m 501 ot 000 ") == "М501ОТ000"
+    assert normalize_plate("м50Iот000") == "М50IОТ000"
+    assert "plate_required" in {issue.code for issue in validate_draft(good_draft(plate="М50IОТ000"))}
 
 
 def test_write_cannot_be_enabled_by_filling_1c_refs():
@@ -410,19 +410,19 @@ def test_one_undifferentiated_list_cannot_document_both_engine_and_gearbox_servi
 
 
 @pytest.mark.parametrize(("raw", "expected"), [
-    ("а123вс77", "А123ВС77"),
-    ("a123bc 197", "А123ВС197"),
+    ("а101аа00", "А101АА00"),
+    ("a123bc 004", "А123ВС004"),
     # A digit zero on a letter place is read as the letter О when the whole number then fits.
-    ("0123ВС77", "О123ВС77"),
-    ("А1230С77", "А123ОС77"),
-    ("А12300 77", "А123ОО77"),
-    ("0123ОО197", "О123ОО197"),
+    ("0123ВС00", "О123ВС00"),
+    ("А1230С00", "А123ОС00"),
+    ("А12300 00", "А123ОО00"),
+    ("0123ОО004", "О123ОО004"),
     ("А123ВС07", "А123ВС07"),
     ("А123ВС00", "А123ВС00"),
     # Digits on digit places stay digits; other readings stay unreadable.
     ("А1О3ВС77", None),
     ("А123ВС7", None),
-    ("А12?ВС77", None),
+    ("А12?ВС00", None),
     ("А?23ВС0", None),
     ("0123ВС7", None),
     ("0123ВС0", None),

@@ -23,9 +23,9 @@ _FILENAME = "fixture-fleet.xlsx"
 _MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 _HEADERS = ("Код", "Госномер", "Модель", "СТС", "VIN", "Подразделение", "Статус ТС", "Не загружать штрафы")
 _ROWS = (
-    ("00001", "А123ВС77", "Первая", "9900000001", "XTA210990Y1234567", "Тест 1", "На линии", "Нет"),
+    ("00001", "А123ВС00", "Первая", "9900000001", "XTA210990Y1234567", "Тест 1", "На линии", "Нет"),
     ("00002", "", "Вторая", "", "", "Тест 2", "В ремонте", "Нет"),
-    ("00003", "А123ВС77", "Третья", "9900000003", "XTA210990Y1234569", "Тест 1", "На линии", "Нет"),
+    ("00003", "А123ВС00", "Третья", "9900000003", "XTA210990Y1234569", "Тест 1", "На линии", "Нет"),
 )
 
 _EXCEL_ACTIONS = r"""({scenario, filename, mime, headers, rows, payload, attachment, initialFilter}) => {
@@ -52,7 +52,7 @@ _EXCEL_ACTIONS = r"""({scenario, filename, mime, headers, rows, payload, attachm
     const filterToggle = fleet.querySelector('button.check');
     const filterDropdown = fleet.querySelector('button[id$="Значение_DLB"]');
     const currentRows = [[first, second], [second, third]];
-    const excludedRow = ['00100', 'В321СХ77', 'Вне отбора', '', '', 'Тест 3', 'Архив'];
+    const excludedRow = ['00100', 'В321СХ00', 'Вне отбора', '', '', 'Тест 3', 'Архив'];
     function applyFilter() {
         if (!filterToggle.classList.contains('select')) window.pages = [...currentRows, [third, excludedRow]];
         else window.pages = filterValue.value === 'Нет' ? currentRows : [[excludedRow]];

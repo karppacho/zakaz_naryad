@@ -23,9 +23,9 @@ SOURCE = (Path(__file__).parents[1] / "examples" / "order_102.txt").read_text(en
 def test_source_columns_reconcile_works_materials_and_total():
     text = SOURCE.replace("Итого материалов: 0 на сумму: 0,00", """№ Код Наименование Кол-во Ед.изм. Цена Всего
 1 | FL-04 | Фильтр салона | 2 | шт | 37,50 | 75,00
-Итого материалов: 2 на сумму: 75,00""").replace("по заказ-наряду: 6600,00", "по заказ-наряду: 6675,00")
+Итого материалов: 2 на сумму: 75,00""").replace("по заказ-наряду: 2400,00", "по заказ-наряду: 2475,00")
     result = parse_attachment("ЗК.txt", text.encode("utf-16"))
-    assert result.status == "parsed" and result.total == 6675 and result.order_number == "102"
+    assert result.status == "parsed" and result.total == 2475 and result.order_number == "102"
     assert len(result.lines) == 3
     part = result.lines[-1]
     assert (part.kind, part.name, part.article, part.quantity, part.unit, part.price, part.amount) == (
@@ -33,8 +33,8 @@ def test_source_columns_reconcile_works_materials_and_total():
 
     incomplete = text.replace("37,50 | 75,00", " | ")
     result = parse_attachment("ЗК.txt", incomplete.encode())
-    assert result.status == "partial" and result.total == 6675
-    assert result.lines[0].amount == 5000 and "строк" in result.detail
+    assert result.status == "partial" and result.total == 2475
+    assert result.lines[0].amount == 850 and "строк" in result.detail
     assert result.lines[-1].article == "FL-04" and result.lines[-1].amount is None
 
 
@@ -212,7 +212,7 @@ def test_images_and_scanned_pdf_use_only_local_ocr(monkeypatch, scan_pdf):
     monkeypatch.setattr("zakaz.vehicle_attachment_parse._ocr_page", ocr)
     result = parse_attachment("ЗК", out.getvalue())
     assert result.status == "partial" and "OCR" in result.detail
-    assert result.total == 6600 and [line.amount for line in result.lines] == [5000, 1600]
+    assert result.total == 2400 and [line.amount for line in result.lines] == [850, 1550]
 
     def unavailable(scan, folder):
         raise OCRUnavailable("Не найден локальный Tesseract")
@@ -231,7 +231,7 @@ def test_multipage_scan_preserves_readable_rows_and_reports_unreadable_page(monk
         return SOURCE
     monkeypatch.setattr("zakaz.vehicle_attachment_parse._ocr_page", recognize)
     result = parse_attachment("ЗК.tif", out.getvalue())
-    assert result.status == "partial" and "страницы: 2" in result.detail and result.total == 6600
+    assert result.status == "partial" and "страницы: 2" in result.detail and result.total == 2400
 
 
 def test_russian_scan_with_installed_local_ocr():

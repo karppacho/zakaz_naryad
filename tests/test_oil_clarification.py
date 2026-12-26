@@ -319,7 +319,7 @@ async def test_cancel_and_stale_answer_do_not_change_draft_or_other_car(oil_chat
     assert (await service.get_draft(200, record.id)).version == record.version
     await ctrl._show_draft(msg(), 200, record.id)
     old = question(bot, "ДВС")
-    edit = record.content.model_copy(update={"plate": "В444ВВ777"})
+    edit = record.content.model_copy(update={"plate": "В444ВВ000"})
     await service.replace_draft(200, record.id, record.version, edit)
     await send("Sintec; 5 л", old)
     async with service.sessions() as session:
@@ -493,7 +493,7 @@ async def test_photo_order_checks_vehicle_before_model_and_oil(oil_chat, missing
         ])
     draft = draft.model_copy(update={
         "plate": None if missing_plate else plate,
-        "plate_raw": "А12?ВС797" if missing_plate else plate,
+        "plate_raw": "А12?ВС002" if missing_plate else plate,
         "vin": ocr_vin, "model": "Chery Tiggo 7", "source_number": "316", "source_date": date(2026, 12, 3),
         "ocr_engine": "openai:test",
         "photo_header_first": PhotoHeaderReading(
@@ -578,7 +578,7 @@ async def test_existing_geely_draft_uses_saved_oil_from_its_actual_belgee_card(o
     restart, service, bot, msg, _ = oil_chat
     ctrl = restart()
     draft = maintenance("ТО ДВС").model_copy(update={
-        "plate": "Р506УМ797", "plate_raw": "P506YM 797", "model": "Geely Atlas", "ocr_engine": ocr_engine,
+        "plate": "Р506УМ000", "plate_raw": "P506YM 000", "model": "Geely Atlas", "ocr_engine": ocr_engine,
     })
     async with service.sessions.begin() as session:
         session.add(OilVehicleRow(code="2528", plate=draft.plate, model="BELGEE X70", gearbox="АКПП",
@@ -605,7 +605,7 @@ async def test_old_question_for_geely_is_replaced_and_new_answer_binds_to_belgee
     restart, service, bot, msg, send = oil_chat
     ctrl = restart()
     draft = maintenance("ТО ДВС").model_copy(update={
-        "plate": "Р506УМ797", "plate_raw": "P506YM 797", "model": "Geely Atlas", "ocr_engine": "openai:test",
+        "plate": "Р506УМ000", "plate_raw": "P506YM 000", "model": "Geely Atlas", "ocr_engine": "openai:test",
     })
     _, _, record = await stored_draft(service, content=draft)
     await ctrl._show_draft(msg(), 200, record.id)

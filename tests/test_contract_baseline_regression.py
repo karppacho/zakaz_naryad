@@ -1,6 +1,5 @@
 """Exercise the initial order journal in an isolated browser, never in live 1C."""
 
-import os
 from pathlib import Path
 
 import pytest
@@ -8,10 +7,7 @@ import pytest
 from zakaz import contract_check_browser as browser
 from zakaz.contract_check_source import ContractSourceError
 
-pytestmark = pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_CONTRACT_EDGE") != "1",
-    reason="Optional isolated headless Edge integration",
-)
+pytestmark = pytest.mark.contract_edge
 
 _EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 _URL = "https://one-c.example.invalid:8443/Alpha/ru/"

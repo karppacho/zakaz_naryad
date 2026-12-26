@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-import os
 import threading
 import time
 from contextlib import closing
@@ -27,10 +26,7 @@ from zakaz.one_c_worker import (
     _load_helpers,
 )
 
-pytestmark = pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_CONTRACT_EDGE") != "1",
-    reason="Optional isolated headless Edge integration",
-)
+pytestmark = pytest.mark.contract_edge
 
 ROOT = Path(__file__).resolve().parents[1]
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
@@ -59,7 +55,7 @@ def _order_grid(name, headings, row):
 
 def _order_html():
     fields = {
-        "ТС1": "А123ВС799 - 1234567890", "Пробег": "123456", "Контрагент": "Тестовый контрагент",
+        "ТС1": "А123ВС000 - 1234567890", "Пробег": "123456", "Контрагент": "Тестовый контрагент",
         "ПричинаОбращения": "Не трогать открытый заказ", "Склад": "Тестовый склад",
     }
     inputs = "".join(f'<input id="form7_{name}_i0" value="{value}">' for name, value in fields.items())
@@ -240,7 +236,7 @@ async def test_real_edge_collects_in_existing_sessions_and_restores_order(tmp_pa
     try:
         await worker.start()
         started = time.monotonic()
-        baseline = await worker.read_current("А123ВС799")
+        baseline = await worker.read_current("А123ВС000")
         baseline_seconds = time.monotonic() - started
         assert baseline.document.number == "TEST-001"
         collection = asyncio.create_task(worker.collect_contract_base("Beta"))
@@ -250,13 +246,13 @@ async def test_real_edge_collects_in_existing_sessions_and_restores_order(tmp_pa
             await collection
         assert requested in done and requested.result(), backend.page_errors
         started = time.monotonic()
-        manual = await asyncio.wait_for(worker.read_current("А123ВС799"), 10)
+        manual = await asyncio.wait_for(worker.read_current("А123ВС000"), 10)
         manual_seconds = time.monotonic() - started
         manual_wait = backend.order_started[-1] - started
         assert not collection.done()
         assert not backend.report_available.is_set()
         assert manual.document.number == "TEST-001"
-        assert manual.plate == "А123ВС799" and manual.mileage == 123456
+        assert manual.plate == "А123ВС000" and manual.mileage == 123456
         assert manual.works[0].price == 100
         assert manual.materials[0].quantity_actual == 2
         backend.report_available.set()
@@ -265,7 +261,7 @@ async def test_real_edge_collects_in_existing_sessions_and_restores_order(tmp_pa
         assert beta.lists.base == "Beta"
         assert beta.lists.statuses.witness.row_count == 3
         assert beta.lists.contracts.witness.row_count == 32
-        assert "В333АА799" in beta.lists.statuses.raw.decode("utf-8")
+        assert "В333АА000" in beta.lists.statuses.raw.decode("utf-8")
         assert "03-12-504" in beta.lists.contracts.raw.decode("utf-8")
         assert beta.cards == []
         assert backend.beta_trusted_input == []
@@ -273,7 +269,7 @@ async def test_real_edge_collects_in_existing_sessions_and_restores_order(tmp_pa
         alpha = await asyncio.wait_for(worker.collect_contract_base("Alpha"), 120)
         assert alpha.lists.base == "Alpha"
         assert alpha.cards == []
-        repeat = await worker.read_current("А123ВС799")
+        repeat = await worker.read_current("А123ВС000")
         assert repeat.document.number == "TEST-001"
 
         backend.alpha_requested.clear()
@@ -285,7 +281,7 @@ async def test_real_edge_collects_in_existing_sessions_and_restores_order(tmp_pa
             await collection
         assert requested in done and requested.result(), backend.page_errors
         started = time.monotonic()
-        repeat = await asyncio.wait_for(worker.read_current("А123ВС799"), 10)
+        repeat = await asyncio.wait_for(worker.read_current("А123ВС000"), 10)
         shared_seconds = time.monotonic() - started
         shared_wait = backend.order_started[-1] - started
         assert repeat.document.number == "TEST-001"
@@ -388,9 +384,9 @@ async def test_three_automatic_reports_from_six_direct_exports(tmp_path, monkeyp
             saved = history.get_run(base, report["run_id"])["result"]
             assert saved["deadline_source"] == "journal"
             checked = {v["plate"]: v for v in saved["vehicles"]}
-            assert checked["А123ВС799"]["selected_contract"]["driver"] == f"Водитель {base} Первый"
-            assert checked["В222АА799"]["reasons"] == ["no_current_contract"]
-            assert checked["В333АА799"]["reasons"] == ["driver_name_incomplete"]
+            assert checked["А123ВС000"]["selected_contract"]["driver"] == f"Водитель {base} Первый"
+            assert checked["В222АА000"]["reasons"] == ["no_current_contract"]
+            assert checked["В333АА000"]["reasons"] == ["driver_name_incomplete"]
             outcome = backend.contract_outcomes[base]
             package = directory / state["package"]
             status_text = (package / "statuses.tsv").read_text(encoding="utf-8")
@@ -879,7 +875,7 @@ def test_real_edge_falls_back_to_complete_unfiltered_journal_and_reads_multiple_
 ):
     page = native_status_page
     lease, source, first = _open_contract_fixture(page, "#contract-journal-fallback")
-    second = first | {"number": "03-12-822", "plate": "В222АА799", "driver": "Васильев Василий"}
+    second = first | {"number": "03-12-822", "plate": "В222АА000", "driver": "Васильев Василий"}
     journal = _collect_fallback_journal(lease, source)
     _shorten_unproven_search_timeout(source, monkeypatch)
 
@@ -1012,7 +1008,7 @@ def test_real_edge_refuses_a_second_walk_with_a_broken_seam_after_reading_one_ca
 ):
     page = native_status_page
     lease, source, first = _open_contract_fixture(page, "#contract-journal-fallback")
-    last = first | {"number": "Fallback-69", "plate": "В111ВВ799", "driver": "Другая запись"}
+    last = first | {"number": "Fallback-69", "plate": "В111ВВ000", "driver": "Другая запись"}
     journal = _collect_fallback_journal(lease, source)
     _shorten_unproven_search_timeout(source, monkeypatch)
 

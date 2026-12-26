@@ -27,9 +27,9 @@ STAMP = datetime(2026, 12, 1, 11, 8, tzinfo=UTC)
 SHA = sha256(b"original").hexdigest()
 OTHER_SHA = sha256(b"changed").hexdigest()
 FIRST = DrivematicsRow(
-    vin="XTA219010B0001234", mileage_km=130_000, number="А123ВС799", model="Vesta"
+    vin="XTA219010B0001234", mileage_km=130_000, number="А123ВС000", model="Vesta"
 )
-SECOND = DrivematicsRow(vin="XWEHN512BK0001234", mileage_km=90_000, number="М456ЕК799", model="Rio")
+SECOND = DrivematicsRow(vin="XWEHN512BK0001234", mileage_km=90_000, number="М456ЕК000", model="Rio")
 
 
 def test_bot_startup_does_not_create_pilot_tables():

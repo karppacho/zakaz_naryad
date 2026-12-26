@@ -17,7 +17,7 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-PLATE = "А123ВС799"
+PLATE = "А123ВС000"
 NOW = datetime(2026, 12, 8, 7, 30, tzinfo=UTC)
 
 

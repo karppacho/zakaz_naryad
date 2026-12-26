@@ -36,7 +36,7 @@ from zakaz.work_clarification import _button
 
 @pytest.mark.parametrize("printed", ["", "0", "1", "900", "1000"])
 async def test_supplier_pdf_estimates_invalid_mileage_once(editing, preview, monkeypatch, printed):  # noqa: F811
-    plate, vin = "А001АА777", "X0000000000000001"
+    plate, vin = "А001АА000", "X0000000000000001"
     async with editing.service.sessions.begin() as session:
         session.add(FleetVehicleRow(code="1", plate=plate, registration=plate, model="Тестовая модель"))
     await HistoryStore(editing.service.sessions).save_history(plate, (
@@ -99,7 +99,7 @@ async def test_adjusted_receipt_marks_entire_notice_bold(editing):  # noqa: F811
 
 @pytest.mark.parametrize("confirmed", [True, False])
 async def test_adjusted_order_is_not_a_new_mileage_reference(editing, confirmed):  # noqa: F811
-    plate, vin = "А001АА777", "X0000000000000001"
+    plate, vin = "А001АА000", "X0000000000000001"
     async with editing.service.sessions.begin() as session:
         session.add(FleetVehicleRow(code="1", plate=plate, registration=plate, model="Тестовая модель"))
     history = HistoryStore(editing.service.sessions)
@@ -135,7 +135,7 @@ async def test_adjusted_order_is_not_a_new_mileage_reference(editing, confirmed)
 
 @pytest.mark.parametrize("stage", ["review", "begin", "save"])
 async def test_pdf_rechecks_new_history_before_recording(editing, stage):  # noqa: F811
-    plate, vin = "А001АА777", "X0000000000000001"
+    plate, vin = "А001АА000", "X0000000000000001"
     async with editing.service.sessions.begin() as session:
         session.add(FleetVehicleRow(code="1", plate=plate, registration=plate, model="Тестовая модель"))
     batch = await editing.service.create_batch(42)
@@ -257,7 +257,7 @@ async def test_editing_performed_work_submits_only_the_remaining_rows(editing, p
                  CatalogItem(id="cover", name="Крышка", article="COVER-2")]
     for kind, items, sha in [("works", works, "a"), ("materials", materials, "b")]:
         await catalogs.replace(kind, CatalogSnapshot(source_sha256=sha * 64, items=items), expected_count=2)
-    draft = Draft(source_number="101", plate="М123ВС77", mileage=123456, total=printed_total, ocr_engine="gemini",
+    draft = Draft(source_number="101", plate="М123ВС00", mileage=123456, total=printed_total, ocr_engine="gemini",
                   works=[WorkLine(name=work.name, quantity=1, price=cost, amount=cost, part_codes=[part.article])
                          for work, cost, part in zip(works, (56000, 6000), materials, strict=True)],
                   materials=[MaterialProposal(name=part.name, article=part.article, unit="шт", quantity=3 if index == 0 else 1,
@@ -334,7 +334,7 @@ async def test_material_choice_resolves_the_work_without_a_second_question(editi
                             CatalogItem(id="mf", name="Колодки передние", article="BP100", code="12")]),
     ]:
         await store.replace(kind, CatalogSnapshot(source_sha256=sha * 64, items=items), expected_count=len(items))
-    draft = Draft(plate="А123ВС797", mileage=12000, total=800,
+    draft = Draft(plate="А123ВС002", mileage=12000, total=800,
                   works=[WorkLine(name="замена колодки (BP100)", part_codes=["BP100"], quantity=1, price=800, amount=800)],
                   materials=[MaterialProposal(name="Материал (BP100)", article="BP100", source_work=0,
                                               quantity=1, unit="шт")])
@@ -381,7 +381,7 @@ async def test_compact_card_shows_source_and_actual_choice_before_save(editing, 
         ("Фильтр масляный", "BR.F.2.13"), ("Фильтр салонный", "9.7.38."), ("Фильтр воздушный", "FA258"),
     ]
     draft = Draft(
-        source_number="302", source_date=date(2026, 6, 12), plate="О512ОВ797", model="Exeed LX",
+        source_number="302", source_date=date(2026, 6, 12), plate="О512ОВ000", model="Exeed LX",
         mileage=128400, total=35000, review_notes=["Распознано Gemini; сверьте данные по фото"],
         works=[WorkLine(name=name, quantity=1, price=price, amount=price)
                for name, price in zip(source_works, (0, 0, 0, 0, 35000, 0), strict=True)],
@@ -406,7 +406,7 @@ async def test_compact_card_shows_source_and_actual_choice_before_save(editing, 
     method = editing.bot.calls[-1]
     text = card.text.replace("\u202f", " ").replace("\xa0", " ")
     assert text.startswith("Заказ-наряд №302 · 12.06.2026")
-    assert "О512ОВ797 · Exeed LX" in text and "Пробег: 128 400 км" in text and "Итого: 35 000 ₽" in text
+    assert "О512ОВ000 · Exeed LX" in text and "Пробег: 128 400 км" in text and "Итого: 35 000 ₽" in text
     assert all(name.casefold() in text.casefold() for name in source_works)
     assert "ремонт двс" in text.casefold() and "РЕМОНТ ДВС" not in text and "РЕМОНТ ГБЦ" not in text
     assert text.count("— 0 ₽") == 5 and "×" not in text and "Распознано Gemini" not in text

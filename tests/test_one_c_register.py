@@ -1,7 +1,6 @@
 """Native register source checks with isolated order-list fixtures."""
 
 import asyncio
-import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
@@ -22,8 +21,6 @@ REGISTER_COLUMNS = (
 
 @pytest.fixture
 def register(request, monkeypatch):
-    if os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1":
-        pytest.skip("Opt-in Chromium integration")
     page, launcher, stop = request.getfixturevalue("order_list")
     page.evaluate(NATIVE_PAGING)
     page.evaluate(r"""() => {
@@ -69,12 +66,13 @@ def register(request, monkeypatch):
     return page, launcher, stop
 
 
+@pytest.mark.chrome
 def test_read_native_report_and_skip_unsupported_plates_without_page_turns(register):
     page, launcher, stop = register
     rows = order_register(page, launcher, stop)
     assert {r.number for r in rows} == {"Т-001", "Т-002", "Т-003", "Т-004", "Т-005", "ЧУЖОЙ"}
     assert len(rows) == 6
-    assert {r.plate for r in rows} == {"А123ВС799", "А123ВС77"}
+    assert {r.plate for r in rows} == {"А123ВС000", "А123ВС00"}
     assert page.evaluate("turns") == []
     assert page.evaluate("window.writes") == 0
     assert page.evaluate("window.opened") == []
@@ -88,6 +86,7 @@ def test_read_native_report_and_skip_unsupported_plates_without_page_turns(regis
     "window.dataPages[1].push(window.dataPages[0][1])",
     "grid.querySelector('.gridHead .gridLine').firstChild.remove()",
 ])
+@pytest.mark.chrome
 def test_refuses_incomplete_register(register, change):
     page, launcher, stop = register
     page.evaluate(change)
@@ -98,7 +97,7 @@ def test_refuses_incomplete_register(register, change):
 
 def _owned_search(page):
     page.evaluate("""() => {
-        input.value='А123ВС799';
+        input.value='А123ВС000';
         input[Symbol.for('zakaz.orderListRead')]={plate:input.value,changed:true,grid,page:input.closest('[id^="page"]')};
         const clear=document.createElement('button');clear.textContent='Очистить';
         clear.id=input.id.replace('_i0','_CLR');list.append(clear);
@@ -109,6 +108,7 @@ def _owned_search(page):
     assert one_c_list._scan(field, field.input_value(), "ownSearch")["state"] == "applied"
 
 
+@pytest.mark.chrome
 def test_clear_only_owned_search(register):
     page, launcher, stop = register
     _owned_search(page)
@@ -116,6 +116,7 @@ def test_clear_only_owned_search(register):
     assert not page.evaluate("document.activeElement === input")
 
 
+@pytest.mark.chrome
 def test_register_does_not_blur_search_reclaimed_by_operator(register, monkeypatch):
     page, launcher, stop = register
     _owned_search(page)
@@ -132,6 +133,7 @@ def test_register_does_not_blur_search_reclaimed_by_operator(register, monkeypat
     assert page.evaluate("document.activeElement === input")
 
 
+@pytest.mark.chrome
 def test_explicit_empty_register(register):
     page, launcher, stop = register
     page.evaluate("""() => {
@@ -142,6 +144,7 @@ def test_explicit_empty_register(register):
     assert order_register(page, launcher, stop) == ()
 
 
+@pytest.mark.chrome
 def test_native_column_indexes_can_omit_an_unrelated_cell(register):
     page, launcher, stop = register
     page.evaluate("""() => {
@@ -158,6 +161,7 @@ def test_native_column_indexes_can_omit_an_unrelated_cell(register):
     assert len(order_register(page, launcher, stop)) == 6
 
 
+@pytest.mark.chrome
 def test_register_reads_only_verified_vin_cells_by_native_column_index(register):
     page, launcher, stop = register
     page.evaluate("""() => {
@@ -185,6 +189,7 @@ def test_register_reads_only_verified_vin_cells_by_native_column_index(register)
     assert rows["Т-002"] == "WVWZZZ1JZXW000001"
 
 
+@pytest.mark.chrome
 def test_waits_for_unfiltered_data_after_today_chip_is_removed(register):
     page, launcher, stop = register
     page.evaluate("""() => {
@@ -231,6 +236,7 @@ def _retain_today_node(page, mode):
 
 
 @pytest.mark.parametrize("mode", ["late-removal", "retained", "same-view", "header-then-rows"])
+@pytest.mark.chrome
 def test_removed_today_can_leave_its_own_inactive_node(register, mode):
     page, launcher, stop = register
     _retain_today_node(page, mode)
@@ -244,6 +250,7 @@ def test_removed_today_can_leave_its_own_inactive_node(register, mode):
 
 
 @pytest.mark.parametrize("mode", ["clone", "extra", "different", "header-only", "single-day"])
+@pytest.mark.chrome
 def test_retained_today_requires_ownership_refresh_and_multiple_days(register, mode, monkeypatch):
     page, launcher, stop = register
     _retain_today_node(page, mode)
@@ -256,6 +263,7 @@ def test_retained_today_requires_ownership_refresh_and_multiple_days(register, m
     assert page.evaluate("turns") == []
 
 
+@pytest.mark.chrome
 def test_reactivated_today_invalidates_export(register, monkeypatch):
     page, launcher, stop = register
     _retain_today_node(page, "retained")
@@ -337,6 +345,7 @@ def _old_order_list(page, fault=""):
 
 
 @pytest.mark.parametrize("with_search", [False, True])
+@pytest.mark.chrome
 def test_register_reopens_stale_today_once_and_checks_the_new_list(register, with_search):
     page, launcher, stop = register
     _old_order_list(page, "search-only" if with_search else "")
@@ -351,6 +360,7 @@ def test_register_reopens_stale_today_once_and_checks_the_new_list(register, wit
     "dirty", "foreign", "unowned",
     "other", "extra", "search", "edit", "ambiguous", "modified", "card", "modal", "reused", "again", "unexpected",
 ])
+@pytest.mark.chrome
 def test_register_recovery_cannot_accept_an_old_or_unsafe_list(register, monkeypatch, fault):
     page, launcher, stop = register
     _old_order_list(page, fault)
@@ -363,6 +373,7 @@ def test_register_recovery_cannot_accept_an_old_or_unsafe_list(register, monkeyp
 
 
 @pytest.mark.parametrize("change", ["cancel", "field", "tab"])
+@pytest.mark.chrome
 def test_reopened_list_rechecked_before_removing_today(register, monkeypatch, change):
     from zakaz import one_c_register_recovery as recovery
 
@@ -388,6 +399,7 @@ def test_reopened_list_rechecked_before_removing_today(register, monkeypatch, ch
     assert page.locator("#page7 .trainItem").is_visible()
 
 
+@pytest.mark.chrome
 def test_form_drift_stops_native_export_without_page_turns(register, monkeypatch):
     page, launcher, stop = register
     native_document = register_reader.export_native_text
@@ -403,6 +415,7 @@ def test_form_drift_stops_native_export_without_page_turns(register, monkeypatch
     assert page.evaluate("turns") == []
 
 
+@pytest.mark.chrome
 def test_cancellation_prevents_reading_and_touching_the_source(register, monkeypatch):
     page, launcher, stop = register
     monkeypatch.setattr(register_reader, "export_native_text", lambda *a, **k: pytest.fail("export started"))
@@ -411,6 +424,7 @@ def test_cancellation_prevents_reading_and_touching_the_source(register, monkeyp
         order_register(page, launcher, stop)
 
 
+@pytest.mark.chrome
 def test_preexisting_modal_is_not_touched(register):
     page, launcher, stop = register
     page.evaluate("document.body.insertAdjacentHTML('beforeend', '<div id=modalSurface>Чужое окно</div>')")
@@ -665,6 +679,7 @@ def _install_native_register_dialog(page, scenario):
 
 
 @pytest.mark.parametrize("scenario", ["shift-ninth", "shift-lost"])
+@pytest.mark.chrome
 def test_five_visible_columns_recentre_after_ninth_mark_and_recheck_before_submit(register, monkeypatch, scenario):
     from zakaz.contract_check_browser import export_native_text
 
@@ -695,6 +710,7 @@ def test_five_visible_columns_recentre_after_ninth_mark_and_recheck_before_submi
 
 
 @pytest.mark.parametrize("scenario", ["last-arrow", "last-arrow-lost", "last-arrow-covered"])
+@pytest.mark.chrome
 def test_last_column_arrow_proves_the_first_mark_before_submit(register, monkeypatch, scenario):
     from zakaz.contract_check_browser import export_native_text
 
@@ -727,6 +743,7 @@ def test_last_column_arrow_proves_the_first_mark_before_submit(register, monkeyp
     assert page.locator("#page6").is_visible() and not page.locator("#page9, #modalSurface").count()
 
 
+@pytest.mark.chrome
 def test_offscreen_column_lost_after_reverse_check_is_rejected_by_file_header(register, monkeypatch):
     from zakaz import contract_check_browser as browser
 
@@ -756,6 +773,7 @@ def _retain_native_today(page):
     }""")
 
 
+@pytest.mark.chrome
 def test_retained_today_disappearing_during_output_invalidates_the_result(register, monkeypatch):
     from zakaz.contract_check_browser import export_native_text
 
@@ -801,6 +819,7 @@ def test_retained_today_disappearing_during_output_invalidates_the_result(regist
     ("selected-only", "Только выделенные|только выделенных"),
     ("cancelled", "отменено"),
 ])
+@pytest.mark.chrome
 def test_native_text_round_trip_closes_only_its_document_or_dialog(register, monkeypatch, scenario, error):
     from zakaz.contract_check_browser import export_native_text
 

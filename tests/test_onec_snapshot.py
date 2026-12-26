@@ -60,7 +60,7 @@ def raw_snapshot():
         },
         "sections": {
             "general": {"fields": {
-                "vehicle": "a123bc799 - 9000000505", "model": "Test Car",
+                "vehicle": "a123bc000 - 9000000505", "model": "Test Car",
                 "mileage": "79\u00a0516", "counterparty": "private-counterparty-sentinel",
                 "reason": "private-reason-sentinel", "warehouse": "Test warehouse",
                 "date": "01.02.2026 12:00:00",
@@ -84,7 +84,7 @@ def raw_snapshot():
 
 def draft(**overrides):
     values = {
-        "plate": "А123ВС799", "mileage": 79516,
+        "plate": "А123ВС000", "mileage": 79516,
         "works": [WorkLine(name="Тестовая работа", quantity=1, price=100, amount=100)],
         "materials": [MaterialProposal(name="Тестовый фильтр TEST123", quantity=1, unit="шт")],
         "total": Decimal("100"),
@@ -99,11 +99,11 @@ def check_for(checks, field):
 
 def test_prefix_plate_and_unicode_mileage_do_not_absorb_vehicle_suffix(raw_snapshot):
     snapshot = parse_one_c_snapshot(raw_snapshot)
-    assert snapshot.plate == "А123ВС799"
+    assert snapshot.plate == "А123ВС000"
     assert snapshot.mileage == 79516
     assert snapshot.model == "Test Car"
     assert snapshot.document.number == "SYNTHETIC-0001"
-    assert snapshot.vehicle_display == "a123bc799 - 9000000505"
+    assert snapshot.vehicle_display == "a123bc000 - 9000000505"
     assert snapshot.advisory_only is True
     assert snapshot.source_identity_verified is False
     assert snapshot.source_row_counts_verified is False
@@ -111,7 +111,7 @@ def test_prefix_plate_and_unicode_mileage_do_not_absorb_vehicle_suffix(raw_snaps
 
 
 @pytest.mark.parametrize("vehicle", [
-    "9000000505 А123ВС799", "А123ВС799123456", "ВОО123799", "unknown vehicle",
+    "9000000505 А123ВС000", "А123ВС799123456", "ВОО123799", "unknown vehicle",
 ])
 def test_unrecognized_vehicle_is_not_guessed_as_plate(raw_snapshot, vehicle):
     raw_snapshot["sections"]["general"]["fields"]["vehicle"] = vehicle
@@ -125,7 +125,7 @@ def test_unrecognized_vehicle_is_not_guessed_as_plate(raw_snapshot, vehicle):
 ])
 def test_snapshot_reads_only_explicit_vehicle_vin(raw_snapshot, value, expected):
     fields = raw_snapshot["sections"]["general"]["fields"]
-    fields["vehicle"] = "А123ВС799 - WVWZZZ1JZXW000099"
+    fields["vehicle"] = "А123ВС000 - WVWZZZ1JZXW000099"
     assert parse_one_c_snapshot(raw_snapshot).vin is None
     fields["vin"] = value
     assert parse_one_c_snapshot(raw_snapshot).vin == expected
@@ -197,7 +197,7 @@ def test_summary_is_json_safe_and_omits_private_display_fields(raw_snapshot):
     serialized = json.dumps(summary, ensure_ascii=False)
     for private in ("9000000505", "private-counterparty-sentinel", "private-reason-sentinel"):
         assert private not in serialized
-    assert summary["plate"] == "А123ВС799"
+    assert summary["plate"] == "А123ВС000"
     assert summary["mileage"] == 79516
     assert summary["counts"] == {"works": 1, "materials": 1}
     assert summary["advisory_only"] is True
@@ -264,7 +264,7 @@ def test_matching_plate_is_advisory_and_never_mutates_draft_or_refs(raw_snapshot
 
 
 def test_mismatched_plate_is_detected_without_assigning_identity(raw_snapshot):
-    result = compare_one_c_snapshot(parse_one_c_snapshot(raw_snapshot), draft(plate="М456ОР777"))
+    result = compare_one_c_snapshot(parse_one_c_snapshot(raw_snapshot), draft(plate="М456ОР000"))
     assert check_for(result["checks"], "plate")["status"] == "mismatch"
     assert result["same_document_verified"] is False
 
@@ -472,7 +472,7 @@ def test_cli_inspect_prints_minimal_json_without_private_general_fields(raw_snap
     result = CliRunner().invoke(app, ["one-c", "inspect", str(source)])
     assert result.exit_code == 0, result.output
     summary = json.loads(result.output)
-    assert summary["plate"] == "А123ВС799"
+    assert summary["plate"] == "А123ВС000"
     assert summary["source_sha256"] == hashlib.sha256(original).hexdigest()
     assert summary["advisory_only"] is True
     assert source.read_bytes() == original
@@ -550,7 +550,7 @@ def test_cli_temporary_output_name_cannot_consume_snapshot_source(raw_snapshot, 
     ])
     assert result.exit_code == 0, result.output
     assert source.read_bytes() == original
-    assert json.loads(output.read_text(encoding="utf-8"))["plate"] == "А123ВС799"
+    assert json.loads(output.read_text(encoding="utf-8"))["plate"] == "А123ВС000"
 
 
 def name_candidate_snapshot(raw_snapshot, names, *, articles=None, actual="1,00"):

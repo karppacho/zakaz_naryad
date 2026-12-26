@@ -75,8 +75,8 @@ def test_poll_rechecks_database_when_resumed():
 
 def test_grid_witness_is_checked_against_native_text():
     columns = browser.STATUS_COLUMNS
-    rows = [("А111АА777", "Тест", "На линии", "Сотрудник А"),
-            ("А222АА777", "Тест", "На линии", "Сотрудник Б")]
+    rows = [("А111АА000", "Тест", "На линии", "Сотрудник А"),
+            ("А222АА000", "Тест", "На линии", "Сотрудник Б")]
     raw = "\t".join(columns) + "\n" + "\n".join("\t".join(row) for row in rows)
     grid = browser.ContractGridCollector("statuses")
     grid.add_page(columns, rows, at_start=True, at_end=True)
@@ -84,7 +84,7 @@ def test_grid_witness_is_checked_against_native_text():
     assert capture.raw == raw.encode()
     assert capture.witness.method == "grid"
     assert isinstance(capture.captured_at, datetime) and capture.captured_at.utcoffset() is not None
-    altered = raw.replace("А222АА777", "А333АА777")
+    altered = raw.replace("А222АА000", "А333АА000")
     with pytest.raises(ContractSourceError, match="выгрузка"):
         browser._matched_export("statuses", altered.encode(), grid.finish())
 

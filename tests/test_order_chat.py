@@ -29,7 +29,7 @@ def photo_bytes(shade):
 
 def order(number, *, mileage=123456):
     return OCRResult("", engine="openai:test", draft=Draft(
-        source_number=number, plate="М123ВС77", mileage=mileage, total=100,
+        source_number=number, plate="М123ВС00", mileage=mileage, total=100,
         works=[WorkLine(name="ремонт", quantity=1, price=100, amount=100)],
     ))
 

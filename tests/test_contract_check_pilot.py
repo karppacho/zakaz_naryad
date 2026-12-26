@@ -40,10 +40,10 @@ def _export(kind, headers, rows, stamp):
 def _snapshot(base, now, *, expired=False, legacy=False):
     ends = now.date() - timedelta(days=int(expired))
     statuses = _export("statuses", STATUS_COLUMNS, [
-        ["С111АА777", "Колонна 1", "На линии", "Тестов Иван Сергеевич"],
+        ["С111АА000", "Колонна 1", "На линии", "Тестов Иван Сергеевич"],
     ], now)
     contracts = _export("contracts", CONTRACT_COLUMNS, [
-        ["Д-1", "01.01.2020 10:11:12", "Действующий", "С111АА777",
+        ["Д-1", "01.01.2020 10:11:12", "Действующий", "С111АА000",
          "Тестов Иван Сергеевич", "01.01.2020", ends.isoformat()],
     ], now)
     if not legacy:
@@ -460,12 +460,12 @@ async def test_unlinked_contract_does_not_stop_base_and_keeps_history(tmp_path, 
             # Keep one on-line vehicle with a verifiable contract and one whose
             # driver matches the unlinked contract but whose plate does not.
             statuses.raw = statuses.raw.removesuffix(b"1\t\t\t\r\n")
-            statuses.raw += "А222ВВ777\tКолонна 1\tНа линии\tУсловный Олег Петрович\r\n".encode()
+            statuses.raw += "А222ВВ000\tКолонна 1\tНа линии\tУсловный Олег Петрович\r\n".encode()
             statuses.raw += b"2\t\t\t\r\n"
             statuses.witness = direct_export_witness("statuses", statuses.raw, base=base, attempt_id=attempt_id)
-            journal.raw = journal.raw.replace("С111АА777".encode(), "Автомобиль без номера".encode())
+            journal.raw = journal.raw.replace("С111АА000".encode(), "Автомобиль без номера".encode())
             journal.raw += (
-                "Д-2\t02.01.2020 10:11:12\tДействующий\tА222ВВ777\tУсловный Олег Петрович"
+                "Д-2\t02.01.2020 10:11:12\tДействующий\tА222ВВ000\tУсловный Олег Петрович"
                 f"\t02.01.2020\t{day.isoformat()}\r\n"
             ).encode()
             journal.witness = direct_export_witness(
@@ -485,7 +485,7 @@ async def test_unlinked_contract_does_not_stop_base_and_keeps_history(tmp_path, 
         assert latest["result"]["as_of"] == day.isoformat()
         assert latest["result"]["source"] == state["run_id"]
         assert history.get_run(base, previous["result"]["source"]) == previous
-        for private in ("Тестов", "Условный", "С111АА777", "А222ВВ777", "C111AA777", "A222BB777"):
+        for private in ("Тестов", "Условный", "С111АА000", "А222ВВ000", "C111AA000", "A222BB000"):
             assert private not in raw_state + caplog.text
 
     report = json.loads((directory / "Gamma/report.json").read_text(encoding="utf-8"))
@@ -493,11 +493,11 @@ async def test_unlinked_contract_does_not_stop_base_and_keeps_history(tmp_path, 
     assert report["complete"] and report["vehicles_checked"] == 2
     assert report["outcomes"] == {"no_contract": 1, "ok": 1}
     vehicles = {row["plate_raw"]: row for row in result["vehicles"]}
-    assert set(vehicles) == {"С111АА777", "А222ВВ777"}
-    unmatched = vehicles["С111АА777"]
+    assert set(vehicles) == {"С111АА000", "А222ВВ000"}
+    unmatched = vehicles["С111АА000"]
     assert unmatched["outcome"] == "no_contract"
     assert unmatched["selected_contract"] is None and unmatched["contracts"] == []
-    assert vehicles["А222ВВ777"]["selected_contract"]["number"] == "Д-2"
+    assert vehicles["А222ВВ000"]["selected_contract"]["number"] == "Д-2"
 
     assert report["unlinked_contracts"] == result["unlinked_contracts"]
     contract, = report["unlinked_contracts"]

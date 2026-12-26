@@ -10,7 +10,7 @@ from zakaz.contract_check_rules import (
 )
 
 DAY = date(2026, 12, 4)
-PLATE = "С504ОЕ797"
+PLATE = "С504ОЕ000"
 DRIVER = "Петрова Алёна Олеговна"
 OTHER_DRIVER = "Другая Анна Сергеевна"
 
@@ -34,10 +34,10 @@ def snapshot(*contracts, statuses=None, as_of=DAY, base="Alpha", source="fixture
 
 def test_source_headers_full_name_typography_and_last_day():
     result = snapshot(
-        {"ТС": "С504ОЕ797 - 9999999999", "Водитель": "ПЕТРОВА  АЛЕНА Олеговна",
+        {"ТС": "С504ОЕ000 - 9999999999", "Водитель": "ПЕТРОВА  АЛЕНА Олеговна",
          "Статус": "Действующий", "Номер": "03-12-504", "Начало действия": "03.12.2025",
          "Окончание действия": "04.12.2026 00:00:00", "source": "register"},
-        statuses=[{"Гос. номер": "c 504 oe-797", "Водитель": DRIVER,
+        statuses=[{"Гос. номер": "c 504 oe-000", "Водитель": DRIVER,
                    "Статус": "На линии", "На линии": "Нет", "Подразделение": "Бизнес"}],
     )
     vehicle, = result["vehicles"]
@@ -53,12 +53,12 @@ def test_source_headers_full_name_typography_and_last_day():
 
 @pytest.mark.parametrize(("line_tag", "journal_tag"), [
     (" А123ВС", " А123ВС"),
-    (" А123ВС777", " А123ВС"),
-    (" A123BC77", " Х456СТ99"),
+    (" А123ВС001", " А123ВС"),
+    (" A123BC00", " Х456СТ00"),
     ("", " м456но"),
     (" 123", " 123"),
     (" К1", " К1"),
-    (" А123ВС-77", ""),
+    (" А123ВС-00", ""),
 ])
 def test_driver_tags_do_not_change_the_person_or_replace_the_original_fields(line_tag, journal_tag):
     line = DRIVER + line_tag
@@ -71,7 +71,7 @@ def test_driver_tags_do_not_change_the_person_or_replace_the_original_fields(lin
 
 
 @pytest.mark.parametrize("invalid", [
-    "А123ВС777", "Петрова А123ВС", "Петрова А. О. А123ВС", "Петрова А О 123",
+    "А123ВС001", "Петрова А123ВС", "Петрова А. О. А123ВС", "Петрова А О 123",
     "Петрова Алёна1 Олеговна", DRIVER + " 123456789", DRIVER + " отдел12",
 ])
 def test_matching_garbage_or_initials_are_not_a_full_name(invalid):
@@ -81,10 +81,10 @@ def test_matching_garbage_or_initials_are_not_a_full_name(invalid):
 
 
 def test_tag_does_not_override_vehicle_person_or_competing_contracts():
-    line = status(driver=DRIVER + " С504ОЕ797")
+    line = status(driver=DRIVER + " С504ОЕ000")
     own = contract(driver=DRIVER + " С504ОЕ")
-    other = contract(driver=OTHER_DRIVER + " С504ОЕ797", number="other")
-    wrong_plate = contract(driver=line["driver"], plate="С504ОЕ177", number="wrong")
+    other = contract(driver=OTHER_DRIVER + " С504ОЕ000", number="other")
+    wrong_plate = contract(driver=line["driver"], plate="С504ОЕ001", number="wrong")
     assert snapshot(wrong_plate, statuses=[line])["vehicles"][0]["outcome"] == "no_contract"
     assert snapshot(other, statuses=[line])["vehicles"][0]["outcome"] == "driver_mismatch"
     matched, = snapshot(own, other, wrong_plate, statuses=[line])["vehicles"]
@@ -104,12 +104,12 @@ def test_two_full_name_parts_are_valid_but_a_missing_patronymic_is_not_a_wildcar
 
 def test_driver_tags_respect_expiry_supplements_and_business_history():
     expired = contract(ends_on="2026-12-03", driver=DRIVER + " А123ВС")
-    line = status(driver=DRIVER + " А123ВС77")
+    line = status(driver=DRIVER + " А123ВС00")
     checked, = snapshot(expired, statuses=[line], deadline_source="journal")["vehicles"]
     assert checked["outcome"] == "expired"
     assert snapshot(expired, statuses=[line])["issues"][0]["reason"] == "extension_unverified"
 
-    primary = contract(number="new", driver=DRIVER + " А123ВС77")
+    primary = contract(number="new", driver=DRIVER + " А123ВС00")
     addon = contract(number="extra", kind="supplemental", parent_contract_number="new", driver=DRIVER)
     tagged, = snapshot(expired, primary, addon, statuses=[line], deadline_source="journal")["vehicles"]
     assert tagged["outcome"] == "ok" and tagged["registry_contracts"][0]["number"] == expired["number"]
@@ -333,7 +333,7 @@ def test_same_plate_in_different_bases_does_not_collide():
 
 def test_duplicate_status_and_foreign_base_are_input_errors():
     with pytest.raises(ContractCheckInputError):
-        snapshot(contract(), statuses=[status(), status(plate="c504oe797")])
+        snapshot(contract(), statuses=[status(), status(plate="c504oe000")])
     with pytest.raises(ContractCheckInputError):
         snapshot(contract(base="Beta"))
     with pytest.raises(ContractCheckInputError):
@@ -441,7 +441,7 @@ def test_journal_matches_full_plate_and_explicit_supplement_parent_within_base()
         snapshot(main, {**addon, "base": "Beta"}, deadline_source="journal")
 
     other, = snapshot(
-        contract(driver=OTHER_DRIVER), contract(plate="С504ОЕ177"),
+        contract(driver=OTHER_DRIVER), contract(plate="С504ОЕ001"),
         base="Beta", deadline_source="journal",
     )["vehicles"]
     assert other["case_key"] != vehicle["case_key"]

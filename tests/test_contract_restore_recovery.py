@@ -142,7 +142,7 @@ def test_real_edge_unblocks_orders_only_after_a_verified_manual_return(tmp_path)
                 assert lease.at_origin()
                 _assert_blocked(backend, page, base)
                 page.evaluate("document.getElementById('openedCell_cmd_HOME').replaceWith(originalHome)")
-                snapshot = backend.read_current("А123ВС799", threading.Event())
+                snapshot = backend.read_current("А123ВС000", threading.Event())
                 assert snapshot.document.number == "TEST-001"
                 assert snapshot.mileage == 123456 and snapshot.works[0].price == 100
                 assert snapshot.materials[0].quantity_actual == 2

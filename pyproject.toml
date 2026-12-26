@@ -32,7 +32,7 @@ archive = [
 ]
 
 [project.scripts]
-zakaz = "zakaz.cli:app"
+zakaz = "zakaz.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/zakaz"]
@@ -41,6 +41,10 @@ packages = ["src/zakaz"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+markers = [
+    "chrome: isolated Chrome forms (ZAKAZ_RUN_BROWSER_CHECK=1)",
+    "contract_edge: isolated Microsoft Edge forms (ZAKAZ_RUN_CONTRACT_EDGE=1)",
+]
 
 [tool.ruff]
 target-version = "py312"

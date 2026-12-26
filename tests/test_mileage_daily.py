@@ -33,7 +33,7 @@ from zakaz.storage import (
     ServiceMeta,
 )
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 UID = "stels-17"
 DAY = date(2026, 11, 20)
 D = timedelta(days=1)
@@ -107,7 +107,7 @@ async def projection(sessions):
 
 async def test_auto_identity_survives_weekly_recheck_and_pauses_gps_on_change(pilot):
     sessions, client = pilot
-    plate, uid, vin = "В456ЕК77", "tracker-vin", "XTA210990X1234567"
+    plate, uid, vin = "В456ЕК00", "tracker-vin", "XTA210990X1234567"
     async with sessions.begin() as s:
         s.add(CurrentFleetVehicleRow(code="V18", registration=plate, model="Test", plate=plate))
         candidate = OrderCandidate("18", "20.11.2026 10:00:00", plate, 23450)
@@ -127,7 +127,7 @@ async def test_auto_identity_survives_weekly_recheck_and_pauses_gps_on_change(pi
             assert evidence.verified_since == FIRST_RUN.replace(tzinfo=None)
             assert uid not in (await s.get(StelsRosterRun, 1)).unregistered_uids
     client.calls.clear()
-    client.objects[-1] = StelsObject(uid, "ВИН 234567", "В999ЕК77")
+    client.objects[-1] = StelsObject(uid, "ВИН 234567", "В999ЕК00")
     conflict_at = now + H
     await mileage_daily.run_daily(sessions, client, now=conflict_at)
     assert all(track_uid != uid for track_uid, day in client.calls)
@@ -222,7 +222,7 @@ async def test_empty_fleet_reply_keeps_last_successful_vehicle_state(pilot):
 
 async def test_one_forbidden_tracker_does_not_stop_other_vehicles(pilot, monkeypatch):
     sessions, client = pilot
-    other = "В456АА77"
+    other = "В456АА00"
     async with sessions.begin() as session:
         session.add(CurrentFleetVehicleRow(code="V18", registration=other, model="Test", plate=other))
     await mileage_daily.confirm_stels_installation(
@@ -269,7 +269,7 @@ async def test_changed_or_ambiguous_binding_preserves_verified_history(pilot, co
     elif conflict == "two_trackers":
         client.objects.append(StelsObject("replacement", PLATE))
     elif conflict == "conflicting_labels":
-        client.objects = [StelsObject(UID, PLATE, "О111ХХ77")]
+        client.objects = [StelsObject(UID, PLATE, "О111ХХ00")]
     else:
         async with sessions.begin() as session:
             session.add(CurrentFleetVehicleRow(code="V18", registration=PLATE, model="Other", plate=PLATE))
@@ -285,7 +285,7 @@ async def test_changed_or_ambiguous_binding_preserves_verified_history(pilot, co
 
 async def test_manual_transfer_closes_old_period_and_waits_for_current_roster(pilot):
     sessions, client = pilot
-    other = "В456АА77"
+    other = "В456АА00"
     await mileage_daily.run_daily(sessions, client, now=FIRST_RUN)
     async with sessions.begin() as s:
         s.add(CurrentFleetVehicleRow(code="V18", registration=other, model="Other", plate=other))
@@ -370,14 +370,14 @@ async def test_daily_stores_disputed_fields_and_status_keeps_1c_and_legacy_cover
         old_projection.gps_km = 3456
     client.calls.clear()
     client.objects = [
-        StelsObject(UID, PLATE, "Чужая метка О111ХХ77", "произвольная строка"),
-        StelsObject("label-only", "", "А123ВС77"),
+        StelsObject(UID, PLATE, "Чужая метка О111ХХ00", "произвольная строка"),
+        StelsObject("label-only", "", "А123ВС00"),
     ]
     result = await mileage_daily.run_daily(sessions, client, now=FIRST_RUN + 3 * D)
     assert result["binding_review"] == 2 and not client.calls
     record = await projection(sessions)
-    assert "В поле госномера А123ВС77. В названии О111ХХ77." in record.detail
-    assert "В поле госномера номер не указан. В названии А123ВС77." in record.detail
+    assert "В поле госномера А123ВС00. В названии О111ХХ00." in record.detail
+    assert "В поле госномера номер не указан. В названии А123ВС00." in record.detail
     assert "произвольная строка" not in record.detail
     path = Path(sessions.kw["bind"].url.database)
     report = "\n".join(await _status(path, PLATE))

@@ -34,7 +34,7 @@ class JournalWindow:
         self.rewinds = []
         self.today = datetime.now(MOSCOW).date()
         statuses = [
-            (f"А{i + 1:03d}АА777", f"Колонна {i % 5 + 1}", "На линии", "Тестов Иван")
+            (f"А{i + 1:03d}АА000", f"Колонна {i % 5 + 1}", "На линии", "Тестов Иван")
             for i in range(vehicles)
         ]
         yesterday = (self.today - timedelta(days=1)).isoformat()

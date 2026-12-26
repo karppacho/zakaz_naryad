@@ -26,14 +26,14 @@ STARTED = NOW.replace(minute=0)
 CAPTURED = STARTED.replace(minute=5)
 RUN_ID = "check-20261208"
 STATUS_ROWS = (
-    ("А111АА777", "Колонна 1", "На линии", "Первый Водитель Тестовый"),
-    ("М222ММ777", "Колонна 2", "На линии", ""),
-    ("Т333ТТ777", "", "На линии", "Другой Водитель Тестовый"),
+    ("А111АА000", "Колонна 1", "На линии", "Первый Водитель Тестовый"),
+    ("М222ММ000", "Колонна 2", "На линии", ""),
+    ("Т333ТТ000", "", "На линии", "Другой Водитель Тестовый"),
 )
 CONTRACT_ROWS = (
-    ("00-01", "30.11.2026 9:02:01", "Действующий", "А111АА777 - 17",
+    ("00-01", "30.11.2026 9:02:01", "Действующий", "А111АА000 - 17",
      "Первый Водитель Тестовый", "01.12.2026", "06.12.2026"),
-    ("00-002", "02.12.2026 10:11:12", "Дополнительное соглашение", "Т333ТТ777",
+    ("00-002", "02.12.2026 10:11:12", "Дополнительное соглашение", "Т333ТТ000",
      "Другой Водитель Тестовый", "02.12.2026", "31.12.2026"),
     ("00-03", "03.12.2025 11:12:13", "Расторгнут", "Списан без номера",
      "Архивный Водитель Тестовый", "03.12.2025", "04.12.2025"),
@@ -49,7 +49,7 @@ def _tsv(headers, rows, encoding="utf-8-sig"):
 def _card(**overrides):
     return {
         "base": "Beta", "run_id": RUN_ID, "captured_at": NOW.isoformat(), "form": "Договор",
-        "number": "00-01", "document_date": "2026-11-30T09:02:01", "plate": "A111AA777",
+        "number": "00-01", "document_date": "2026-11-30T09:02:01", "plate": "A111AA000",
         "driver": "Первый Водитель Тестовый", "status": "Действующий",
         "starts_on": "01.12.2026", "ends_on": "06.12.2026", "extension_column": "Продлён до",
         "extension_table_complete": True, "extension_dates": [],
@@ -94,7 +94,7 @@ def test_read_verified_lists_and_attach_observed_extensions(tmp_path):
     assert [row["division"] for row in result.status_rows] == ["Колонна 1", "Колонна 2", ""]
     assert result.status_rows[1]["driver"] == ""
     one, two, three = result.contract_rows
-    assert (one["plate"], one["number"], one["ends_on"]) == ("А111АА777", "00-01", "2026-12-06")
+    assert (one["plate"], one["number"], one["ends_on"]) == ("А111АА000", "00-01", "2026-12-06")
     assert one["card_checked"] and one["extended_to"] == "2026-12-10"
     assert (two["kind"], two["parent_contract_number"], two["card_checked"]) == (
         "supplemental", "00-01", False,
@@ -139,16 +139,16 @@ def test_supplement_reference_requires_the_exact_document_timestamp(tmp_path):
 @pytest.mark.parametrize(
     ("raw", "plate"),
     [
-        ("A111AA777 - 1234567890", "А111АА777"),
-        ("a 111 aa-777", "А111АА777"),
-        ("ММ22277", "ММ22277"),
-        ("3333 TT 77 – 1234567890", "3333ТТ77"),
-        ("А111АА777 - М222ММ777", ""),
-        ("А111АА777 - модель", ""),
+        ("A111AA000 - 1234567890", "А111АА000"),
+        ("a 111 aa-000", "А111АА000"),
+        ("ММ22200", "ММ22200"),
+        ("3333 TT 00 – 1234567890", "3333ТТ00"),
+        ("А111АА000 - М222ММ000", ""),
+        ("А111АА000 - модель", ""),
         ("А111АА", ""),
-        ("А111АА77-7", ""),
+        ("А111АА00-7", ""),
         ("0А22277", ""),
-        ("гараж А111АА777", ""),
+        ("гараж А111АА000", ""),
     ],
 )
 def test_only_observed_whole_plate_formats_are_recognized(raw, plate):
@@ -163,7 +163,7 @@ def test_only_observed_whole_plate_formats_are_recognized(raw, plate):
         ("form", "Договоры"),
         ("filters", {"Статус": "На линии", "Подразделение": "Колонна 1"}),
         ("filters", {"На линии": "Да"}),
-        ("search", "А111АА777"),
+        ("search", "А111АА000"),
         ("selected_only", True),
         ("all_columns", False),
         ("captured_at", (STARTED - timedelta(seconds=1)).isoformat()),
@@ -190,7 +190,7 @@ def test_rejects_contract_export_with_active_filter_and_base_mismatch(tmp_path):
 
 def test_digest_and_witness_detect_different_status_file(tmp_path):
     path, manifest = _fixture(tmp_path)
-    rows = (STATUS_ROWS[0], ("Х999ХХ777", *STATUS_ROWS[1][1:]), STATUS_ROWS[2])
+    rows = (STATUS_ROWS[0], ("Х999ХХ000", *STATUS_ROWS[1][1:]), STATUS_ROWS[2])
     modified = _tsv(STATUS_COLUMNS, rows)
     (tmp_path / "statuses.tsv").write_bytes(modified)
     with pytest.raises(ContractSourceError, match="изменился"):
@@ -395,7 +395,7 @@ def test_native_comment_does_not_accept_an_invalid_row_width(delta):
         contract_export_witness("statuses", raw)
 
 
-@pytest.mark.parametrize(("column", "value"), [(0, "А111АА777"), (16, "Свободен")])
+@pytest.mark.parametrize(("column", "value"), [(0, "А111АА000"), (16, "Свободен")])
 def test_rejoined_native_statuses_still_require_the_exact_filter_and_unique_plates(column, value):
     headers, details = _native_comment_rows()
     details[2][column] = value
@@ -847,9 +847,9 @@ def test_rejects_unconfirmed_unquoted_status_comment_boundaries(problem):
 @pytest.mark.parametrize(
     "row",
     [
-        ("А111АА777", "Другая колонна", "На линии", ""),
+        ("А111АА000", "Другая колонна", "На линии", ""),
         ("Т333ТТ", "Другая колонна", "На линии", ""),
-        ("Т333ТТ777", "Другая колонна", "Свободен", ""),
+        ("Т333ТТ000", "Другая колонна", "Свободен", ""),
     ],
 )
 def test_status_row_pairs_and_exact_status_are_required(tmp_path, row):
@@ -865,7 +865,7 @@ def test_status_row_pairs_and_exact_status_are_required(tmp_path, row):
         {"run_id": "older-run"},
         {"form": "Договоры"},
         {"driver": "Иной Водитель Тестовый"},
-        {"plate": "А222АА777"},
+        {"plate": "А222АА000"},
         {"starts_on": "02.12.2026"},
         {"document_date": "2026-11-30T09:02:00"},
         {"status": "Расторгнут"},

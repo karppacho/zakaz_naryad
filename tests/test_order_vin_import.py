@@ -15,7 +15,7 @@ from zakaz.catalog import HistoryEntry, HistorySnapshot
 from zakaz.order_vin_import import import_order_vins
 from zakaz.storage import FleetOrderRow, VehicleHistoryRow
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 STAMP = "29.11.2026 00:05:00"
 VIN = "WVWZZZ1JZXW000001"
 OTHER = "WVWZZZ1JZXW000002"
@@ -40,7 +40,7 @@ async def registry(tmp_path):
             await connection.run_sync(VehicleHistoryRow.__table__.create)
             await connection.run_sync(FleetOrderRow.__table__.create)
             await connection.execute(insert(VehicleHistoryRow), [
-                {"plate": value, "checked_at": datetime.now(UTC)} for value in (PLATE, "A123BC77")
+                {"plate": value, "checked_at": datetime.now(UTC)} for value in (PLATE, "A123BC00")
             ])
         yield engine, async_sessionmaker(engine, expire_on_commit=False)
     finally:
@@ -58,7 +58,7 @@ async def orders(sessions, *rows):
 
 async def test_only_matching_null_vins_are_changed_and_repeat_is_idempotent(registry):
     engine, sessions = registry
-    await orders(sessions, entry("0007", vin="", plate="A123BC77"), entry("08", "29.11.2026 0:06", ""),
+    await orders(sessions, entry("0007", vin="", plate="A123BC00"), entry("08", "29.11.2026 0:06", ""),
                  entry("existing"), entry("other", vin=OTHER), entry("old-invalid", vin="unverified"))
     source = snapshot(entry("0007", "29.11.2026 0:05:00", VIN.lower()), entry("08", "29.11.2026 00:06"),
                       entry("7"), entry("08", "29.11.2026 00:06:00"), entry("existing"),
@@ -92,9 +92,9 @@ async def test_only_matching_null_vins_are_changed_and_repeat_is_idempotent(regi
 async def test_ambiguous_source_keys_and_ambiguous_register_keys_are_skipped(registry):
     _, sessions = registry
     await orders(sessions, entry("source-dupe", vin=""),
-                 entry("db-dupe", vin=""), entry("db-dupe", "29.11.2026 0:05:00", "", "A123BC77"))
+                 entry("db-dupe", vin=""), entry("db-dupe", "29.11.2026 0:05:00", "", "A123BC00"))
     counts = await import_order_vins(sessions, snapshot(
-        entry("source-dupe"), entry("source-dupe", "29.11.2026 0:05:00", OTHER, "A123BC77"), entry("db-dupe"),
+        entry("source-dupe"), entry("source-dupe", "29.11.2026 0:05:00", OTHER, "A123BC00"), entry("db-dupe"),
     ))
     assert (counts.total_rows, counts.ambiguous, counts.added) == (3, 3, 0)
     async with sessions() as session:

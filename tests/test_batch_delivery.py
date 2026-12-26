@@ -51,7 +51,7 @@ async def start_batch_with_question(flow, monkeypatch, question_kind, *, followi
                             expected_count=len(items))
         article, work_name = "FA258", "ремонт"
     photo_draft = Draft(
-        source_number="304", plate="М123ВС77", mileage=123456, total=100,
+        source_number="304", plate="М123ВС00", mileage=123456, total=100,
         works=[WorkLine(name=work_name, quantity=1, price=100, amount=100, part_codes=[article])],
         materials=[MaterialProposal(name=f"Фильтр ({article})", article=article, source_work=0,
                                     quantity=1, unit="шт")],
@@ -307,7 +307,7 @@ async def test_mixed_batch_presents_one_card_per_submission_and_recovers_after_r
     ctrl.processor = IntakeProcessor(service, ctrl.settings)
     ctrl.processor.ocr = Mock()
     ctrl.processor.ocr.recognize.return_value = OCRResult("", engine="openai:test", draft=Draft(
-        source_number="304", plate="М123ВС77", mileage=123456, total=100,
+        source_number="304", plate="М123ВС00", mileage=123456, total=100,
         works=[WorkLine(name="ремонт", quantity=1, price=100, amount=100)],
     ))
 
@@ -495,7 +495,7 @@ async def test_manual_batch_resume_reopens_current_photo_version_after_restart(
     ctrl.processor = IntakeProcessor(service, ctrl.settings)
     ctrl.processor.ocr = Mock()
     ctrl.processor.ocr.recognize.return_value = OCRResult("", engine="openai:test", draft=Draft(
-        source_number="326", plate="М123ВС77", mileage=123456, total=100,
+        source_number="326", plate="М123ВС00", mileage=123456, total=100,
         works=[WorkLine(name="ремонт", quantity=1, price=100, amount=100)],
     ))
     await editing.callback(f"process:{batch.id}")
@@ -648,7 +648,7 @@ async def test_manual_batch_resume_recognizes_only_the_unprocessed_photo(editing
     ctrl.processor = IntakeProcessor(service, ctrl.settings)
     ctrl.processor.ocr = Mock()
     ctrl.processor.ocr.recognize.return_value = OCRResult("", engine="openai:test", draft=Draft(
-        source_number="328", plate="М123ВС77", mileage=123456, total=100,
+        source_number="328", plate="М123ВС00", mileage=123456, total=100,
         works=[WorkLine(name="ремонт", quantity=1, price=100, amount=100)],
     ))
 

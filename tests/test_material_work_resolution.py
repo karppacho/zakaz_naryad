@@ -20,7 +20,7 @@ def photo(number, *rows):
         WorkLine(name=name, part_codes=[article] if article else [], quantity=1, price=price, amount=price)
         for name, article, price in rows
     ]
-    return Draft(source_number=number, plate="А123ВС797", mileage=12300, model="A",
+    return Draft(source_number=number, plate="А123ВС002", mileage=12300, model="A",
                  total=sum(price for _, _, price in rows), works=works, ocr_engine="openai")
 
 

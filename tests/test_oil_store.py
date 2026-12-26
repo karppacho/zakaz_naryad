@@ -28,7 +28,7 @@ from zakaz.storage import (
     VehicleOilAnswerRow,
 )
 
-PLATE = "А123ВС177"
+PLATE = "А123ВС003"
 VIN = "XTA219010A0000001"
 SPEC = OilSpec("Масло 5W-40", Decimal("4.5"))
 
@@ -134,8 +134,8 @@ async def test_official_photo_model_and_oil_ignore_incompatible_ancillary_card(s
 @pytest.mark.parametrize(("fleet_count", "warning"), [
     (0, None),
     (2, None),
-    (1, "Сверьте госномер: А123ВС177 или А123ВС197"),
-    (1, "Регион читается как 17? или 197."),
+    (1, "Сверьте госномер: А123ВС003 или А123ВС004"),
+    (1, "Регион читается как 00? или 004."),
 ])
 async def test_photo_model_and_oil_do_not_assume_unproven_registration(sessions, fleet_count, warning):
     async with sessions.begin() as session:
@@ -308,7 +308,7 @@ async def test_import_is_idempotent_and_binds_first_card_without_an_intervening_
     await import_data(url, rows, [vehicle])
     await import_data(url, rows, [vehicle])
     vehicle.update(code="200", registration_certificate="2000000002")
-    await import_data(url, rows, [dict(vehicle, code="100", plate="А125ВС177"), vehicle])
+    await import_data(url, rows, [dict(vehicle, code="100", plate="А125ВС003"), vehicle])
     async with sessions.begin() as session:
         assert await session.scalar(select(func.count()).select_from(OilStandardRow)) == 1
         assert await lookup_oil(session, Draft(plate=PLATE), "gearbox") is None
@@ -369,11 +369,11 @@ def test_excel_rejects_invalid_gearbox_interval(interval):
 
 
 @pytest.mark.parametrize(("raw", "plate", "expected"), [
-    ("А1230С77", "А123ОС77", "А123ОС77"),
-    ("а123ос77", "А123ОС77", "А123ОС77"),
+    ("А1230С00", "А123ОС00", "А123ОС00"),
+    ("а123ос00", "А123ОС00", "А123ОС00"),
     # The edited plate must still agree with the reading.
-    ("А1230С77", "А123ВС77", None),
-    ("А1230С77", "А1230С77", None),
+    ("А1230С00", "А123ВС00", None),
+    ("А1230С00", "А1230С00", None),
 ])
 def test_unambiguous_plate_accepts_the_zero_read_as_the_letter_o(raw, plate, expected):
     draft = Draft(plate_raw=raw, plate=plate, ocr_engine="openai:test")

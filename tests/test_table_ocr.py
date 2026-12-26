@@ -1,4 +1,5 @@
 """Generated tables exercise segmentation without publishing customer photographs."""
+import os
 from pathlib import Path
 
 import pytesseract
@@ -9,6 +10,8 @@ from zakaz.parser import parse_order
 from zakaz.table_ocr import extract_work_table
 
 FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+if os.name == "nt":
+    FONT = Path(os.environ["WINDIR"]) / "Fonts/DejaVuSans.ttf"
 
 
 def ruled_table(*, materials=False, text=True, first_value="2300,00"):

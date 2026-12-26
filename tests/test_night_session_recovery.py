@@ -160,8 +160,8 @@ async def test_blocked_session_keeps_snapshot_and_rejoins_without_reloading_peer
 
     monkeypatch.setattr(fleet_sync, "datetime", Clock)
     caplog.set_level(logging.INFO, logger="zakaz.fleet_sync")
-    old = FleetVehicle("001", "А101АА77", "old", "0000000001")
-    new = FleetVehicle("001", "А101АА77", "new", "0000000001")
+    old = FleetVehicle("001", "А101АА00", "old", "0000000001")
+    new = FleetVehicle("001", "А101АА00", "new", "0000000001")
     await store.replace_current_fleet((old,), base="Beta", started_at=start - timedelta(days=1))
     previous = await store.current_fleet_snapshot(base="Beta")
     calls = []

@@ -246,7 +246,7 @@ async def test_commit_permission_rechecks_the_current_worker_and_version(editing
 
 @pytest.mark.parametrize("conflicting_history", [False, True], ids=["matching-vin", "conflicting-vin"])
 async def test_commit_permission_rechecks_editor_plate_history(editing, save_reader, conflicting_history):  # noqa: F811
-    plate, vin, certificate = "М123ВС77", "ZZZAB21B9PE000505", "1234567890"
+    plate, vin, certificate = "М123ВС00", "ZZZAB21B9PE000505", "1234567890"
     history = HistoryStore(editing.service.sessions)
     await history.replace_current_fleet((FleetVehicle("110", plate, "EXEED LX", certificate, vin),),
                                         started_at=datetime.now(UTC))

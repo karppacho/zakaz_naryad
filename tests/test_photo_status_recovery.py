@@ -1,4 +1,3 @@
-import os
 from dataclasses import replace
 
 import pytest
@@ -7,8 +6,7 @@ from test_one_c_list import chromium, order_list  # noqa: F401
 
 from zakaz.one_c_fill_form import _fill_fields, _NewForm
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                                reason="Opt-in isolated Chromium integration")
+pytestmark = pytest.mark.chrome
 
 
 @pytest.mark.parametrize(("case", "base", "clicks", "confirmed"), [
@@ -42,7 +40,7 @@ def test_photo_status_retries_only_after_a_proven_unapplied_selection(
             menu.onmousedown = e => e.preventDefault();
             menu.onpointerdown = () => {
                 if (scenario === 'vehicle_changes_on_retry_click' && statusClicks === 1) {
-                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС799';
+                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС000';
                 }
             };
             const options = scenario === 'ambiguous' ? [expected, expected]
@@ -62,7 +60,7 @@ def test_photo_status_retries_only_after_a_proven_unapplied_selection(
                 } else if (scenario === 'replaced_field') {
                     field.replaceWith(field.cloneNode(true));
                 } else if (scenario === 'changed_vehicle') {
-                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС799';
+                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС000';
                 } else if (scenario === 'changed_model') {
                     section.querySelector('#form5_Модель_i0').value = 'Kia Rio';
                 } else if (scenario === 'changed_tab') {
@@ -80,7 +78,7 @@ def test_photo_status_retries_only_after_a_proven_unapplied_selection(
     assert page.evaluate("window.statusClicks") == clicks
     assert page.evaluate("localStorage.length") == 0
     if case == "vehicle_changes_on_retry_click":
-        assert form.field("ТС1").input_value() == "А321ВС799"
+        assert form.field("ТС1").input_value() == "А321ВС000"
     assert ("Статус заказ-наряда" in result.filled) is confirmed
     if confirmed:
         assert not result.pending

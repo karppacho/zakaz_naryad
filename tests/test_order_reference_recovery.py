@@ -1,6 +1,5 @@
 """Check bounded recovery of order references in a synthetic 1C browser."""
 
-import os
 from dataclasses import replace
 
 import pytest
@@ -16,22 +15,21 @@ from zakaz.one_c_fill_form import AdditionalWindow, _fill_fields, _NewForm, _sel
 from zakaz.one_c_test_save import save_new_test_order
 from zakaz.one_c_worker import OneCReadError
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                                reason="Opt-in real Chromium integration")
+pytestmark = pytest.mark.chrome
 
 
 @pytest.mark.parametrize("case", ["empty", "stale", "wrong-plate", "wrong-certificate", "duplicate", "open-order",
                                   "already-clicked"])
 def test_vehicle_retypes_full_plate_only_after_unapplied_lookup(completed_editor, case):  # noqa: F811
     page, browser, plan = completed_editor
-    header = replace(plan.header, plate="Р508СУ797", recovered_plate_certificate="4512345678")
+    header = replace(plan.header, plate="Р508СУ000", recovered_plate_certificate="4512345678")
     form = _NewForm.open(browser)
     page.evaluate("""mode => {
         const field = document.querySelector('#form5_ТС1_i0');
         const model = document.querySelector('#form5_Модель_i0');
-        const exact = 'P 508 CY 797 — СТС № 45 12 345678';
-        const otherRegion = 'Р508СУ799 — 4512345678';
-        const otherCertificate = 'Р508СУ797 — 4512345679';
+        const exact = 'P 508 CY 000 — СТС № 45 12 345678';
+        const otherRegion = 'Р508СУ002 — 4512345678';
+        const otherCertificate = 'Р508СУ000 — 4512345679';
         const menu = document.createElement('div');
         menu.id = 'editDropDown';
         menu.onmousedown = e => e.preventDefault();
@@ -43,14 +41,14 @@ def test_vehicle_retypes_full_plate_only_after_unapplied_lookup(completed_editor
             const query = field.value;
             queries.push(query);
             if (mode === 'empty' && queries.length === 1) field.value = 'р508су';
-            const isSequential = queries.includes('Р508СУ79') && query === 'Р508СУ797';
+            const isSequential = queries.includes('Р508СУ00') && query === 'Р508СУ000';
             const firstExact = ['open-order', 'already-clicked'].includes(mode);
             let labels = mode === 'stale' ? [otherRegion] : [];
-            if (firstExact) labels = ['Р508СУ797 — 4512345678'];
+            if (firstExact) labels = ['Р508СУ000 — 4512345678'];
             else if (isSequential) labels = {
                 'wrong-plate': [otherRegion],
                 'wrong-certificate': [otherCertificate],
-                duplicate: [exact, 'Р508СУ797 - 4512345678'],
+                duplicate: [exact, 'Р508СУ000 - 4512345678'],
             }[mode] || [otherRegion, otherCertificate, exact];
             const list = document.createElement('ol');
             list.className = 'eddList';
@@ -83,7 +81,7 @@ def test_vehicle_retypes_full_plate_only_after_unapplied_lookup(completed_editor
     }""", case)
     if case in {"empty", "stale"}:
         assert _select_vehicle(form, header).presentation == (header.plate, header.recovered_plate_certificate)
-        assert page.evaluate("selections") == ["P 508 CY 797 — СТС № 45 12 345678"]
+        assert page.evaluate("selections") == ["P 508 CY 000 — СТС № 45 12 345678"]
     elif case == "open-order":
         with pytest.raises(AdditionalWindow) as raised:
             _select_vehicle(form, header)
@@ -91,10 +89,10 @@ def test_vehicle_retypes_full_plate_only_after_unapplied_lookup(completed_editor
     else:
         with pytest.raises(OneCReadError, match="по полному номеру и СТС"):
             _select_vehicle(form, header)
-        assert page.evaluate("selections") == (["Р508СУ797 — 4512345678"] if case == "already-clicked" else [])
+        assert page.evaluate("selections") == (["Р508СУ000 — 4512345678"] if case == "already-clicked" else [])
     queries = page.evaluate("queries")
     assert queries[0] == header.plate
-    assert ("Р508СУ79" in queries) is (case not in {"open-order", "already-clicked"})
+    assert ("Р508СУ00" in queries) is (case not in {"open-order", "already-clicked"})
     assert page.evaluate("localStorage.length") == 0
 
 
@@ -125,7 +123,7 @@ def test_supplier_retries_only_verified_unapplied_status_before_save(completed_e
                 status.value = mode === 'applied' || statusClicks === 2 && mode !== 'still-open' ||
                     mode === 'empty-list' ? target : original;
                 if (mode === 'different-vehicle') {
-                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС799';
+                    section.querySelector('#form5_ТС1_i0').value = 'А321ВС000';
                 }
             };
             status.oninput = () => {

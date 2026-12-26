@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -85,7 +84,7 @@ def test_verify_register_order_reads_only_a_fresh_exact_number(monkeypatch, tmp_
     browser.launcher = object()
     page = object()
     monkeypatch.setattr(browser, "_page", lambda: page)
-    order = OrderCandidate("00000000001", "01.12.2026 10:11:12", "А123ВС77", mileage=12000)
+    order = OrderCandidate("00000000001", "01.12.2026 10:11:12", "А123ВС00", mileage=12000)
     cancelled = threading.Event()
     calls = []
 
@@ -117,8 +116,8 @@ async def test_worker_reopens_after_source_startup_failure_without_restart(tmp_p
         with pytest.raises(OneCReadError):
             await worker.start()
         worker._retry_after = 0
-        result = await worker.read_current("А123ВС799")
-        assert result.plate == "А123ВС799"
+        result = await worker.read_current("А123ВС000")
+        assert result.plate == "А123ВС000"
     finally:
         await worker.close()
 
@@ -126,7 +125,7 @@ async def test_worker_reopens_after_source_startup_failure_without_restart(tmp_p
 def snapshot():
     return OneCSnapshot(
         document=SnapshotDocument(number="TEST-001", date="01.02.2026 12:00:00"),
-        vehicle_display="А123ВС799", plate="А123ВС799", mileage=123456,
+        vehicle_display="А123ВС000", plate="А123ВС000", mileage=123456,
     )
 
 
@@ -197,7 +196,7 @@ async def test_held_order_protects_alpha_until_reply_or_manual_close(monkeypatch
         with pytest.raises(OneCFillWaiting, match="уточнения пробега"):
             await reader.preview_fill(None)
         with pytest.raises(OneCReadError, match="уточнения пробега"):
-            await reader.read_current("А123ВС799")
+            await reader.read_current("А123ВС000")
         with pytest.raises(OneCReadError, match="уточнения пробега"):
             await reader.current_fleet_vehicles()
         for base in ("Beta", "Gamma"):
@@ -208,7 +207,7 @@ async def test_held_order_protects_alpha_until_reply_or_manual_close(monkeypatch
         assert await reader.save_test_order(None, control) == "continued"
         assert resumed == [("test-held", True)]
         occupied = False
-        assert (await reader.read_current("А123ВС799")).mileage == 123456
+        assert (await reader.read_current("А123ВС000")).mileage == 123456
     finally:
         await reader.close()
 
@@ -219,26 +218,26 @@ async def test_all_browser_operations_stay_on_one_thread_and_normalize_plate():
     caller = threading.get_ident()
     try:
         await asyncio.gather(reader.start(), reader.start())
-        result = await reader.read_current("a123bc799")
-        assert result.plate == "А123ВС799"
+        result = await reader.read_current("a123bc000")
+        assert result.plate == "А123ВС000"
     finally:
         await reader.close()
     assert [item[0] for item in backend.calls] == ["start", "read", "close"]
     assert len({item[1] for item in backend.calls}) == 1
     assert backend.calls[0][1] != caller
-    assert backend.calls[1][2] == "А123ВС799"
+    assert backend.calls[1][2] == "А123ВС000"
 
 
 async def test_busy_admission_rejects_a_second_request_without_browser_work():
     backend = Backend(block=True)
     reader = worker(backend)
-    task = asyncio.create_task(reader.read_current("А123ВС799"))
+    task = asyncio.create_task(reader.read_current("А123ВС000"))
     await has_started(backend)
     try:
         with pytest.raises(OneCReadError, match="уже выполняет"):
-            await reader.read_current("В456ЕХ799")
+            await reader.read_current("В456ЕХ000")
         backend.release.set()
-        assert (await task).plate == "А123ВС799"
+        assert (await task).plate == "А123ВС000"
     finally:
         backend.release.set()
         await reader.close()
@@ -250,9 +249,9 @@ async def test_timeout_does_not_admit_work_while_browser_is_still_busy():
     reader = worker(backend, _request_timeout=0.03)
     try:
         with pytest.raises(OneCReadError, match="не ответила вовремя"):
-            await reader.read_current("А123ВС799")
+            await reader.read_current("А123ВС000")
         with pytest.raises(OneCReadError, match="уже выполняет"):
-            await reader.read_current("А123ВС799")
+            await reader.read_current("А123ВС000")
     finally:
         backend.release.set()
         await reader.close()
@@ -266,7 +265,7 @@ async def test_explicit_register_borrows_only_an_idle_running_worker():
     backend.order_register = lambda cancelled: ("register",)
     backend.read_history = lambda plate, selected, cancelled, *, refresh: (plate, refresh)
     reader = worker(backend)
-    plate = "А123ВС799"
+    plate = "А123ВС000"
     order = OrderCandidate("00000000001", "01.12.2026 10:11:12", plate)
     verified = []
 
@@ -316,7 +315,7 @@ async def test_night_deadline_cancels_register_and_releases_worker_for_one_vehic
     backend.order_register = register
     backend.verify_register_order = lambda order, cancelled: register(cancelled)
     reader = worker(backend)
-    order = OrderCandidate("00000000001", "01.12.2026 10:11:12", "А123ВС799")
+    order = OrderCandidate("00000000001", "01.12.2026 10:11:12", "А123ВС000")
     try:
         await reader.start()
         monkeypatch.setattr(fleet_sync, "_night_budget", lambda: 0.2)
@@ -329,7 +328,7 @@ async def test_night_deadline_cancels_register_and_releases_worker_for_one_vehic
         async with asyncio.timeout(2):
             while reader._pending:
                 await asyncio.sleep(0.01)
-        assert await reader.read_current("А123ВС799") == snapshot()
+        assert await reader.read_current("А123ВС000") == snapshot()
     finally:
         await reader.close()
     assert backend.closed.is_set()
@@ -338,17 +337,17 @@ async def test_night_deadline_cancels_register_and_releases_worker_for_one_vehic
 async def test_close_cancels_inflight_work_and_preserves_thread_cleanup():
     backend = Backend(block=True)
     reader = worker(backend)
-    task = asyncio.create_task(reader.read_current("А123ВС799"))
+    task = asyncio.create_task(reader.read_current("А123ВС000"))
     await has_started(backend)
     await reader.close()
     with pytest.raises(asyncio.CancelledError):
         await task
     assert backend.closed.is_set()
     with pytest.raises(OneCReadError, match="Перезапустите"):
-        await reader.read_current("А123ВС799")
+        await reader.read_current("А123ВС000")
 
 
-@pytest.mark.parametrize("value", ["", "unknown", "А123ВС799-1234567890", None])
+@pytest.mark.parametrize("value", ["", "unknown", "А123ВС000-1234567890", None])
 async def test_invalid_expected_plate_never_opens_a_browser(value):
     backend = Backend()
     reader = worker(backend)
@@ -365,7 +364,7 @@ async def test_private_browser_errors_are_replaced_with_safe_messages(startup):
     reader = worker(backend)
     try:
         with pytest.raises(OneCReadError) as result:
-            await reader.read_current("А123ВС799")
+            await reader.read_current("А123ВС000")
         assert "secret" not in str(result.value)
         assert "private.example" not in str(result.value)
     finally:
@@ -373,7 +372,7 @@ async def test_private_browser_errors_are_replaced_with_safe_messages(startup):
     assert backend.closed.is_set()
 
 
-def payload(plate="А123ВС799"):
+def payload(plate="А123ВС000"):
     def table(kind):
         heading = "Работа" if kind == "works" else "Номенклатура"
         return {"columns": [{"index": 0, "text": heading, "visible": True}],
@@ -386,7 +385,7 @@ def payload(plate="А123ВС799"):
     }
 
 
-def browser_backend(*, plate="А123ВС799", fail_on_section=None):
+def browser_backend(*, plate="А123ВС000", fail_on_section=None):
     backend = _BrowserSession(Path("unused"), Path("unused"), "unused")
     page, frame = object(), SimpleNamespace(current=None, evaluate=lambda _, arg=None: "fallback" if arg else {})
     tabs, paths, guarded = [], [], []
@@ -422,10 +421,10 @@ def browser_backend(*, plate="А123ВС799", fail_on_section=None):
 
 def test_readonly_job_visits_only_the_three_tabs_and_removes_temporary_snapshots():
     backend, tabs, paths, guarded = browser_backend()
-    result = backend.read_current("А123ВС799", threading.Event())
+    result = backend.read_current("А123ВС000", threading.Event())
     assert tabs == ["Общие данные", "Автоработы", "Материалы заказчика"]
     assert len(guarded) == 3
-    assert result.plate == "А123ВС799"
+    assert result.plate == "А123ВС000"
     assert result.source_complete is False and result.source_identity_verified is False
     assert len(result.works) == 1 and len(result.materials) == 1
     assert all(not path.exists() and not path.parent.exists() for path in paths)
@@ -435,7 +434,7 @@ def test_readonly_job_visits_only_the_three_tabs_and_removes_temporary_snapshots
 def test_vehicle_reference_reads_general_only_and_rechecks_after_switching_tabs(changed):
     browser, tabs, _, _ = browser_backend()
     page, frame, prefix = browser._page_and_form()
-    order = OrderCandidate("0001", "01.12.2026 10:11:12", "А123ВС77", mileage=12000)
+    order = OrderCandidate("0001", "01.12.2026 10:11:12", "А123ВС00", mileage=12000)
     vehicle = f"{order.plate} - 0012345678"
     initial = {"number": order.number, "date": order.date, "form_prefix": prefix, "identity_verified": True,
                "general": {}, "native_heading": {"tab_id": "original"}}
@@ -469,7 +468,7 @@ def history_case(monkeypatch):
     page, _, _ = backend._page_and_form()
     backend._page = lambda: page
     backend.document._identity = lambda _, *, history: {"number": "TEST-001", "date": "01.02.2026 12:00:00"}
-    row = OrderCandidate("TEST-001", "01.02.2026", "А123ВС799", mileage=123456)
+    row = OrderCandidate("TEST-001", "01.02.2026", "А123ВС000", mileage=123456)
     state = SimpleNamespace(on_list=False, searches=[], opened=[], choices=OrderChoices((row,), True))
 
     def find_orders(current_page, launcher, plate, cancelled):
@@ -508,7 +507,7 @@ def test_history_newest_first_with_stable_ties_and_no_card_opened(history_case):
 async def test_plate_search_uses_history_worker_queue_and_deduplicates_full_plates(history_case, monkeypatch):
     browser, _, _, _ = history_case
     calls = []
-    variants = ["м501от797", "М501ОТ797", "m501aa77"]
+    variants = ["м501от000", "М501ОТ000", "m501aa00"]
 
     def find_plates(page, launcher, query, cancelled):
         assert page is browser._page() and launcher is browser.launcher
@@ -524,7 +523,7 @@ async def test_plate_search_uses_history_worker_queue_and_deduplicates_full_plat
         with pytest.raises(OneCReadError, match="три цифры"):
             await reader.search_plates("/history")
         assert not backend.calls
-        assert await reader.search_plates("m-501") == ("М501АА77", "М501ОТ797")
+        assert await reader.search_plates("m-501") == ("М501АА00", "М501ОТ000")
         variants.clear()
         assert await reader.search_plates("501от") == ()
         assert calls == [("М501", backend.calls[0][1]), ("501ОТ", backend.calls[0][1])]
@@ -536,7 +535,7 @@ async def test_plate_search_uses_history_worker_queue_and_deduplicates_full_plat
 def test_plate_search_rejects_the_entire_list_if_any_result_is_unrelated(history_case, monkeypatch, incorrect):
     backend, _, _, _ = history_case
     monkeypatch.setattr(sys.modules["zakaz.one_c_list"], "find_plates",
-                        lambda *_: ("М501АА77", incorrect), raising=False)
+                        lambda *_: ("М501АА00", incorrect), raising=False)
     with pytest.raises(OneCReadError, match="подтвердить номера"):
         backend.search_plates("501", threading.Event())
 
@@ -554,7 +553,7 @@ async def test_partial_search_uses_history_timeout_and_blocks_concurrent_full_hi
         with pytest.raises(OneCReadError, match="не ответила вовремя"):
             await asyncio.wait_for(reader.search_plates("м501"), timeout=1)
         with pytest.raises(OneCReadError, match="уже выполняет"):
-            await reader.history("М501ОТ797")
+            await reader.history("М501ОТ000")
     finally:
         backend.release.set()
         await reader.close()
@@ -721,7 +720,7 @@ def test_incomplete_history_requires_a_verified_pdf_and_other_reads_still_fail(l
 
 @pytest.mark.parametrize(("field", "value"), [
     ("loading", {"general"}), ("changed", "customer_materials"), ("heading", "OTHER"),
-    ("plate", "М321АА77"), ("verified", False),
+    ("plate", "М321АА00"), ("verified", False),
 ])
 def test_incomplete_history_does_not_export_ambiguous_order(loading_history_tables, field, value):
     browser, row, state = loading_history_tables
@@ -754,7 +753,7 @@ def test_incomplete_or_nonunique_history_cannot_open_even_by_selection(history_c
     backend, tabs, state, row = history_case
     rows = {
         "truncated": (row,),
-        "wrong_plate": (row, replace(row, plate="Т999ТТ77")),
+        "wrong_plate": (row, replace(row, plate="Т999ТТ00")),
         "duplicate": (row, row),
         "day_precision_overlap": (row, replace(row, date=row.date + " 14:00:00")),
     }
@@ -799,7 +798,7 @@ def test_history_material_layout_requires_consistent_ids_and_captions():
 
 async def test_worker_routes_history_and_selection_to_same_browser_thread():
     backend = Backend()
-    candidate = OrderCandidate("TEST-003", "13.10.2026", "Т123АА77")
+    candidate = OrderCandidate("TEST-003", "13.10.2026", "Т123АА00")
 
     def read_history(plate, selected, cancelled):
         backend.calls.append(("history", threading.get_ident(), selected))
@@ -809,7 +808,7 @@ async def test_worker_routes_history_and_selection_to_same_browser_thread():
     backend.read_history = read_history
     reader = worker(backend)
     try:
-        assert await reader.history("т123-aa77") == (candidate,)
+        assert await reader.history("т123-aa00") == (candidate,)
         assert await reader.history_order(candidate) == snapshot()
     finally:
         await reader.close()
@@ -821,12 +820,12 @@ async def test_finished_browser_job_is_available_when_result_is_published():
     reader = worker(backend)
     pending_when_delivered = []
     try:
-        first = asyncio.create_task(reader.read_current("А123ВС799"))
+        first = asyncio.create_task(reader.read_current("А123ВС000"))
         await has_started(backend)
         reader._job.result.add_done_callback(lambda _: pending_when_delivered.append(reader._pending))
         backend.release.set()
         await first
-        await reader.read_current("А123ВС799")
+        await reader.read_current("А123ВС000")
         assert pending_when_delivered == [False]
     finally:
         backend.release.set()
@@ -834,10 +833,10 @@ async def test_finished_browser_job_is_available_when_result_is_published():
 
 
 def test_mismatching_vehicle_stops_after_general_without_reading_other_tables():
-    backend, tabs, paths, _ = browser_backend(plate="В456ЕХ799")
+    backend, tabs, paths, _ = browser_backend(plate="В456ЕХ000")
     with pytest.raises(OneCReadError, match="другая машина") as error:
-        backend.read_current("А123ВС799", threading.Event())
-    assert "В456ЕХ799" not in str(error.value)
+        backend.read_current("А123ВС000", threading.Event())
+    assert "В456ЕХ000" not in str(error.value)
     assert tabs == ["Общие данные"]
     assert all(not path.exists() and not path.parent.exists() for path in paths)
 
@@ -845,7 +844,7 @@ def test_mismatching_vehicle_stops_after_general_without_reading_other_tables():
 def test_changing_document_error_is_sanitized_and_temporary_files_are_removed():
     backend, tabs, paths, _ = browser_backend(fail_on_section="works")
     with pytest.raises(OneCReadError) as error:
-        backend.read_current("А123ВС799", threading.Event())
+        backend.read_current("А123ВС000", threading.Event())
     assert "Автоработы" in str(error.value) and "secret" not in str(error.value)
     assert tabs == ["Общие данные", "Автоработы"]
     assert all(not path.exists() and not path.parent.exists() for path in paths)
@@ -973,7 +972,7 @@ def test_startup_preserves_tls_sandbox_and_dedicated_profile_without_inheriting_
     assert calls["context_closed"] and calls["driver_stopped"]
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Optional sandbox-capable Chromium integration")
+@pytest.mark.chrome
 def test_real_browser_reads_three_tabs_without_writes_or_retained_json(tmp_path):
     root = Path(__file__).resolve().parents[1]
     chromium = shutil.which("chromium")
@@ -1001,7 +1000,7 @@ def grid(root, headings, values):
         return '<div class="gridLine">' + ''.join('<div class="gridBox"><div class="gridBoxTitle"><div class="gridBoxText">' + str(value) + '</div></div></div>' for value in items) + '</div>'
     return '<div class="grid" id="form7_' + root + '"><div class="gridContent"><div class="gridHead">' + line(headings) + '</div><div class="gridBody">' + line(values) + '</div><div class="gridHead gridFoot">' + line(['FOOTER-SECRET'] * len(headings)) + '</div></div></div>'
 
-fields = {'ТС1':'А123ВС799 - 1234567890', 'Пробег':'123456', 'Контрагент':'Тестовый контрагент', 'ПричинаОбращения':'Тестовая причина', 'Склад':'Тестовый склад'}
+fields = {'ТС1':'А123ВС000 - 1234567890', 'Пробег':'123456', 'Контрагент':'Тестовый контрагент', 'ПричинаОбращения':'Тестовая причина', 'Склад':'Тестовый склад'}
 general = ''.join('<input id="form7_' + name + '_i0" value="' + value + '">' for name, value in fields.items())
 html = """
 <meta charset="utf-8">
@@ -1031,10 +1030,10 @@ with sync_playwright() as pw:
     backend=_BrowserSession(Path(sys.argv[3])/'unused-profile',Path(sys.argv[4]),page.url)
     backend.document,backend.launcher=_load_helpers(Path(sys.argv[4]))
     backend.context=context
-    result=backend.read_current('А123ВС799',threading.Event())
+    result=backend.read_current('А123ВС000',threading.Event())
     assert page.evaluate('window.visited')==['general','works','materials']
     assert page.evaluate('window.saved') is False
-    assert result.plate=='А123ВС799' and result.mileage==123456
+    assert result.plate=='А123ВС000' and result.mileage==123456
     assert result.works[0].price==100 and result.materials[0].quantity_actual==2
     assert result.source_row_counts_verified is True and result.source_complete is False
     serialized=result.model_dump_json()
@@ -1052,7 +1051,7 @@ with sync_playwright() as pw:
         };
         window.visited = [];
     }""")
-    result=backend.read_current('А123ВС799',threading.Event())
+    result=backend.read_current('А123ВС000',threading.Event())
     assert result.source_row_counts_verified and len(result.works)==1
     assert page.evaluate('window.visited')==['general','works','materials']
     page.evaluate("() => { openTab = window.originalOpenTab }")
@@ -1088,7 +1087,7 @@ with sync_playwright() as pw:
         body.hidden = true;
         window.visited = [];
     }""")
-    result=backend.read_current('А123ВС799',threading.Event())
+    result=backend.read_current('А123ВС000',threading.Event())
     assert page.evaluate('window.visited')==['general','works','materials']
     assert result.works[0].price==100 and result.materials[0].quantity_actual==2
     # CSS-generated labels are visible in Chrome's accessibility tree while
@@ -1102,7 +1101,7 @@ with sync_playwright() as pw:
         }
         window.visited=[];
     }""")
-    result=backend.read_current('А123ВС799',threading.Event())
+    result=backend.read_current('А123ВС000',threading.Event())
     assert page.evaluate('window.visited')==['general','works','materials']
     assert not page.evaluate('window.saved')
     def refused():
@@ -1155,7 +1154,7 @@ with sync_playwright() as pw:
     assert page.evaluate('window.opened') is True
     # Two native forms use the same page IDs but assign opposite visible
     # material roles. Both grids contain the same part under different quantities.
-    candidate = OrderCandidate('TEST-001','01.02.2026','А123ВС799')
+    candidate = OrderCandidate('TEST-001','01.02.2026','А123ВС000')
     for mirrored, empty in ((False, False), (True, False), (False, True), (True, True)):
         page.set_content(html)
         page.add_style_tag(content='.tabsItemHeader span::before{content:attr(data-caption)}.gridLineEmpty{height:20px}')

@@ -67,7 +67,7 @@ async def test_review_flags_sustained_growth_without_overwriting_1c(sessions):
 @pytest.mark.parametrize("moved", [False, True])
 async def test_queue_selects_only_latest_unread_service_that_can_change_due_result(sessions, tmp_path, moved):
     active_vin, other_vin = "ZZZAB21B2PE000503", "ZZZAB21B3PE000504"
-    former = "Х521КК777" if moved else PLATE
+    former = "Х521КК000" if moved else PLATE
     rows = [
         row("1", "10.11.2026 11:00:00", 110000, reason="ТО ДВС"),
         row("2", "13.11.2026 11:00:00", 130000, works=[("ТО ДВС", 1)]),

@@ -70,7 +70,7 @@ async def test_manual_recheck_keeps_attempt_and_delivers_verified_pdf(editing, m
     store, original = await existing_job(editing, monkeypatch)
     ctrl = editing.controller
     status = await queue_receipt(editing, editing.record)
-    assert status.text.startswith("⚠️ Требуется повторная сверка\nИсходный заказ № 324 · М123ВС77")
+    assert status.text.startswith("⚠️ Требуется повторная сверка\nИсходный заказ № 324 · М123ВС00")
     assert f"Заказ в 1С № {NUMBER}." in status.text
     assert "Не удалось повторно прочитать документ." in status.text
     data = button_data(status, RECHECK_LABEL)
@@ -124,7 +124,7 @@ async def test_manual_recheck_keeps_attempt_and_delivers_verified_pdf(editing, m
 async def test_view_original_attachment_and_return_without_enqueuing(editing, monkeypatch, kind):  # noqa: F811
     record, page = editing.record, editing.page
     if kind == "demo_service_pdf":
-        source = printed_form("ЗАКАЗ-НАРЯД № 325 от 15.12.2026", "Гос. №: М123ВС77")
+        source = printed_form("ЗАКАЗ-НАРЯД № 325 от 15.12.2026", "Гос. №: М123ВС00")
         batch = await editing.service.create_batch(42)
         page = await editing.service.add_page(42, batch.id, source, "original.pdf", expect_pdf=True)
         record = await editing.service.save_draft(

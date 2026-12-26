@@ -45,8 +45,8 @@ from zakaz.storage import (
     VehicleHistoryRow,
 )
 
-PLATE = "А123ВС77"
-OTHER = "А124ВС77"
+PLATE = "А123ВС00"
+OTHER = "А124ВС00"
 CARD = "fleet-a"
 UID = "tracker-a"
 DAY = date(2026, 11, 20)
@@ -456,17 +456,17 @@ async def test_paused_identity_coverage_follows_current_roster(sessions, seen, c
 
 
 @pytest.mark.parametrize(("objects", "verified"), [
-    ([StelsObject(UID, PLATE, "Kia A123 BC 77")], {PLATE}),
-    ([StelsObject(UID, PLATE, "Kia", "Е523ХХ77")], set()),
+    ([StelsObject(UID, PLATE, "Kia A123 BC 00")], {PLATE}),
+    ([StelsObject(UID, PLATE, "Kia", "Е523ХХ00")], set()),
     ([StelsObject(UID, PLATE, PLATE, OTHER)], set()),
     ([StelsObject(UID, PLATE, "Kia")], set()),
     ([StelsObject(UID, PLATE, PLATE), StelsObject("b", "", PLATE)], set()),
     ([StelsObject(UID, PLATE, PLATE), StelsObject("b", PLATE, OTHER)], set()),
     ([StelsObject(UID, PLATE, PLATE), StelsObject(UID, f"{OTHER} VIN XTA219010N1234567", PLATE)], set()),
-    ([StelsObject(UID, PLATE, PLATE), StelsObject("b", "A123 BC 77 VIN XTA219010N1234567", OTHER)], set()),
-    ([StelsObject(UID, PLATE, PLATE), StelsObject(UID, "A123 BC 77 VIN XTA219010N1234567", "Kia")], {PLATE}),
+    ([StelsObject(UID, PLATE, PLATE), StelsObject("b", "A123 BC 00 VIN XTA219010N1234567", OTHER)], set()),
+    ([StelsObject(UID, PLATE, PLATE), StelsObject(UID, "A123 BC 00 VIN XTA219010N1234567", "Kia")], {PLATE}),
     ([StelsObject(UID, PLATE, PLATE), StelsObject("b", f"{OTHER} VIN XTA219010N1234567", OTHER)], {PLATE}),
-    ([StelsObject(UID, PLATE, "Kia"), StelsObject(UID, "A123 BC 77 VIN XTA219010N1234567", "Kia")], set()),
+    ([StelsObject(UID, PLATE, "Kia"), StelsObject(UID, "A123 BC 00 VIN XTA219010N1234567", "Kia")], set()),
 ])
 def test_tracker_plate_and_names_must_independently_agree(objects, verified):
     assert verified_object_bindings(objects, match_objects(objects)) == verified

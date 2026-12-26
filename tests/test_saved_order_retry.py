@@ -1,6 +1,5 @@
 """A slow register must never authorize a second Save or a second click on a row."""
 
-import os
 import threading
 from contextlib import nullcontext
 from types import SimpleNamespace
@@ -16,7 +15,7 @@ from zakaz.one_c_search import OrderCandidate
 from zakaz.one_c_test_save import save_new_test_order
 from zakaz.one_c_worker import OneCReadError, _BrowserSession, _OrderFormLoading
 
-ORDER = OrderCandidate("26121580003", "15.12.2026 10:54:36", "А123ВС799")
+ORDER = OrderCandidate("26121580003", "15.12.2026 10:54:36", "А123ВС000")
 ROW = dict(number=ORDER.number, date=ORDER.date, plate=ORDER.plate)
 
 
@@ -91,7 +90,7 @@ def test_do_not_retry_an_unsafe_or_interrupted_read(lookup, kind):
     if kind == "duplicate":
         lookup.rows.return_value = register([ROW, ROW])
     if kind == "other_vehicle":
-        lookup.rows.return_value = register([dict(ROW, plate="М777КК777")])
+        lookup.rows.return_value = register([dict(ROW, plate="М777КК000")])
     if kind == "other_date":
         lookup.rows.return_value = register([dict(ROW, date="15.12.2026 10:54:35")])
     if kind in {"cancel", "different_page", "modal"}:
@@ -115,7 +114,7 @@ def test_do_not_retry_an_unsafe_or_interrupted_read(lookup, kind):
     assert lookup.opened.call_count == int(kind in {"opened", "changed_card"})
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in Chromium integration")
+@pytest.mark.chrome
 def test_register_appears_on_second_lookup_after_one_native_save(completed_editor):  # noqa: F811
     page, browser, plan = completed_editor
     page.evaluate(NATIVE_PAGING)
@@ -124,7 +123,7 @@ def test_register_appears_on_second_lookup_after_one_native_save(completed_edito
         input.onkeydown = event => {
             if (event.key !== 'Enter') return;
             if (window.queries.length) {
-                window.dataPages = [[['26112080017','20.11.2026 11:00:00','А123ВС799','7 000','','']]];
+                window.dataPages = [[['26112080017','20.11.2026 11:00:00','А123ВС000','7 000','','']]];
                 submit(event);
             } else {
                 window.queries.push(input.value);

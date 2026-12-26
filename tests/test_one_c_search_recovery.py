@@ -21,7 +21,7 @@ from zakaz.one_c_search import OrderCandidate, validated_plate
 from zakaz.one_c_worker import OneCReadError
 from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 
-OTHER = "А123ВС77"
+OTHER = "А123ВС00"
 
 
 @pytest.fixture
@@ -647,7 +647,7 @@ def test_unconfirmed_reservation_cannot_claim_later_operator_input(
     assert reserved == [target_mode]
     assert field.input_value() == ""
     field.fill(OTHER)
-    third = "В456ЕК77"
+    third = "В456ЕК00"
     for mode in ("identity", "navigationReady", "watch", "watchFresh", "watchClear"):
         assert original(field, third, mode)["state"] == "operatorSearch"
     with pytest.raises(OneCReadError, match="действующий поиск"):

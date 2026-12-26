@@ -42,9 +42,9 @@ async def store(tmp_path):
 
 async def test_archive_survives_fleet_replacement_and_keeps_distinct_vehicle_file_identities(store):
     fleet = HistoryStore(store.sessions)
-    await fleet.replace_fleet((FleetVehicle("001", "Е555ЕЕ777"), FleetVehicle("002", "В111ВВ777")))
+    await fleet.replace_fleet((FleetVehicle("001", "Е555ЕЕ000"), FleetVehicle("002", "В111ВВ001")))
     now = datetime.now(UTC)
-    await fleet.replace_current_fleet((FleetVehicle("001", "А111АА777", "Авто", "1100000001"),),
+    await fleet.replace_current_fleet((FleetVehicle("001", "А111АА000", "Авто", "1100000001"),),
                                       started_at=now)
     active_file = FILE | {"vehicle_code": "0 01"}
     assert await store.put(**active_file, parsed=ORDER) == "added"
@@ -52,10 +52,10 @@ async def test_archive_survives_fleet_replacement_and_keeps_distinct_vehicle_fil
     assert await store.put(**(FILE | {"vehicle_code": "002"})) == "added"
     assert await store.put(**(active_file | {"source_id": "file-2"})) == "added"
     assert (await store.get("002", "file-1")).registration is None
-    await fleet.replace_current_fleet((FleetVehicle("003", "Е555ЕЕ777", "Авто", "1100000003"),),
+    await fleet.replace_current_fleet((FleetVehicle("003", "Е555ЕЕ000", "Авто", "1100000003"),),
                                       started_at=now + timedelta(seconds=1))
     saved = await store.get("0 01", "file-1")
-    assert saved.content == b"original" and saved.parsed == ORDER and saved.registration == "А111АА777"
+    assert saved.content == b"original" and saved.parsed == ORDER and saved.registration == "А111АА000"
     assert saved.imported_at.utcoffset().total_seconds() == 0
     assert await store.put(**active_file) == "unchanged"
     infos = await store.list_for_vehicle("0 01")
@@ -89,8 +89,8 @@ async def test_original_versions_keep_own_parse_and_only_current_lines_are_searc
 
 
 async def test_search_distinguishes_unknown_and_zero_and_preserves_precision(store):
-    await store.put(**FILE, registration="А111АА777", parsed=ORDER)
-    assert (await store.search("гБц", registration="A111AA777", total=Decimal("1100.2500")))[0].line == ORDER.lines[0]
+    await store.put(**FILE, registration="А111АА000", parsed=ORDER)
+    assert (await store.search("гБц", registration="A111AA000", total=Decimal("1100.2500")))[0].line == ORDER.lines[0]
     assert (await store.search("bc12", kind="material"))[0].line == ORDER.lines[1]
     assert (await store.search("%_"))[0].line.section == "Заказчик"
     assert await store.search("фильтр", amount=Decimal(0)) == []

@@ -40,7 +40,7 @@ def record():
     return SimpleNamespace(
         id="12345678-1234-1234-1234-123456789012", batch_id="private-batch", version=3,
         content=Draft(
-            plate="А123ВС797", mileage=123456,
+            plate="А123ВС002", mileage=123456,
             works=[WorkLine(name="Ремонт", quantity=1, price=100, amount=100)],
             materials=[MaterialProposal(name="Материал (PART-123)", article="PART-123",
                                         quantity=1, unit="шт", source_work=0)],
@@ -51,7 +51,7 @@ def record():
 def snapshot():
     return OneCSnapshot(
         document=SnapshotDocument(number="26110180001", date="01.11.2026 12:00:00"),
-        vehicle_display="А123ВС797 private-sensitive-suffix", plate="А123ВС797", mileage=123456,
+        vehicle_display="А123ВС002 private-sensitive-suffix", plate="А123ВС002", mileage=123456,
         works=[SnapshotLine(name="Ремонт", quantity_planned=99, quantity_actual=1)],
         materials=[SnapshotLine(name="Фильтр PART-123", quantity=1, unit="шт")],
     )
@@ -183,7 +183,7 @@ def test_card_offers_only_confirm_and_correct(enabled, injected):
 async def test_comparison_is_advisory_and_does_not_change_draft(flow):
     before = flow.record.content.model_dump()
     await flow.click()
-    flow.worker.read_current.assert_awaited_once_with("А123ВС797")
+    flow.worker.read_current.assert_awaited_once_with("А123ВС002")
     assert flow.service.get_draft.await_count == 2
     assert flow.service.get_batch.await_count == 2
     text = messages(flow)[0].text

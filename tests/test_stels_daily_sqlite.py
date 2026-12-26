@@ -34,7 +34,7 @@ from zakaz.stels_recovery import load_recovery, measured_path
 from zakaz.storage import Base, ServiceMeta
 
 CARS = tuple(
-    FleetVehicle(f"V{i}", f"А{i}ВС77", "Test", f"1111111{i}", f"XTA219010N1234{i}")
+    FleetVehicle(f"V{i}", f"А{i}ВС00", "Test", f"1111111{i}", f"XTA219010N1234{i}")
     for i in range(101, 104)
 )
 

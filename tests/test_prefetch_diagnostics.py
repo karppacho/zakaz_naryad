@@ -18,7 +18,7 @@ from zakaz.one_c_worker import (
 )
 from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 
-ORDER = OrderCandidate("TEST1234567", "21.12.2026 10:11:12", "Т321ТТ77")
+ORDER = OrderCandidate("TEST1234567", "21.12.2026 10:11:12", "Т321ТТ00")
 ERROR_DETAIL = "private document details from the browser"
 
 

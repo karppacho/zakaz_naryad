@@ -18,8 +18,8 @@ from zakaz.engine_due import (
 from zakaz.engine_due_daily import _next_run, check_daily, collect_digest, engine_due_loop
 
 NOW = datetime(2026, 12, 1, 7, 30, tzinfo=UTC)  # 10:30 МСК
-DRIVE = EngineReading("drivematics", "1c:one", "А001АА77", "2026:order:1", 90_000, 100_150)
-STELS = EngineReading("stels", "1c:two", "А002АА77", "2026:order:2", 30_000, 40_185, True)
+DRIVE = EngineReading("drivematics", "1c:one", "А001АА00", "2026:order:1", 90_000, 100_150)
+STELS = EngineReading("stels", "1c:two", "А002АА00", "2026:order:2", 30_000, 40_185, True)
 
 
 @pytest.mark.parametrize(("extra", "sent"), [(-1, False), (0, False), (149, False), (150, True), (151, True)])
@@ -34,8 +34,8 @@ def test_threshold_and_source(row, extra, sent):
 
 
 def test_both_fleets_coverage_and_conflicting_identity():
-    other = replace(STELS, vehicle_key=DRIVE.vehicle_key, plate="В003ВВ77")
-    unresolved = replace(DRIVE, vehicle_key="vin:invalid", plate="В004ВВ77", issue="Уточнить карточку")
+    other = replace(STELS, vehicle_key=DRIVE.vehicle_key, plate="В003ВВ00")
+    unresolved = replace(DRIVE, vehicle_key="vin:invalid", plate="В004ВВ00", issue="Уточнить карточку")
     digest = evaluate([DRIVE, other, unresolved, STELS], {})
     assert [a.plate for a in digest.alerts] == [STELS.plate]
     assert digest.coverage == {"drivematics": (2, 2), "stels": (2, 1)}

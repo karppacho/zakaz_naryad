@@ -172,7 +172,7 @@ def test_direct_search_cannot_open_a_replaced_row(native_status_page, problem):
             if (!line || active !== 'contracts') return;
             window.changedAtMouseUp = true;
             if (problem === 'detached') line.remove();
-            if (problem === 'other-plate') line.children[3].textContent = 'В222АА799';
+            if (problem === 'other-plate') line.children[3].textContent = 'В222АА000';
             if (problem === 'filter') document.querySelector('[id*="СтрокаПоиска"]').value = '';
         }, true);
     }""", problem)

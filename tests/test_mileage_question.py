@@ -63,7 +63,7 @@ async def test_mileage_question_shows_the_last_maintenance_block(
     )
 
     assert text.split("\n\n") == [
-        f"{MILEAGE_QUESTION_TITLE}\nЗаказ №324 · М123ВС77",
+        f"{MILEAGE_QUESTION_TITLE}\nЗаказ №324 · М123ВС00",
         "На фото: 123\u202f456 км\nВ поле 1С: 123\u202f555 км",
         expected_block,
         "Ответьте на это сообщение фактическим пробегом в км.",
@@ -201,7 +201,7 @@ async def test_native_mileage_rejection_never_retries_an_unclosed_form(editing, 
     (False, False), (True, False), (True, True),
 ], ids=["before-permit", "closed", "held"])
 async def test_pdf_mileage_reply_replaces_the_estimate_not_the_printed_value(editing, after_permit, held):  # noqa: F811
-    plate, vin = "А001АА777", "X0000000000000001"
+    plate, vin = "А001АА000", "X0000000000000001"
     async with editing.service.sessions.begin() as session:
         session.add(FleetVehicleRow(code="1", plate=plate, registration=plate, model="Тестовая модель"))
     historical_mileage = 50 if after_permit else 950

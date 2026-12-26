@@ -62,7 +62,7 @@ def test_swapped_content_or_receipt_is_not_a_verified_file(tmp_path, tamper):
 
 
 @pytest.mark.parametrize("bad", [
-    {"number": "102"}, {"date": "17.11.2026 09:10:11"}, {"plate": "М501ОТ797"}, {"base": "Beta"},
+    {"number": "102"}, {"date": "17.11.2026 09:10:11"}, {"plate": "М501ОТ000"}, {"base": "Beta"},
 ])
 @pytest.mark.parametrize("when", ["form", "download", "job"])
 def test_document_identity_checked_at_each_stage(tmp_path, monkeypatch, bad, when):
@@ -86,7 +86,7 @@ def test_document_identity_checked_at_each_stage(tmp_path, monkeypatch, bad, whe
     b"not a pdf",
     printed_form(HEADING.replace("101", "102"), VEHICLE),
     printed_form(HEADING.replace("18.11", "17.11"), VEHICLE),
-    printed_form(HEADING, "Гос. №: М501ОТ797"),
+    printed_form(HEADING, "Гос. №: М501ОТ000"),
 ])
 def test_bad_pdf_content_not_saved_and_retry_rechecks_route(tmp_path, bad_pdf):
     store, job = prepare(tmp_path)

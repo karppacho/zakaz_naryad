@@ -38,7 +38,7 @@ def test_quantity_review_is_local_to_each_work_and_survives_reprocessing():
         CatalogItem(id="rear", name="Стойка задняя", article="NL009"),
         CatalogItem(id="kit", name="Комплект колодок", article="K100"),
     ])
-    original = Draft(ocr_engine="openai:test", plate="А123ВС797", mileage=9000, total=1300, works=[
+    original = Draft(ocr_engine="openai:test", plate="А123ВС002", mileage=9000, total=1300, works=[
         WorkLine(name="Замена передних стоек", quantity=2, price=300, amount=600, part_codes=["NL228"]),
         WorkLine(name="Замена задних стоек", quantity=2, price=300, amount=600, part_codes=["NL009"]),
         WorkLine(name="Замена колодок", quantity=1, price=100, amount=100, part_codes=["K100"]),
@@ -65,7 +65,7 @@ def test_quantity_review_is_local_to_each_work_and_survives_reprocessing():
 
 async def test_old_default_quantity_cannot_enter_review_or_queue(oil_chat):  # noqa: F811
     _, service, _, _, _ = oil_chat
-    draft = Draft(ocr_engine="openai:test", plate="А123ВС797", mileage=9000, total=1000, works=[
+    draft = Draft(ocr_engine="openai:test", plate="А123ВС002", mileage=9000, total=1000, works=[
         WorkLine(name="Замена стоек", quantity=2, price=500, amount=1000, part_codes=["NL228"]),
     ])
     draft = enrich_draft(draft, None)

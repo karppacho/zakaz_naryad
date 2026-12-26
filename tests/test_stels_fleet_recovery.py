@@ -32,11 +32,11 @@ HOUR = timedelta(hours=1)
 START = datetime(2026, 12, 23, 11, 15, tzinfo=UTC)  # 14:15 MSK
 LAST_FRESH = START + 6 * HOUR
 EXPIRED = LAST_FRESH + timedelta(microseconds=1)
-TAIL_CAR = FleetVehicle("R01", "А123ВС77", "Car", "1111111111", "XTA219010N1234567")
-DIRECT_CAR = FleetVehicle("R02", "В456ЕК77", "Car", "1111111112", "XTA219010N1765432")
-BETA_CAR = FleetVehicle("A01", "Е765КМ77", "Car", "1111111113", "XTA219010N1123456")
-GAMMA_CAR = FleetVehicle("M01", "М987НО77", "Car", "1111111114", "XTA219010N1654321")
-COLLISION = FleetVehicle("M02", "Х522УР77", "Car", "1111111115", "XTA219010N2234567")
+TAIL_CAR = FleetVehicle("R01", "А123ВС00", "Car", "1111111111", "XTA219010N1234567")
+DIRECT_CAR = FleetVehicle("R02", "В456ЕК00", "Car", "1111111112", "XTA219010N1765432")
+BETA_CAR = FleetVehicle("A01", "Е765КМ00", "Car", "1111111113", "XTA219010N1123456")
+GAMMA_CAR = FleetVehicle("M01", "М987НО00", "Car", "1111111114", "XTA219010N1654321")
+COLLISION = FleetVehicle("M02", "Х522УР00", "Car", "1111111115", "XTA219010N2234567")
 TAIL_UID = "tail-tracker"
 DIRECT_UID = "direct-tracker"
 

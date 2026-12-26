@@ -10,7 +10,7 @@ from zakaz.repair_attachment_plate import read_attachment_header
 from zakaz.vehicle_attachment_docx import _W
 
 ORDER = "Заказ-наряд № 111 от 10.12.2026"
-PLATE = "А123ВС777"
+PLATE = "А123ВС001"
 
 
 def extract_attachment_plate(content):
@@ -32,32 +32,32 @@ def word(*lines):
 
 @pytest.mark.parametrize("make", [word, printed_form])
 @pytest.mark.parametrize("field", [
-    "Гос. №: А123ВС777",
-    "Год выпуска: Гос.номер: А 123 ВС 777",
-    "Автомобиль : Модель гос. номер: А123ВС777 VIN: Пробег 100",
-    "Госномер: A123BC777",
+    "Гос. №: А123ВС001",
+    "Год выпуска: Гос.номер: А 123 ВС 001",
+    "Автомобиль : Модель гос. номер: А123ВС001 VIN: Пробег 100",
+    "Госномер: A123BC001",
 ])
 def test_vehicle_field_in_order_header(make, field):
-    assert extract_attachment_plate(make(ORDER, field, "Работы", "Замена А111ВС77")) == PLATE
+    assert extract_attachment_plate(make(ORDER, field, "Работы", "Замена А111ВС00")) == PLATE
 
 
 def test_docx_label_and_plate_in_separate_paragraphs():
-    assert extract_attachment_plate(word(ORDER, "Гос.номер:", "А 123 ВС 777", "Пробег:")) == PLATE
+    assert extract_attachment_plate(word(ORDER, "Гос.номер:", "А 123 ВС 001", "Пробег:")) == PLATE
 
 
 @pytest.mark.parametrize("make", [word, printed_form])
 @pytest.mark.parametrize("lines", [
-    ("Гос.номер: А123ВС777",),
-    ("Ссылка на заказ-наряд № 111", "Гос.номер: А123ВС777"),
-    (ORDER, "Автомобиль: А123ВС777"),
-    (ORDER, "Комментарий: гос.номер: А123ВС777"),
-    (ORDER, "Выполненные работы", "Гос.номер: А123ВС777"),
+    ("Гос.номер: А123ВС001",),
+    ("Ссылка на заказ-наряд № 111", "Гос.номер: А123ВС001"),
+    (ORDER, "Автомобиль: А123ВС001"),
+    (ORDER, "Комментарий: гос.номер: А123ВС001"),
+    (ORDER, "Выполненные работы", "Гос.номер: А123ВС001"),
     (ORDER, "Гос.номер: А ВС 777"),
     (ORDER, "Гос.номер: А123ВС7777"),
-    (ORDER, "Гос.номер: А123ВС777 / В111ВС77"),
-    (ORDER, "Гос.номер: А123ВС777", "Гос.номер: В111ВС77"),
-    (ORDER, "Гос.номер: А123ВС777", "Гос.номер: не читается"),
-    (ORDER, "Гос.номер: А123ВС777", "Заказ-наряд № 222 от 10.12.2026"),
+    (ORDER, "Гос.номер: А123ВС001 / В111ВС00"),
+    (ORDER, "Гос.номер: А123ВС001", "Гос.номер: В111ВС00"),
+    (ORDER, "Гос.номер: А123ВС001", "Гос.номер: не читается"),
+    (ORDER, "Гос.номер: А123ВС001", "Заказ-наряд № 222 от 10.12.2026"),
 ])
 def test_no_label_guess_ambiguous_plate_or_multiple_orders(make, lines):
     assert extract_attachment_plate(make(*lines)) is None
@@ -68,10 +68,10 @@ def test_unreadable_originals_are_not_evidence(data):
     assert extract_attachment_plate(data) is None
 
 
-@pytest.mark.parametrize("second", [None, "Гос.номер: В111ВС77", "Заказ-наряд № 222"])
+@pytest.mark.parametrize("second", [None, "Гос.номер: В111ВС00", "Заказ-наряд № 222"])
 def test_second_page_must_be_readable_and_not_conflict(second):
     writer = PdfWriter()
-    writer.append(PdfReader(BytesIO(printed_form(ORDER, "Гос.номер: А123ВС777"))))
+    writer.append(PdfReader(BytesIO(printed_form(ORDER, "Гос.номер: А123ВС001"))))
     if second is None:
         writer.add_blank_page(width=595, height=842)
     else:
@@ -82,7 +82,7 @@ def test_second_page_must_be_readable_and_not_conflict(second):
 
 
 def test_hidden_word_text_is_not_a_printed_plate():
-    with ZipFile(BytesIO(word(ORDER, "Гос.номер: А123ВС777"))) as archive:
+    with ZipFile(BytesIO(word(ORDER, "Гос.номер: А123ВС001"))) as archive:
         root = ET.fromstring(archive.read("word/document.xml"))
     field = list(root.iter(_W + "p"))[1]
     ET.SubElement(ET.SubElement(field.find(_W + "r"), _W + "rPr"), _W + "vanish")

@@ -9,10 +9,10 @@ from zakaz.one_c_fill import prepare_fill
 from zakaz.one_c_search import OrderCandidate
 from zakaz.storage import Base, FleetOrderRow, FleetVehicleRow
 
-PLATE = "К509ОН797"
+PLATE = "К509ОН000"
 VIN = "ZZZBB21B2PD000507"
 OTHER_VIN = "ZZZBB21B2PD000508"
-RAW_PLATE = "к509о?797"
+RAW_PLATE = "к509о?000"
 PLATE_WARNING = "Госномер не прочитан однозначно"
 MILEAGE_WARNING = "Пробег не прочитан однозначно"
 PRICE_WARNING = "Сверьте цену в строке рядом с полем «госномер»."
@@ -81,7 +81,7 @@ async def assert_unchanged(store, draft, *, photo=True):
 
 @pytest.mark.parametrize("vins", [(VIN,), (VIN, None, VIN)], ids=["one-order", "repeat-orders"])
 async def test_photo_recovers_one_unreadable_letter_from_unique_card_and_vin_history(store, vins):
-    await add_cards(store, PLATE, "К509ОН197")
+    await add_cards(store, PLATE, "К509ОН001")
     await add_history(store, PLATE, *vins)
     draft = partial_draft(uncertainties=[PLATE_WARNING, MILEAGE_WARNING, PRICE_WARNING])
 
@@ -105,7 +105,7 @@ async def test_photo_recovers_plate_from_order_316_despite_ocr_guesses_at_the_un
         "Госномер читается неуверенно: в середине может быть «х» или «ф».",
         WORK_WARNING,
         PLATE_WARNING,
-        "Сверьте госномер: К509ОХ797 или К509ОФ797",
+        "Сверьте госномер: К509ОХ000 или К509ОФ000",
     ])
 
     corrected = await normalize(store, draft)
@@ -135,10 +135,10 @@ async def test_photo_can_recover_plate_without_clearing_a_mixed_price_warning(st
 @pytest.mark.parametrize("plates", [
     pytest.param((), id="no-card"),
     pytest.param((PLATE, PLATE), id="two-cards-same-plate"),
-    pytest.param((PLATE, "К509ОВ797"), id="two-cards-different-plates"),
-    pytest.param(("К509ОН197",), id="different-region"),
-    pytest.param(("К508ОН797",), id="different-readable-digit"),
-    pytest.param(("К509АН797",), id="different-readable-letter"),
+    pytest.param((PLATE, "К509ОВ000"), id="two-cards-different-plates"),
+    pytest.param(("К509ОН001",), id="different-region"),
+    pytest.param(("К508ОН000",), id="different-readable-digit"),
+    pytest.param(("К509АН000",), id="different-readable-letter"),
 ])
 async def test_photo_requires_one_card_matching_every_readable_plate_position(store, plates):
     await add_cards(store, *plates)
@@ -150,9 +150,9 @@ async def test_photo_requires_one_card_matching_every_readable_plate_position(st
 
 
 @pytest.mark.parametrize("raw_plate", [
-    pytest.param("К509??797", id="two-unreadable-characters"),
-    pytest.param("К50?ОН797", id="unreadable-digit"),
-    pytest.param("К509ОН?97", id="unreadable-region"),
+    pytest.param("К509??000", id="two-unreadable-characters"),
+    pytest.param("К50?ОН000", id="unreadable-digit"),
+    pytest.param("К509ОН?00", id="unreadable-region"),
     pytest.param("К509О?", id="missing-region"),
 ])
 async def test_photo_only_recovers_one_letter_with_a_complete_region(store, raw_plate):
@@ -203,7 +203,7 @@ async def test_photo_requires_nonempty_consistent_vin_history_for_the_plate(stor
 async def test_photo_rejects_vin_seen_under_another_plate_even_outside_the_mask(store):
     await add_cards(store, PLATE)
     await add_history(store, PLATE, VIN)
-    await add_history(store, "К509ОН197", VIN)
+    await add_history(store, "К509ОН001", VIN)
     draft = partial_draft()
 
     await assert_unchanged(store, draft)
@@ -235,18 +235,18 @@ async def test_partial_plate_recovery_only_applies_to_photos(store, engine, phot
 
 
 @pytest.mark.parametrize("warning", [
-    pytest.param("Сверьте госномер: К509ОН797 или К509ОН197", id="different-region"),
+    pytest.param("Сверьте госномер: К509ОН000 или К509ОН001", id="different-region"),
     pytest.param(
-        "Госномер не прочитан однозначно. Регион может быть 197, также сверьте цену второй позиции.",
+        "Госномер не прочитан однозначно. Регион может быть 001, также сверьте цену второй позиции.",
         id="plate-first-mixed-warning",
     ),
     pytest.param(
-        "Сверьте цену второй позиции. Госномер может быть К509ОН197.",
+        "Сверьте цену второй позиции. Госномер может быть К509ОН001.",
         id="price-first-mixed-warning",
     ),
     pytest.param("Сверьте один символ VIN на фото.", id="disputed-ocr-vin"),
     pytest.param(
-        "Госномер не прочитан однозначно; сверьте цену второй позиции и регион 197.",
+        "Госномер не прочитан однозначно; сверьте цену второй позиции и регион 001.",
         id="price-and-extra-region",
     ),
     pytest.param(
@@ -265,7 +265,7 @@ async def test_partial_plate_recovery_preserves_conflicting_or_mixed_vehicle_war
 async def test_partial_plate_recovery_does_not_replace_a_complete_selected_plate(store):
     await add_cards(store, PLATE)
     await add_history(store, PLATE, VIN)
-    draft = partial_draft(plate="К509ОВ797")
+    draft = partial_draft(plate="К509ОВ000")
 
     await assert_unchanged(store, draft)
 

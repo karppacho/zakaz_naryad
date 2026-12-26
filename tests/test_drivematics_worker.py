@@ -95,7 +95,7 @@ async def test_busy_browser_does_not_open_a_tab_for_export(export_helper):
     backend.export_drivematics = browser(context).export_drivematics
     export_helper.export_cars_xlsx = lambda _context: REPORT
     reader = worker(backend)
-    read_order = asyncio.create_task(reader.read_current("А123ВС799"))
+    read_order = asyncio.create_task(reader.read_current("А123ВС000"))
     try:
         await has_started(backend)
         with pytest.raises(OneCReadError, match="уже выполняет"):

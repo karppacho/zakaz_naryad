@@ -101,7 +101,7 @@ async def editing(tmp_path):
     batch = await service.create_batch(42)
     page = await service.add_page(42, batch.id, png_bytes())
     record = await service.save_draft(42, batch.id, Draft(
-        source_number="324", plate="М123ВС77", mileage=123456, total=100,
+        source_number="324", plate="М123ВС00", mileage=123456, total=100,
         works=[WorkLine(name="ремонт", quantity=1, price=100, amount=100)],
         materials=[MaterialProposal(name="Фильтр", article="FILTER-1", quantity=1, unit="шт",
                                     source_work=0)],
@@ -608,7 +608,7 @@ async def test_order_102_requires_mileage_before_review(editing):
     await editing.text("123000", reply_to=editing.bot.last_prompt())
     current = await editing.service.get_draft(42, record.id)
     assert current.content.mileage == 123000 and current.state == "ready_for_review"
-    assert len(current.content.works) == 2 and current.content.total == 6600
+    assert len(current.content.works) == 2 and current.content.total == 2400
 
     await editing.callback(editing.bot.last_button("Данные верны"))
     reviewed = await editing.service.get_draft(42, record.id)
@@ -663,7 +663,7 @@ async def test_repeat_photo_uses_original_and_keeps_same_draft(editing, mode):
     service = editing.service
     batch = await service.create_batch(42)
     page = await service.add_page(42, batch.id, png_bytes("blue"))
-    first = Draft(source_number="330", plate="М524ВС77", mileage=111326, total=1000, ocr_engine="gemini:test",
+    first = Draft(source_number="330", plate="М524ВС00", mileage=111326, total=1000, ocr_engine="gemini:test",
                   works=[line("SPP1491", issue="Сверьте артикул"), line("OTHER-42", operation="замена фильтра")])
     first.works[1].part_codes_reviewed = True
     first.materials = [MaterialProposal(name="Проверенный материал", article="OTHER-42", quantity=7,

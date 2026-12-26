@@ -7,8 +7,8 @@ import pytest
 from zakaz.fleet_coverage import reconcile_fleet
 from zakaz.stels import StelsObject
 
-PLATE = "А123ВС797"
-OTHER_PLATE = "М456НО777"
+PLATE = "А123ВС002"
+OTHER_PLATE = "М456НО000"
 VIN = "XTA00000000123456"
 OTHER_VIN = "XTA00000000987654"
 
@@ -41,7 +41,7 @@ def coverage(target, *, drivematics=(), stels=(), peers=(), allow_suffix=True):
 
 def test_confirmed_sources_count_once_and_output_is_json_compatible():
     target = snapshot("Beta", card())
-    result = coverage(target, drivematics=[drive("A123BC797")], stels=iter([tracker()]))
+    result = coverage(target, drivematics=[drive("A123BC002")], stels=iter([tracker()]))
 
     assert result["base"] == "Beta"
     assert result["counts"]["cards"] == 1

@@ -9,7 +9,7 @@ from zakaz.odometer_evidence import EvidenceInput, list_odometer_evidence, recor
 
 VIN = "XTA219010B0001234"
 OTHER = "XWEHN512BK0001234"
-PLATE = "А123ВС799"
+PLATE = "А123ВС000"
 REPORT = datetime(2026, 12, 2, 7, tzinfo=UTC)
 ORDER_DATE = "30.11.2026 10:00:00"
 NOW = REPORT + timedelta(hours=5)
@@ -44,7 +44,7 @@ def evidence_databases(tmp_path):
             (1, REPORT.replace(tzinfo=None).isoformat(" "), "1" * 64),
         )
         db.execute("INSERT INTO drivematics_readings VALUES (?, ?, ?, ?)", (1, VIN, PLATE, 22_000))
-        db.execute("INSERT INTO drivematics_readings VALUES (?, ?, ?, ?)", (1, OTHER, "А432КЕ799", 22_010))
+        db.execute("INSERT INTO drivematics_readings VALUES (?, ?, ?, ?)", (1, OTHER, "А432КЕ002", 22_010))
     return fleet, reports
 
 

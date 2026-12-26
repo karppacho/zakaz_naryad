@@ -1,6 +1,5 @@
 """Verify automatic reuse of an already checked 1C editor without live services."""
 
-import os
 from dataclasses import replace
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -265,7 +264,7 @@ async def test_automatic_mileage_browser_wait(editing, save_reader, monkeypatch,
     assert not any("Браузер занят." in (getattr(method, "text", "") or "") for method in editing.bot.calls)
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in real Chromium integration")
+@pytest.mark.chrome
 def test_abandon_mileage_token_keeps_the_open_editor_protected(editor, tmp_path):  # noqa: F811
     from zakaz.one_c_fill_form import _NewForm
 

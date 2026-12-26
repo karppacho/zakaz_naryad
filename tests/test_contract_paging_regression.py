@@ -1,4 +1,3 @@
-import os
 from itertools import count
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,7 +15,7 @@ from zakaz.contract_check_source import (
 GRID_ID = "form1_Список"
 URL = "https://one-c.example.invalid:8443/Beta/ru/"
 ROWS = tuple(
-    (f"А{index:03d}АА777", "Колонна 1", "На линии", f"Тестовый водитель {index}")
+    (f"А{index:03d}АА000", "Колонна 1", "На линии", f"Тестовый водитель {index}")
     for index in range(1, 7)
 )
 
@@ -237,7 +236,7 @@ def test_native_pager_subprocess_yields_and_is_killed_when_cancelled(tmp_path, m
     assert processes[1].returncode == 1
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_CONTRACT_EDGE") != "1", reason="Optional isolated Edge")
+@pytest.mark.contract_edge
 def test_real_browser_dispatches_bounded_wheel_only_to_the_verified_grid():
     playwright = pytest.importorskip("playwright.sync_api")
     edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")

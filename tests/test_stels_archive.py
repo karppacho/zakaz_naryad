@@ -111,7 +111,7 @@ async def test_inflight_registry_change_is_checked_for_the_target_only(sessions,
                 return await super().list_objects()
             if target_changed:
                 return [StelsObject(UID, PLATE, VIN)]
-            return [*(await super().list_objects()), StelsObject("other", "А999АА77")]
+            return [*(await super().list_objects()), StelsObject("other", "А999АА00")]
 
     archive = ChangingRegistry()
     if target_changed:

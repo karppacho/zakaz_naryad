@@ -49,7 +49,7 @@ async def test_night_catalogues_restore_only_failed_list(store, clock, caplog, f
         events.append(base)
         if base == "Beta":
             raise OneCReadError("vehicle export failure")
-        return (FleetVehicle("001", "А101АА77", f"{base} model", "0000000001"),)
+        return (FleetVehicle("001", "А101АА00", f"{base} model", "0000000001"),)
 
     async def reconcile(history, cutoff):
         events.append("reconcile")
@@ -152,7 +152,7 @@ async def test_optional_pick_deferral_happens_after_index_and_preserves_it(store
 
     worker = SimpleNamespace(
         fleet_excel_enabled=False, pick_catalog=AsyncMock(side_effect=pick_catalog),
-        current_fleet_vehicles=AsyncMock(return_value=(FleetVehicle("001", "А101АА77", "test", "0000000001"),)),
+        current_fleet_vehicles=AsyncMock(return_value=(FleetVehicle("001", "А101АА00", "test", "0000000001"),)),
     )
     cached = fleet_sync.CachedHistoryReader(store, worker, pick_catalogs_enabled=True, fill_queue_busy=queue_busy)
     target = NIGHT_START.astimezone(fleet_sync._MOSCOW).date()

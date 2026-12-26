@@ -26,7 +26,7 @@ from zakaz.mileage_ledger import MileageLedger, StelsTrackVersion
 from zakaz.stels import StelsObject
 from zakaz.storage import Base, FleetOrderRow, VehicleHistoryRow
 
-OLD, NEW = "А123ВС777", "Х456УР799"
+OLD, NEW = "А123ВС001", "Х456УР000"
 OLD_CODE, NEW_CODE = "001", "002"
 OLD_VIN, NEW_VIN = "XTA219010N1234567", "XTA219010N1765432"
 UID = "tracker-7"
@@ -198,7 +198,7 @@ async def test_conflicts_or_stale_snapshot_do_not_release_the_previous_owner(reg
             session.add(StelsBindingPeriod(plate=NEW, uid="manual", vehicle_code=NEW_CODE,
                                            valid_from=START, basis="manual installation"))
         if reason == "uid-owner-collision":
-            session.add(MileageVehicle(plate="А111АА777", uid=UID, vehicle_code="009",
+            session.add(MileageVehicle(plate="А111АА000", uid=UID, vehicle_code="009",
                                        since=START.date(), checked_at=CHECKED, status="tracked"))
 
     assert await _release(sessions) == set()
@@ -275,7 +275,7 @@ async def test_resolver_releases_uid_before_claim_and_rejects_stale_registries(r
 
 
 async def _free_previous_target(sessions, observations):
-    third = "А111АА777"
+    third = "А111АА000"
     code = "003"
     vin = "XTA219010N1198765"
     old_uid = "old-target-device"

@@ -109,14 +109,14 @@ async def test_both_known_oils_replace_empty_kits_and_preserve_totals(monkeypatc
 async def test_no_standard_requires_confirmation_even_with_printed_oil(monkeypatch):
     monkeypatch.setattr(service_oils, "lookup_oil", AsyncMock(return_value=None))
     row = MaterialProposal(name=MOTOR.name, photo_oil_kind="engine", quantity=5, unit="л", source="photo_oil")
-    draft = photo("ТО ДВС", materials=[row], plate="А123АА777")
+    draft = photo("ТО ДВС", materials=[row], plate="А123АА000")
     assert await apply_service_oils(None, draft) == ("engine",)
     assert "service_oil_missing" in {i.code for i in validate_draft(draft)}
     apply_oil_answer(draft, "engine", MOTOR)
     assert not pending_oils(draft)
     assert await apply_service_oils(None, draft) == ()
     assert len(draft.materials) == 1
-    draft.plate = "А222АА777"
+    draft.plate = "А222АА000"
     assert await apply_service_oils(None, draft) == ("engine",)
     assert not draft.service_oil_answers
 
@@ -223,7 +223,7 @@ async def test_repeat_engine_preserves_printed_and_confirmed_order_volume(monkey
     monkeypatch.setattr(service_oils, "order_oil_scope", AsyncMock(return_value="oil-scope"))
     printed = MaterialProposal(name=MOTOR.name, quantity=4, unit="л", source="photo_oil",
                                photo_oil_kind="engine")
-    draft = photo("ТО ДВС", materials=[printed], plate="А123АА777", source_date=date(2026, 12, 1))
+    draft = photo("ТО ДВС", materials=[printed], plate="А123АА000", source_date=date(2026, 12, 1))
     draft.works[0].quantity = Decimal(2)
     assert await apply_service_oils(None, draft, catalog=catalog) == ("engine",)
     assert documented_oils(draft, "engine") == [draft.materials[0]]
@@ -247,7 +247,7 @@ async def test_repeat_engine_rechecks_answer_after_order_binding_changes(monkeyp
     monkeypatch.setattr(service_oils, "order_oil_options", options)
     scope = "new-scope" if binding_changed == "scope" else "oil-scope"
     monkeypatch.setattr(service_oils, "order_oil_scope", AsyncMock(return_value=scope))
-    draft = photo("ТО ДВС", plate="А123АА777", source_date=date(2026, 12, 1))
+    draft = photo("ТО ДВС", plate="А123АА000", source_date=date(2026, 12, 1))
     draft.works[0].quantity = Decimal(2)
     apply_oil_answer(draft, "engine", replace(option, litres=Decimal("3.5")))
     if binding_changed == "date":
@@ -267,7 +267,7 @@ async def test_confirm_conflicting_document_only_for_this_order_and_preserve_ori
     monkeypatch.setattr(service_oils, "lookup_oil", AsyncMock(return_value=MOTOR))
     original = MaterialProposal(name="Масло моторное другое", quantity=4, unit="л", source="photo_oil",
                                 photo_oil_kind="engine")
-    draft = photo("ТО ДВС", materials=[original], plate="А123АА777", model="VAZ Granta")
+    draft = photo("ТО ДВС", materials=[original], plate="А123АА000", model="VAZ Granta")
     assert await apply_service_oils(None, draft) == ("engine",)
     assert draft.materials == [original]
     apply_oil_answer(draft, "engine", MOTOR)

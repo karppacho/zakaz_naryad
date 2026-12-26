@@ -24,7 +24,7 @@ def photo_order():
         )
 
     return enrich_draft(Draft(
-        source_number="329", plate="М123ВС77", mileage=123456, total=0, ocr_engine="openai:test",
+        source_number="329", plate="М123ВС00", mileage=123456, total=0, ocr_engine="openai:test",
         works=[work("(BR.F.2.13)", FILTER.article), work("замена помпа (BR.WP.1.27)", PUMP.article)],
     ), CATALOG)
 

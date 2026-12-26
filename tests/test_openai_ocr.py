@@ -144,11 +144,11 @@ def response(document):
 
 
 @pytest.mark.parametrize(("alternatives", "plate_warning"), [
-    (["A123BC77"], None), (["А123ВС177"], "Сверьте госномер: А123ВС77 или А123ВС177"),
+    (["A123BC00"], None), (["А123ВС003"], "Сверьте госномер: А123ВС00 или А123ВС003"),
 ])
 def test_responses_api_preserves_source_values_in_a_reviewable_draft(monkeypatch, photo, alternatives, plate_warning):
     document = {
-        "source_number": "324", "source_date": "2026-10-15", "plate_raw": "а123вс77",
+        "source_number": "324", "source_date": "2026-10-15", "plate_raw": "а123вс00",
         "vin": None, "model": None, "mileage": None, "total": "0.00",
         "plate_alternatives": alternatives,
         "uncertainties": [
@@ -199,7 +199,7 @@ def test_responses_api_preserves_source_values_in_a_reviewable_draft(monkeypatch
     )
     draft = draft_from_ocr(create_recognizer(settings).recognize(photo), page_id="page-1")
     assert draft.ocr_engine == "openai:gpt-5.4-mini"
-    assert draft.source_number == "324" and draft.plate == "А123ВС77"
+    assert draft.source_number == "324" and draft.plate == "А123ВС00"
     assert draft.uncertainties == ["Количество не читается"] + ([plate_warning] if plate_warning else [])
     assert draft.total == Decimal("0.00") and draft.mileage is None
     work, = draft.works
@@ -212,13 +212,13 @@ def test_responses_api_preserves_source_values_in_a_reviewable_draft(monkeypatch
 @pytest.mark.parametrize(("alternatives", "notes", "expected"), [
     ([], [], ["Госномер прочитан неуверенно."]),
     ([], ["Госномер прочитан неуверенно."], ["Госномер прочитан неуверенно."]),
-    (["А123ВС177"], [], ["Сверьте госномер: А123ВС77 или А123ВС177"]),
-    ([], ["Госномер: регион 77 или 177."], ["Госномер: регион 77 или 177.", "Госномер прочитан неуверенно."]),
+    (["А123ВС003"], [], ["Сверьте госномер: А123ВС00 или А123ВС003"]),
+    ([], ["Госномер: регион 00 или 003."], ["Госномер: регион 00 или 003.", "Госномер прочитан неуверенно."]),
 ])
 def test_plate_confidence_is_separate_from_concrete_readings(photo, alternatives, notes, expected):
     reader = openai_ocr.OpenAIOCR(SecretStr(KEY), "offline")
     reader._request = lambda *_: response({
-        "source_number": "123", "source_date": None, "plate_raw": "а123вс77",
+        "source_number": "123", "source_date": None, "plate_raw": "а123вс00",
         "vin": None, "model": None, "mileage": 100000, "total": "0.00", "works": [],
         "plate_alternatives": alternatives, "plate_low_confidence": True,
         "uncertainties": ["Проверить цену", *notes],
@@ -234,7 +234,7 @@ def test_openai_preserves_candidate_plates_when_the_primary_reading_is_incomplet
     document = {
         "source_number": "308", "source_date": "2026-10-15", "plate_raw": "P68?YM79?",
         "vin": None, "model": None, "mileage": 100000, "total": "0.00",
-        "plate_alternatives": ["p506ym797", "Р506УМ197"], "uncertainties": [script, vin],
+        "plate_alternatives": ["p506ym000", "Р506УМ001"], "uncertainties": [script, vin],
         "works": [],
     }
 
@@ -250,7 +250,7 @@ def test_openai_preserves_candidate_plates_when_the_primary_reading_is_incomplet
     assert draft.uncertainties == [
         script,
         "Госномер не прочитан однозначно",
-        "Сверьте госномер: Р506УМ797 или Р506УМ197",
+        "Сверьте госномер: Р506УМ000 или Р506УМ001",
     ]
 
 
@@ -272,9 +272,9 @@ def test_photo_service_note_requires_an_independent_code_column(
     warning = (f"В строке ТО ДВС trailing «{tail}» после (FA2517) читается, "
                "но неясно, является ли это отдельным артикулом или частью записи.")
     document = {
-        "source_number": "305", "source_date": "2026-10-15", "plate_raw": "а123вс77",
+        "source_number": "305", "source_date": "2026-10-15", "plate_raw": "а123вс00",
         "vin": None, "model": None, "mileage": 125000, "total": "800.00",
-        "plate_alternatives": ["А123ВС177"],
+        "plate_alternatives": ["А123ВС003"],
         "uncertainties": [warning, "Сомнение касается FC2887, а не 5050."],
         "works": [{
             "name": name, "reason_name": "ТО ДВС", "quantity": "1", "price": "800.00",
@@ -296,7 +296,7 @@ def test_photo_service_note_requires_an_independent_code_column(
     assert (work.name, work.price, work.amount, work.part_codes) == (name, 800, 800, expected_articles)
     assert work.column_part_codes == actual_columns
     assert draft.uncertainties == [
-        *expected_warnings, "Сомнение касается FC2887, а не 5050.", "Сверьте госномер: А123ВС77 или А123ВС177",
+        *expected_warnings, "Сомнение касается FC2887, а не 5050.", "Сверьте госномер: А123ВС00 или А123ВС003",
     ]
     enriched = enrich_draft(draft, None)
     assert [row.article for row in enriched.materials] == expected_articles

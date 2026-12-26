@@ -225,7 +225,7 @@ async def test_conflicting_retry_receipt_never_replays_pilot(tmp_path, channel, 
     from zakaz.contract_check_preflight import check_pilot_readiness
 
     bot, cfg, _ = channel
-    rows = [_row(f"С{i:03}АА777", number=f"Номер-{i}") for i in range(101, 131)]
+    rows = [_row(f"С{i:03}АА000", number=f"Номер-{i}") for i in range(101, 131)]
     _save(tmp_path, custom={"Gamma": rows})
     log = DeliveryLog(tmp_path)
     assert check_pilot_readiness(tmp_path, settings=cfg, now=NOW).local_ready

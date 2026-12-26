@@ -11,7 +11,7 @@ from zakaz.service import ConflictError, PermissionDenied
 
 
 def source():
-    return Draft(source_number="test", plate="А123ВС777", mileage=1000, total=700,
+    return Draft(source_number="test", plate="А123ВС001", mileage=1000, total=700,
                  works=[WorkLine(name="Работа правая", quantity=1, price=500, amount=500),
                         WorkLine(name="Совмещённая работа", quantity=1, price=200, amount=200)])
 

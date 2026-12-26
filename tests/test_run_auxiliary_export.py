@@ -243,7 +243,7 @@ def test_real_parser_trace_before_generic_register_error(problem, expected, caps
     finally:
         sys.settrace(previous)
     output = capsys.readouterr().out
-    assert not any(token in output for token in ("PRIVATE", "SECRET", "10001", "10002", "А123ВС77", "XTA12345678901234"))
+    assert not any(token in output for token in ("PRIVATE", "SECRET", "10001", "10002", "А123ВС00", "XTA12345678901234"))
     assert expected in re.sub(r" (\d+) (ValueError|ContractSourceError) ", r" \2 ", output)
     if problem == "ok":
         assert output.count("journal file rows 2") == 1

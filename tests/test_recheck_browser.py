@@ -1,5 +1,4 @@
 """Fresh tab, native document identity and all three supported grids, without production pages."""
-import os
 import threading
 from contextlib import nullcontext
 from dataclasses import replace
@@ -17,7 +16,7 @@ from zakaz.one_c_recheck import recheck_order, verify_saved_grids
 from zakaz.one_c_recheck_card import inspect_recheck_card
 from zakaz.one_c_worker import OneCReadError, _BrowserSession
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in browser check")
+pytestmark = pytest.mark.chrome
 NUMBER = "26112080017"
 DATE = "20.11.2026 11:00:00"
 

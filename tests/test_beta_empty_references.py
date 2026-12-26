@@ -1,6 +1,5 @@
 """Use isolated Chromium forms to verify empty warehouse and station in Beta."""
 
-import os
 from dataclasses import replace
 from unittest.mock import Mock
 
@@ -21,7 +20,7 @@ from zakaz.one_c_recheck_card import inspect_recheck_card
 from zakaz.one_c_test_save import save_new_test_order
 from zakaz.one_c_worker import OneCReadError
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1", reason="Opt-in browser check")
+pytestmark = pytest.mark.chrome
 REFERENCES = ("Склад", "СтанцияТехОбслуживания")
 
 

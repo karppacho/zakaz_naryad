@@ -15,7 +15,7 @@ from zakaz.google_sheets import _HEADERS
 from zakaz.one_c_search import OrderCandidate
 
 PERIOD = Period(date(2026, 12, 1), date(2026, 12, 22))
-PLATE = "А123ВС777"
+PLATE = "А123ВС001"
 
 
 def source(tmp_path, base="Beta"):
@@ -33,7 +33,7 @@ def source(tmp_path, base="Beta"):
     orders = (
         OrderCandidate("001", "01.12.2026", PLATE, total=Decimal("0"), reason="Нулевой"),
         OrderCandidate("002", "22.12.2026 23:59:59", PLATE, total=Decimal("42.15"), reason="=Текст"),
-        OrderCandidate("003", "20.12.2026", "В111АА777", reason="#N/A"),
+        OrderCandidate("003", "20.12.2026", "В111АА000", reason="#N/A"),
         OrderCandidate("004", "12.12.2026", ""),
     )
     with store.attempt("register") as (attempt, started):

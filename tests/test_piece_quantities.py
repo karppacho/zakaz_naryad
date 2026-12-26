@@ -70,7 +70,7 @@ AKPP_FILTERS = CatalogSnapshot(source_sha256="b" * 64, items=[
 ])
 def test_akpp_parts_list_gives_one_of_each_filter_in_the_fill_plan(order, name, count):
     codes = ("37S40060", "CRT1023KIT") if order in {"794", "797"} else ()
-    raw = photo(name, *codes, quantity=count, source_number=order, plate="А123ВС797", mileage=123456, total=2500)
+    raw = photo(name, *codes, quantity=count, source_number=order, plate="А123ВС002", mileage=123456, total=2500)
     raw.works[0].price = Decimal(2500) / count
     raw.works[0].amount = 2500
     raw.materials = [MaterialProposal(name="Масло АКПП", source_work=0, quantity=7, unit="л",
@@ -410,7 +410,7 @@ SLASH_ENGINE_WORK = "то двс (BR.F.2.13)/(FA258)7777"
 
 @pytest.mark.parametrize(("name", "order"), [(ENGINE_WORK, "310"), (SLASH_ENGINE_WORK, "311")])
 def test_engine_service_fills_one_of_each_documented_filter(name, order):
-    raw = photo(name, quantity=2, source_number=order, plate="А123ВС797", mileage=123456, total=1000)
+    raw = photo(name, quantity=2, source_number=order, plate="А123ВС002", mileage=123456, total=1000)
     raw.works[0].price = 500
     raw.works[0].amount = 1000
     raw.materials = [MaterialProposal(name="Масло моторное SAE 5W-40", source_work=0,
@@ -769,7 +769,7 @@ async def test_restart_repairs_an_open_legacy_piece_without_changing_reviewed_an
         catalog = {"engine": FILTER_STOCK, "gearbox": AKPP_FILTERS,
                    "bearing": GENERAL_STOCK, "timing": TIMING_STOCK}[kind]
         await CatalogStore(service.sessions).replace("materials", catalog, expected_count=len(catalog.items))
-        fields = dict(plate="А123ВС797", mileage=123456, total=1000)
+        fields = dict(plate="А123ВС002", mileage=123456, total=1000)
         if kind == "engine":
             raw = retained_engine_filters(**fields)
             for material in raw.materials:

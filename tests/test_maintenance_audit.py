@@ -24,7 +24,7 @@ SERVICE = MileageReading("event-a", NOW - timedelta(days=60), NOW - timedelta(da
                          10_000, False, ("engine", "gearbox"), True)
 LAST = MileageReading("event-b", ORDER_DATE, GPS_FROM, 20_150, True, (), True)
 HISTORY = ReadingHistory((SERVICE, LAST), ())
-ALERT = EngineAlert("stels", "1c:1", "А001АА77", "event-a", 10_000, 20_150, 150,
+ALERT = EngineAlert("stels", "1c:1", "А001АА00", "event-a", 10_000, 20_150, 150,
                     "invite", one_c_date="2026-12-20")
 
 
@@ -134,7 +134,7 @@ def test_aggregate_does_not_expose_identifiers_and_counts_both_units_once():
     coverage = ExportCoverage(NOW - timedelta(hours=1), 2, 2, 2, 0)
     other = replace(ALERT, unit="gearbox", interval_km=10_000)
     result = audit._summarize(
-        [(ALERT, "register"), (other, "register"), (replace(ALERT, plate="В002ВВ77", vehicle_key="1c:2",
+        [(ALERT, "register"), (other, "register"), (replace(ALERT, plate="В002ВВ00", vehicle_key="1c:2",
                                                          action="verify"), "gps_partial")],
         checked_at=NOW, register_at=NOW - timedelta(hours=12), coverage=coverage,
         missing_times=2, standards=2, missing_intervals=("Test Automatic",),

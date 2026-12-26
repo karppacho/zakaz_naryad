@@ -282,7 +282,7 @@ def _output_draft(draft: Draft, output: Path | None) -> None:
     result = {
         "draft": draft.model_dump(mode="json"),
         "issues": [issue.model_dump() for issue in validate_draft(draft)],
-        "one_c_status": "not_connected; no_write_implemented",
+        "one_c_status": "not_used_in_parse",
     }
     if output:
         _write_json(output, result)
@@ -793,5 +793,13 @@ def draft_confirm_work(
     _output_draft(record.content, None)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    # Redirected streams on Windows may use a legacy code page without Cyrillic.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
     app()
+
+
+if __name__ == "__main__":
+    main()

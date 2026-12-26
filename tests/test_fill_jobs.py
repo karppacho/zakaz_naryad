@@ -564,7 +564,7 @@ async def test_exact_photo_repeat_reports_verified_number_after_original_is_arch
     assert await store.finish(claimed, "worker", "done", "Записано", saved_number="26120380059")
     if not submitted_before_original_completed:
         await store.clear_queue(200, (await store.preview_clear(200)).token)
-        edited = content.model_copy(update={"plate": "Х518ОА797"})
+        edited = content.model_copy(update={"plate": "Х518ОА000"})
         await service.replace_draft(*original_key, edited)
     async with service.sessions.begin() as session:
         (await session.get(Batch, batch.id)).state = "archived"
@@ -604,7 +604,7 @@ async def test_exact_photo_guard_does_not_disclose_a_number_without_matching_ver
         assert await store.finish(claimed, "worker", "uncertain", "Нет ответа")
     else:
         assert await store.finish(claimed, "worker", "done", "Записано", saved_number="26120480005")
-    changes = {"different_document": {"source_number": "323"}, "different_vehicle": {"plate": "Х517УЕ797"}}
+    changes = {"different_document": {"source_number": "323"}, "different_vehicle": {"plate": "Х517УЕ000"}}
     repeat_content = content.model_copy(update=changes.get(difference, {}))
     owner = 300 if difference == "owner" else 200
     _, _, repeat = await stored_draft(service, owner=owner, content=repeat_content)
@@ -641,7 +641,7 @@ async def test_first_upload_uses_ordinary_intake_without_proof_of_archived_save(
         if difference == "no_plan":
             job.prepared_plan = None
         elif difference == "other_saved_vehicle":
-            job.prepared_plan = {**plan, "header": {**plan["header"], "plate": "Х517УЕ797"}}
+            job.prepared_plan = {**plan, "header": {**plan["header"], "plate": "Х517УЕ000"}}
     owner = 300 if difference == "owner" else 200
     other_batch = await service.create_batch(owner)
     data = image_bytes("black") if difference == "other_bytes" else image_bytes()
@@ -679,12 +679,12 @@ async def test_preclick_guard_rechecks_current_draft_and_lease(service, change):
     pytest.param("save", "history", id="save-new-vin-link"),
 ])
 async def test_photo_plate_evidence_is_rechecked_before_review_begin_and_save(service, stage, change):  # noqa: F811
-    plate, vin, model = "А123ВС797", "XTA219010B0001234", "Lada Granta"
+    plate, vin, model = "А123ВС002", "XTA219010B0001234", "Lada Granta"
     await add_plate_cards(service, fleet=[("1", plate, model)])
     history = HistoryStore(service.sessions)
     await history.save_history(plate, (OrderCandidate("1", "12.11.2026", plate, vin=vin),))
     source = complete_draft().model_copy(update={
-        "plate": None, "plate_raw": "А123В?797", "vin": vin, "ocr_engine": "openai:test",
+        "plate": None, "plate_raw": "А123В?002", "vin": vin, "ocr_engine": "openai:test",
         "uncertainties": ["Госномер не прочитан однозначно"],
     })
     _, _, record = await stored_draft(service, content=source)
@@ -695,9 +695,9 @@ async def test_photo_plate_evidence_is_rechecked_before_review_begin_and_save(se
 
     async def invalidate_match():
         if change == "catalogue":
-            await add_plate_cards(service, fleet=[("2", "А123ВТ797", model)])
+            await add_plate_cards(service, fleet=[("2", "А123ВТ002", model)])
         else:
-            other_plate = "А123ВС197"
+            other_plate = "А123ВС004"
             await history.save_history(other_plate, (OrderCandidate("2", "13.11.2026", other_plate, vin=vin),))
 
     if stage == "review":

@@ -22,7 +22,7 @@ from zakaz.contract_check_source import (
 )
 
 ACCESS = ContractAccess(chat_id=321, version="v1", bases=frozenset(BASES), confirmed=True)
-PLATE = "С111АА777"
+PLATE = "С111АА000"
 FIRST = "Парк 1"
 SECOND = "Парк 2"
 DEBT = "Служебное примечание для проверки"
@@ -124,7 +124,7 @@ def test_short_text_is_complete_in_single_xlsx_caption_and_rights_are_independen
 
 
 def test_columns_overlap_without_foreign_rows_totals_or_files(tmp_path):
-    hidden = _row("А234ВВ77", SECOND, "Закрытый Водитель", number="ЧУЖОЙ")
+    hidden = _row("А234ВВ00", SECOND, "Закрытый Водитель", number="ЧУЖОЙ")
     ids = _save(tmp_path, custom={"Alpha": [_row(), hidden]})
     access = replace(ACCESS, bases=frozenset({"Beta"}), columns=frozenset({
         _column(FIRST), _column(FIRST, base="Beta"),
@@ -133,7 +133,7 @@ def test_columns_overlap_without_foreign_rows_totals_or_files(tmp_path):
     assert package.open_count == package.new_count == 2 and not package.documents
     assert package.text.count(PLATE) == 2
     assert "Beta" in package.text and "Alpha" in package.text
-    for text in ("Gamma", "А234ВВ77", SECOND, "Закрытый", "ЧУЖОЙ", "СКРЫТЫЙ"):
+    for text in ("Gamma", "А234ВВ00", SECOND, "Закрытый", "ЧУЖОЙ", "СКРЫТЫЙ"):
         assert text not in package.text and text not in package.caption
     with pytest.raises(ValueError):
         _build(tmp_path, ids=ids, access=access, include_xlsx=True)
@@ -209,7 +209,7 @@ def test_workbook_failure_does_not_expose_source_text_or_require_recollection(tm
 
 @pytest.mark.parametrize("xlsx", [False, True])
 def test_long_text_keeps_last_case_and_does_not_expose_extra_fields(tmp_path, xlsx):
-    rows = [_row(f"С{i:03}АА777", number=f"Номер-{i}") for i in range(101, 131)]
+    rows = [_row(f"С{i:03}АА000", number=f"Номер-{i}") for i in range(101, 131)]
     ids = _save(tmp_path, custom={"Gamma": rows})
     result = _build(tmp_path, ids=ids, include_xlsx=xlsx)
     assert len(result.text.encode("utf-16-le")) // 2 > 4096

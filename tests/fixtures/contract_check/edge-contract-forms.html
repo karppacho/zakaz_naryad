@@ -35,15 +35,15 @@
     const firstDriver = direct ? `Водитель ${kind} Первый` : "Петров Петр";
     const statusColumns = ["Гос. номер", "Подразделение", "Статус", "Водитель"];
     const statuses = [
-        ["А123ВС799", "Подразделение А", "На линии", firstDriver],
-        ["В222АА799", "Подразделение Б", "На линии", "Васильев Василий"],
-        ["В333АА799", "Подразделение В", "На линии", "Тест С"],
+        ["А123ВС000", "Подразделение А", "На линии", firstDriver],
+        ["В222АА000", "Подразделение Б", "На линии", "Васильев Василий"],
+        ["В333АА000", "Подразделение В", "На линии", "Тест С"],
     ];
     const contractColumns = [
         "Номер", "Дата", "Статус", "ТС", "Водитель", "Начало действия", "Окончание действия",
     ];
     const contracts = [
-        ["03-12-504", "01.01.2020 10:11:12", "Действующий", "А123ВС799",
+        ["03-12-504", "01.01.2020 10:11:12", "Действующий", "А123ВС000",
             firstDriver, "01.01.2020", direct ? "08.12.2040" : "03.12.2020"],
     ];
     if (direct) {
@@ -63,9 +63,9 @@
         for (let i = 1; i <= 25; i++) contracts.push([`Other-${i}`, ...contracts[0].slice(1)]);
     } else if (contractFallback) {
         const [date, status, , , start, end] = contracts[0].slice(1);
-        contracts.push(["03-12-822", date, status, "В222АА799", "Васильев Василий", start, end]);
+        contracts.push(["03-12-822", date, status, "В222АА000", "Васильев Василий", start, end]);
         for (let i = 1; i <= 69; i++) {
-            contracts.push([`Fallback-${i}`, date, status, "В111ВВ799", "Другая запись", start, end]);
+            contracts.push([`Fallback-${i}`, date, status, "В111ВВ000", "Другая запись", start, end]);
         }
     } else if (contractWithoutHighlight) {
         contracts.push(["03-12-820", ...contracts[0].slice(1)]);

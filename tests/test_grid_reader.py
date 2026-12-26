@@ -2,7 +2,6 @@
 
 import importlib.util
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -337,10 +336,7 @@ def test_failed_atomic_write_preserves_existing_files(reader, kit, tmp_path, mon
     assert not list(first.parent.glob("*.tmp"))
 
 
-@pytest.mark.skipif(
-    os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-    reason="Opt-in real Chromium check: ZAKAZ_RUN_BROWSER_CHECK=1",
-)
+@pytest.mark.chrome
 def test_actual_browser_div_grid_keeps_alignment_and_excludes_private_scopes(tmp_path, kit):
     chromium = kit.find_chrome() if sys.platform == "win32" else shutil.which("chromium")
     python = sys.executable if sys.platform == "win32" else sys._base_executable

@@ -67,7 +67,7 @@ def test_compare_cli_reads_two_xlsx_files(tmp_path):
         workbook = Workbook()
         workbook.active.append(["VIN", "Пробег", "Номер", "Модель"])
         workbook.active.append([VIN, km, "А000АА00", "Модель"])
-        workbook.active.append([OTHER_VIN, 500, "А111АА11", "Другая модель"])
+        workbook.active.append([OTHER_VIN, 500, "А111АА01", "Другая модель"])
         workbook.save(path)
 
     runner = CliRunner()

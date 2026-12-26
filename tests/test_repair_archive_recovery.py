@@ -27,7 +27,7 @@ from zakaz.vehicle_attachments import (
 
 DAY = date(2026, 3, 5)
 NOW = datetime(2026, 3, 5, tzinfo=UTC)
-PLATE, OTHER = "А123ВС77", "М501ОТ797"
+PLATE, OTHER = "А123ВС00", "М501ОТ000"
 CONTENT = b"%PDF-1.6 test"
 TOTAL = Decimal(120)
 ORDER = AttachmentParse("parsed", (AttachmentLine("work", "Осмотр", amount=TOTAL),), "88", DAY, TOTAL)
@@ -55,7 +55,7 @@ async def _export(store, *register):
     return await load_archive_repair_export(store, checked_at=NOW, register=register)
 
 
-@pytest.mark.parametrize("printed", [PLATE, OTHER, None, "М111ММ77"])
+@pytest.mark.parametrize("printed", [PLATE, OTHER, None, "М111ММ00"])
 async def test_one_binary_on_two_cars_only_an_explicit_match_resolves_it(archive, monkeypatch, printed):
     store, files = archive
     await _put(files, OTHER, ORDER)

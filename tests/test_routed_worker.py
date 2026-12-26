@@ -21,7 +21,7 @@ from zakaz.one_c_worker import (
 )
 
 ORIGIN = "https://one-c.example.invalid:8443"
-PLATE = "А123ВС799"
+PLATE = "А123ВС000"
 ORDER = OrderCandidate("26121580001", "15.12.2026 10:00:00", PLATE)
 
 

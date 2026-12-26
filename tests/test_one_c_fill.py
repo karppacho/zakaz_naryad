@@ -29,15 +29,15 @@ from zakaz.one_c_worker import OneCReadError
     ("BELGEE X70", "Geely Atlas", False),
 ])
 def test_vehicle_model_in_header_before_save(selected_model, reread_model, matches):
-    plan = prepare_fill(Draft(plate="А123ВС799", model="Фото"))
+    plan = prepare_fill(Draft(plate="А123ВС000", model="Фото"))
     vehicle = _VehicleSelection((plan.header.plate, ""), selected_model)
     check = next(check for _, suffix, check in _header_checks(plan.header, vehicle) if suffix == "Модель")
     assert check(reread_model) is matches
 
 
 def test_legacy_approved_oil_plan_guards_the_model_used_to_select_stock():
-    draft = Draft(plate="А123ВС799", model="Geely Atlas",
-                  service_oil_vehicle=("А123ВС799", "", "BELGEE X70"),
+    draft = Draft(plate="А123ВС000", model="Geely Atlas",
+                  service_oil_vehicle=("А123ВС000", "", "BELGEE X70"),
                   materials=[MaterialProposal(name="Масло ДВС", source="service_oil:engine", quantity=4, unit="л")])
     plan = prepare_fill(draft)
     assert plan.header.model == "Geely Atlas"
@@ -47,7 +47,7 @@ def test_legacy_approved_oil_plan_guards_the_model_used_to_select_stock():
     payload["header"].pop("material_vehicle_model")
     assert validate_pdf_payload(draft, payload, "preview") == plan
     assert "material_vehicle_model" not in payload["header"]
-    payload["header"]["plate"] = "А123ВС99"
+    payload["header"]["plate"] = "А123ВС08"
     with pytest.raises(OneCReadError, match="Госномер изменился после подбора масла"):
         validate_pdf_payload(draft, payload, "preview")
 
@@ -62,7 +62,7 @@ def test_supplier_draft_cannot_get_previous_contractors_requisites(draft):
 
 
 def test_demo_service_pdf_prepares_zero_order_and_preserves_source_costs():
-    draft = Draft(ocr_engine="pdf:demo_service", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС797",
+    draft = Draft(ocr_engine="pdf:demo_service", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС002",
                   mileage=1000, total=185, works=[
                       WorkLine(name="Тестовая работа", quantity=2, price=80, amount=160, list_price=100, discount=40)
                   ], materials=[MaterialProposal(name="Масло", article="A12", quantity=Decimal("2.5"),
@@ -117,7 +117,7 @@ def test_demo_service_pdf_prepares_zero_order_and_preserves_source_costs():
     ("Снятие защиты ДВС", True, False),
 ])
 def test_record_supplier_uses_performed_works_even_with_an_unrelated_complaint(work, performed, expected):
-    draft = Draft(ocr_engine="pdf:1c-order", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС797",
+    draft = Draft(ocr_engine="pdf:1c-order", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС002",
                   source_reason="При разгоне свист", mileage=1000, total=800 if performed else 0,
                   works=[WorkLine(name="Диагностика", quantity=1, price=0, amount=0),
                          WorkLine(name=work, performed=performed, quantity=1, price=800, amount=800)])
@@ -131,7 +131,7 @@ def test_record_supplier_uses_performed_works_even_with_an_unrelated_complaint(w
 
 @pytest.mark.parametrize("work", ["Поддон АКПП с/у", "Долив моторного масла", "Замена ремня ГРМ Джили"])
 def test_demo_service_complaint_cannot_request_maintenance(work):
-    draft = Draft(ocr_engine="pdf:1c-order", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС797",
+    draft = Draft(ocr_engine="pdf:1c-order", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС002",
                   source_reason="ТО ДВС + ТО АКПП", mileage=1000, total=800,
                   works=[WorkLine(name=work, quantity=1, price=800, amount=800)])
     plan = prepare_fill(draft, test_save=True)
@@ -147,7 +147,7 @@ def test_demo_service_complaint_cannot_request_maintenance(work):
 ])
 @pytest.mark.parametrize("reason", [None, "ТО ДВС"])
 def test_demo_service_maintenance_survives_plan_reload_and_respects_the_destination(reason, work, label):
-    draft = Draft(ocr_engine="pdf:demo_service", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС797",
+    draft = Draft(ocr_engine="pdf:demo_service", source_contractor='ООО "УК ДЕМОСЕРВИС"', plate="А123ВС002",
                   mileage=1000, source_reason=reason, total=800,
                   works=[WorkLine(name=work, quantity=1, price=800, amount=800)])
     plan = prepare_fill(draft, test_save=True)
@@ -183,13 +183,13 @@ def test_test_save_requires_a_reason_beyond_the_marker():
     assert "reason_required" in {issue.code for issue in plan.issues}
 
 
-@pytest.mark.parametrize(("available_plate", "matched"), [("А111ВС77", True), ("А111ВС777", False)])
+@pytest.mark.parametrize(("available_plate", "matched"), [("А111ВС00", True), ("А111ВС000", False)])
 def test_vehicle_is_selected_by_full_plate_without_vin_review(monkeypatch, available_plate, matched):
-    draft = Draft(plate="A111BC77", vin="ZZZAB21B0PE000501")
+    draft = Draft(plate="A111BC00", vin="ZZZAB21B0PE000501")
     plan = prepare_fill(draft)
     form = Mock()
     form.select_reference.side_effect = lambda suffix, query, matches, *, retry_vehicle=False: (
-        available_plate if suffix == "ТС1" and query == "А111ВС77" and matches(available_plate) else False
+        available_plate if suffix == "ТС1" and query == "А111ВС00" and matches(available_plate) else False
     )
     form.field.return_value.count.return_value = 1
     form.field.return_value.input_value.return_value = available_plate
@@ -206,7 +206,7 @@ def test_rehearsal_uses_moscow_entry_date_and_keeps_zero_price_materials():
     part = MaterialProposal(name="Фильтр", article="AB.01", source_work=1, quantity=1, unit="шт",
                             catalog_id="export-id", candidates=["export-id"])
     draft = Draft(
-        source_number="TEST-001", source_date=date(2024, 2, 3), plate="A111BC77", mileage=45000,
+        source_number="TEST-001", source_date=date(2024, 2, 3), plate="A111BC00", mileage=45000,
         pages=["test-photo"], total=500,
         works=[WorkLine(name="Регулировка", price=250, quantity=2, amount=500),
                WorkLine(name="ТО ДВС", price=0, quantity=1, amount=0, part_codes=["AB.01"]),
@@ -216,7 +216,7 @@ def test_rehearsal_uses_moscow_entry_date_and_keeps_zero_price_materials():
     before = draft.model_dump()
     plan = prepare_fill(draft, now=datetime(2026, 1, 15, 21, tzinfo=UTC))
     assert plan.header.date == date(2026, 1, 16)
-    assert (plan.header.plate, plan.header.mileage) == ("А111ВС77", 45000)
+    assert (plan.header.plate, plan.header.mileage) == ("А111ВС00", 45000)
     assert plan.header.reason == "РЕГУЛИРОВКА + ТО ДВС" and plan.header.maintenance
     assert (plan.header.operation, plan.header.warehouse, plan.header.status, plan.header.price_type) == (
         "Ремонт на стороннем СТО", "Склад Демо", "Ремонт завершен", "Наши материалы",
@@ -340,7 +340,7 @@ def test_entry_clock_requires_timezone():
 
 def test_missing_source_rows_and_totals_get_distinct_safe_warnings():
     draft = Draft(
-        plate="А111ВС77", mileage=300, works=[
+        plate="А111ВС00", mileage=300, works=[
             WorkLine(name="OCR_PRIVATE_WORK", quantity=1),
             WorkLine(name="Платная работа", price=10, quantity=1, amount=10),
         ], materials=[

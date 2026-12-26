@@ -249,7 +249,7 @@ async def test_wrong_form_and_lost_telegram_response_only_retry_same_receipt(edi
     save_reader.history.side_effect = None
     save_reader.history.return_value = (replace(order, date=wrong_day), order)
     expected = document(order)
-    wrong = document(order, printed_order=replace(order, plate="М123ВС97"))
+    wrong = document(order, printed_order=replace(order, plate="М123ВС09"))
     save_reader.history_order_with_pdf.side_effect = (wrong, expected, expected)
     applied = {}
     original = type(editing.bot).__call__

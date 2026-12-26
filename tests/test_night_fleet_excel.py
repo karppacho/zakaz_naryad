@@ -24,9 +24,9 @@ async def test_night_xlsx_uses_per_base_snapshot_and_retries_only_the_failed_bas
 
     monkeypatch.setattr(fleet_sync, "datetime", NightClock)
     new_fleet = {
-        "Alpha": FleetVehicle("001", "А101АА77", "Alpha new", "0000000001"),
-        "Beta": FleetVehicle("002", "А102АА77", "Beta new", "0000000002"),
-        "Gamma": FleetVehicle("003", "А103АА77", "Gamma new", "0000000003"),
+        "Alpha": FleetVehicle("001", "А101АА00", "Alpha new", "0000000001"),
+        "Beta": FleetVehicle("002", "А102АА00", "Beta new", "0000000002"),
+        "Gamma": FleetVehicle("003", "А103АА00", "Gamma new", "0000000003"),
     }
     for base in ("Alpha", "Beta"):
         previous = replace(new_fleet[base], code=f"00 {new_fleet[base].code[-1]}", model=f"{base} old")

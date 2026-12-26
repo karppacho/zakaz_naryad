@@ -11,9 +11,9 @@ from zakaz.one_c_search import OrderCandidate
 
 pytest.importorskip("pypdf", reason="PDF verification requires the browser extra")
 
-ORDER = OrderCandidate("26110580026", "05.11.2026 14:52:20", "М501ОТ797")
+ORDER = OrderCandidate("26110580026", "05.11.2026 14:52:20", "М501ОТ000")
 HEADING = "ЗАКАЗ-НАРЯД на ремонт автомобиля № 26110580026 от 05 ноября 2026 г."
-VEHICLE = "Гос. №: М501ОТ797"
+VEHICLE = "Гос. №: М501ОТ000"
 
 
 def printed_form(*lines: str) -> bytes:
@@ -55,7 +55,7 @@ def test_accepts_pdf_with_matching_printed_order_date_and_vehicle(printed_date, 
     (HEADING.replace(ORDER.number, ORDER.number + "1"), VEHICLE, ""),
     (HEADING.replace(ORDER.number, "26110580027"), VEHICLE, f"Основание: № {ORDER.number}"),
     (HEADING.replace("05 ноября", "06 ноября"), VEHICLE, ""),
-    (HEADING, "Гос. №: М501ОТ77", f"Предыдущий автомобиль: {ORDER.plate}"),
+    (HEADING, "Гос. №: М501ОТ00", f"Предыдущий автомобиль: {ORDER.plate}"),
     ("Реестр документов", VEHICLE, ORDER.number),
 ])
 def test_rejects_pdf_without_matching_order_fields(heading, vehicle, footer):

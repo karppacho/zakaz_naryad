@@ -26,10 +26,10 @@ from zakaz.stels import StelsObject
 from zakaz.storage import CurrentFleetVehicleRow, ServiceMeta
 
 START = datetime.fromisoformat("2026-12-15T22:00:00+03:00")
-PLATE = "А123ВС797"
+PLATE = "А123ВС002"
 VIN = "XTA00000000123456"
 CAR = FleetVehicle("1 201", PLATE, "Test", "1234567890", VIN)
-OTHER = FleetVehicle("1210", "В111ВС77", "Other", "1234567899", "XTA00000000987654")
+OTHER = FleetVehicle("1210", "В111ВС00", "Other", "1234567899", "XTA00000000987654")
 TRACKER = StelsObject("tracker", PLATE, PLATE, "")
 
 
@@ -125,7 +125,7 @@ async def test_night_distinguishes_affected_suffixes_from_incomplete_fleet(store
     settings, client = sources
     client.list_objects.return_value = [StelsObject("tracker", "123456", PLATE, "")]
     await populate(store)
-    extra = FleetVehicle("77", "Р777СС77", "Model", "1234567899", bad_vin)
+    extra = FleetVehicle("77", "Р777СС00", "Model", "1234567899", bad_vin)
     await store.replace_current_fleet((OTHER, extra), started_at=START + timedelta(seconds=1), base="Gamma")
     await coverage.reconcile_night(store, START, settings=settings, now=START + timedelta(minutes=1))
     report = await store.fleet_coverage(base="Beta")
@@ -264,7 +264,7 @@ async def test_partial_drive_does_not_assert_absence_or_refetch_successful_stels
 async def test_suffix_needs_readable_vin_column_in_every_catalogue(store, sources, value, allow):
     settings, _ = sources
     await populate(store)
-    extra = FleetVehicle("77", "Р777СС77", "Model", "1234567899", value)
+    extra = FleetVehicle("77", "Р777СС00", "Model", "1234567899", value)
     await store.replace_current_fleet((OTHER, extra), started_at=START + timedelta(seconds=1), base="Gamma")
     await coverage.reconcile_night(store, START, settings=settings, now=START + timedelta(minutes=1))
     assert (await store.fleet_coverage(base="Beta"))["suffix_check"] is allow

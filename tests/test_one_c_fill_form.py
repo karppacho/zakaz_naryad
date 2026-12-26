@@ -1,6 +1,5 @@
 """Prove that only the newly opened 1C form can receive rehearsal input."""
 
-import os
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -15,8 +14,7 @@ from zakaz.one_c_fill_rows import AmbiguousMaterialReference
 from zakaz.one_c_worker import OneCFillWaiting, OneCReadError
 from zakaz.work_match import AmbiguousWorkReference, work_names_match
 
-pytestmark = pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_BROWSER_CHECK") != "1",
-                                reason="Opt-in real Chromium integration")
+pytestmark = pytest.mark.chrome
 
 
 @pytest.fixture
@@ -77,7 +75,7 @@ def completed_editor(editor, monkeypatch):
 
     page, browser = editor
     browser.document, _ = _load_helpers(Path(__file__).resolve().parents[1] / "tools/windows_1c")
-    header = FillHeader(date(2026, 11, 20), "А123ВС799", None, "Лада", 7000,
+    header = FillHeader(date(2026, 11, 20), "А123ВС000", None, "Лада", 7000,
                         "ТЕСТ!!!ТЕСТ!!!ТЕСТ Замена масла", False)
     line = FillWork(0, "Замена масла", None, Decimal(1), Decimal(50), Decimal(50))
     material = FillMaterial(0, "Фильтр М123", "М123", None, "шт", Decimal(2))
@@ -347,7 +345,7 @@ def test_open_order_resolution_saves_old_status_once_and_returns_to_the_same_dra
                     const old = addOrderPage('page8','form42');
                     const title = old.querySelector('h1'), root = old.querySelector('#form42_container');
                     const vehicle = root.querySelector('#form42_ТС1_i0');
-                    vehicle.value = caseName === 'wrong_vehicle' ? 'А123ВС77' : 'А123ВС799' + vehicleDetail;
+                    vehicle.value = caseName === 'wrong_vehicle' ? 'А123ВС00' : 'А123ВС000' + vehicleDetail;
                     if (['late_old_fields', 'switch_while_loading'].includes(caseName)) {
                         root.hidden = true;
                         if (caseName === 'switch_while_loading') {
@@ -433,12 +431,12 @@ def test_open_order_resolution_saves_old_status_once_and_returns_to_the_same_dra
                 input(); const menu = document.getElementById('editDropDown');
                 if (menu.dataset.bound) return;
                 menu.dataset.bound = 'true';
-                menu.querySelector('.eddText').textContent = 'А123ВС799' + vehicleDetail;
+                menu.querySelector('.eddText').textContent = 'А123ВС000' + vehicleDetail;
                 const picked = menu.onclick;
                 menu.onclick = () => {
                     window.vehiclePicks++;
                     picked();
-                    newVehicle.value = 'А123ВС799' + vehicleDetail;
+                    newVehicle.value = 'А123ВС000' + vehicleDetail;
                     newModel.value = pickedModel;
                     if (caseName !== 'no_prompt' && (caseName !== 'reselect_vehicle' || !localStorage.oldOrderStatus))
                         question();
@@ -1027,7 +1025,7 @@ def test_unproven_response_after_save_never_reclicks(completed_editor, case, mon
         }
         if (which === 'other-tab') tab.id='openedCell_cmd_49535111-5d8f-4b87-a209-00caae173df0';
         if (which === 'other-reason') root.querySelector('#form5_ПричинаОбращения_i0').value='ТЕСТ!!!ТЕСТ!!!ТЕСТ иначе';
-        if (which === 'other-plate') root.querySelector('#form5_ТС1_i0').value='А321ВС799';
+        if (which === 'other-plate') root.querySelector('#form5_ТС1_i0').value='А321ВС000';
         if (which === 'wrong-total') root.querySelector('#form5_СуммаИтого_i0').value='0';
     }}""", case)
     with pytest.raises(OneCReadError, match="результат записи не подтверждён"):
@@ -1451,7 +1449,7 @@ def test_vehicle_uses_full_plate_and_checks_live_model(
         };
     }""", final_model)
     exact = f"{plan.header.plate} — Карточка 2"
-    show_reference_options(page, ["А123ВС99 — Карточка 1", exact], suffix="ТС1", selected_model=selected_model)
+    show_reference_options(page, ["А123ВС08 — Карточка 1", exact], suffix="ТС1", selected_model=selected_model)
 
     rows = []
     monkeypatch.setattr("zakaz.one_c_fill_form.fill_rows", lambda *args: rows.append(True))
@@ -1735,7 +1733,7 @@ def test_own_station_operation_rebinds_only_the_same_new_order(editor, case):
     show_reference_options(page, [query])
     page.evaluate("""([operationValue, suffix, query, mode]) => {
         document.querySelector('#form5_Склад_i0').id = 'form5_' + suffix + '_i0';
-        document.querySelector('#form5_ТС1_i0').value = 'А123ВС799';
+        document.querySelector('#form5_ТС1_i0').value = 'А123ВС000';
         document.querySelector('#editDropDown li').addEventListener('click', () => {
             document.querySelector('#page4').remove();
             const replacement = addOrderPage('page4', 'form9');
@@ -1749,7 +1747,7 @@ def test_own_station_operation_rebinds_only_the_same_new_order(editor, case):
                 status.id = 'form9_СтатусЗаявки_i0'; status.value = query;
                 operation.after(status);
                 const vehicle = replacement.querySelector('#form9_ТС1_i0');
-                vehicle.value = mode === 'other-vehicle' ? 'А321ВС799' : 'А123ВС799';
+                vehicle.value = mode === 'other-vehicle' ? 'А321ВС000' : 'А123ВС000';
             }
             if (mode === 'other-tab') {
                 document.querySelector('#openedCell_cmd_new').classList.remove('select');

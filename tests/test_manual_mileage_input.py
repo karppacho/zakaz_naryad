@@ -16,7 +16,7 @@ from zakaz.photo_reading import PhotoHeaderReading, PhotoMileageBasis, PhotoMile
 def photo_draft():
     return Draft(
         source_date=date(2026, 12, 25),
-        plate="А123ВС797",
+        plate="А123ВС002",
         mileage=78,
         photo_header_first=PhotoHeaderReading(
             vehicle_line_as_printed=None, plate=None, vin=None, mileage=None, uncertain_positions=[],

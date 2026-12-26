@@ -14,7 +14,7 @@ ORDER = """ООО "УК ДЕМОСЕРВИС", ИНН 0000000000, КПП 0000000
 Заказ-наряд № ЗН-100-ТЕСТ       Закрыт: 02.01.2026 10:30
 Модель: Тестовая модель       Год выпуска:
 VIN-номер: X0000000000000001      Цвет:
-Гос.номер: А001АА777       Пробег: 1000 км
+Гос.номер: А001АА000       Пробег: 1000 км
 Причины обращения: Проверить двигатель
                      после прогрева.
 Выполненные работы
@@ -82,7 +82,7 @@ def test_read_real_pdf_text_layer(tmp_path):
 @pytest.mark.parametrize("vin_line", ["", "VIN-номер: ?????      Цвет:"])
 def test_optional_vin_does_not_block_pdf_intake(vin_line):
     draft = _parse_pages([ORDER.replace("VIN-номер: X0000000000000001      Цвет:", vin_line)], "page")
-    assert draft.vin is None and draft.plate == "А001АА777"
+    assert draft.vin is None and draft.plate == "А001АА000"
     assert draft.total == 235 and not draft.uncertainties
 
 

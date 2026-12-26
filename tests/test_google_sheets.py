@@ -8,7 +8,7 @@ import pytest
 from zakaz import google_sheets as sheets
 
 _DOCUMENT_ID = "SAMPLE_spreadsheet_id_123"
-_ROW = (date(2026, 11, 19), "А123АВ777", "EXEED LX", "=1+1", Decimal("62000.10"))
+_ROW = (date(2026, 11, 19), "А123АВ000", "EXEED LX", "=1+1", Decimal("62000.10"))
 
 
 def _owned(*, title=sheets._TITLE, actual=5, written=4, columns=5):
@@ -25,8 +25,8 @@ def publisher(monkeypatch):
 
 
 def test_cells_store_text_as_literal_and_keep_blank_distinct_from_zero():
-    rows = sheets._sheet_rows((_ROW, (date(120, 1, 2), "А123АВ777", "", "", None),
-                              (date(2026, 11, 19), "А123АВ777", "", "", Decimal(0))))
+    rows = sheets._sheet_rows((_ROW, (date(120, 1, 2), "А123АВ000", "", "", None),
+                              (date(2026, 11, 19), "А123АВ000", "", "", Decimal(0))))
     assert len(rows[0]["values"]) == 5
     assert rows[1]["values"][3] == {"userEnteredValue": {"stringValue": "=1+1"}}
     assert rows[1]["values"][4] == {"userEnteredValue": {"numberValue": 62000.10}}

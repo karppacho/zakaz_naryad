@@ -25,15 +25,15 @@ def _tsv(path, columns, rows):
 def _exports(folder, now):
     day = now.date()
     _tsv(folder / "statuses.tsv", ["Гос. номер", "Подразделение", "Статус", "Водитель"], [
-        ["С504ОЕ797", "Первая колонна", "На линии", "Тестова Анна Ивановна"],
-        ["А123ВС77", "Вторая колонна", "На линии", "Примеров Иван Юрьевич"],
+        ["С504ОЕ000", "Первая колонна", "На линии", "Тестова Анна Ивановна"],
+        ["А123ВС00", "Вторая колонна", "На линии", "Примеров Иван Юрьевич"],
     ])
     _tsv(folder / "contracts.tsv", [
         "Номер", "Дата", "Статус", "ТС", "Водитель", "Начало действия", "Окончание действия",
     ], [
-        ["03-12-504", "01.01.2020 10:11:12", "Действующий", "С504ОЕ797 - 0000001234", "Тестова Анна Ивановна",
+        ["03-12-504", "01.01.2020 10:11:12", "Действующий", "С504ОЕ000 - 0000001234", "Тестова Анна Ивановна",
          "01.01.2020", (day - timedelta(days=1)).isoformat()],
-        ["B-22", "01.01.2020 11:22:33", "Действующий", "А123ВС77", "Другой Иван Юрьевич",
+        ["B-22", "01.01.2020 11:22:33", "Действующий", "А123ВС00", "Другой Иван Юрьевич",
          "01.01.2020", day.isoformat()],
     ])
 
@@ -60,7 +60,7 @@ def _cards(folder, stamp, *, base="Alpha", extensions=""):
         "base", "captured_at", "number", "document_date", "plate", "driver", "status",
         "starts_on", "ends_on", "extension_dates",
     ], [[
-        base, stamp.isoformat(), "03-12-504", "01.01.2020 10:11:12", "С504ОЕ797",
+        base, stamp.isoformat(), "03-12-504", "01.01.2020 10:11:12", "С504ОЕ000",
         "Тестова Анна Ивановна", "Действующий", "01.01.2020",
         (stamp.date() - timedelta(days=1)).isoformat(), extensions,
     ]])
@@ -98,7 +98,7 @@ def test_full_cli_pilot_checks_identity_card_boundaries_and_repeat(tmp_path):
     report = json.loads(run.stdout)
     assert report["complete"] is True and report["contracts_read"] == report["vehicles_checked"] == 2
     assert report["outcomes"] == {"driver_mismatch": 1, "expired": 1}
-    assert {row["plate"] for row in report["changes"]["new"]} == {"С504ОЕ797", "А123ВС77"}
+    assert {row["plate"] for row in report["changes"]["new"]} == {"С504ОЕ000", "А123ВС00"}
     assert json.loads(_check(manifest, history).stdout) == report
     text = _check(manifest, history, as_json=False)
     assert text.exit_code == 0, text.output
@@ -140,7 +140,7 @@ def test_operator_sees_old_registry_contract_separately_from_current_driver(tmp_
     _exports(tmp_path, stamp)
     with (tmp_path / "contracts.tsv").open("a", encoding="utf-8", newline="") as stream:
         csv.writer(stream, delimiter="\t").writerow([
-            "NEW-21", "01.01.2020 10:11:13", "Действующий", "С504ОЕ797", "Тестова Анна Ивановна",
+            "NEW-21", "01.01.2020 10:11:13", "Действующий", "С504ОЕ000", "Тестова Анна Ивановна",
             "01.01.2020", stamp.date().isoformat(),
         ])
     cards = _cards(tmp_path, stamp)
@@ -153,15 +153,15 @@ def test_operator_sees_old_registry_contract_separately_from_current_driver(tmp_
     result = _check(packed.stdout.strip(), tmp_path / "history.sqlite3", as_json=False)
     assert result.exit_code == 0, result.output
     actionable, registry = result.stdout.split("Договоры для проверки реестра")
-    assert "А123ВС77" in actionable and "С504ОЕ797" not in actionable
-    assert "С504ОЕ797" in registry and "Истёк срок · Договор № 03-12-504" in registry
+    assert "А123ВС00" in actionable and "С504ОЕ000" not in actionable
+    assert "С504ОЕ000" in registry and "Истёк срок · Договор № 03-12-504" in registry
 
 
 def test_unlinked_contract_is_reported_even_when_another_check_blocks_history(tmp_path):
     stamp = datetime.now(MOSCOW)
     _exports(tmp_path, stamp)
     path = tmp_path / "contracts.tsv"
-    path.write_bytes(path.read_bytes().replace("А123ВС77".encode(), b""))
+    path.write_bytes(path.read_bytes().replace("А123ВС00".encode(), b""))
     history = tmp_path / "history.sqlite3"
 
     for checked in (False, True):
@@ -223,7 +223,7 @@ def test_direct_pack_reconciles_using_journal_deadline_without_cards_and_can_be_
 
 def test_direct_pack_compares_driver_without_plate_suffix_but_links_only_by_vehicle_plate(tmp_path):
     stamp = datetime.now(MOSCOW)
-    expired_plate, active_plate = "А123ВС77", "Е456КМ99"
+    expired_plate, active_plate = "А123ВС00", "Е456КМ00"
     expired_status_driver = "Тестова Анна Ивановна А123ВС"
     expired_contract_driver = f"Тестова Анна Ивановна {expired_plate}"
     active_contract_driver = "Примеров Иван Юрьевич Е456КМ"

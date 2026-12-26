@@ -63,7 +63,7 @@ def test_only_positive_direct_journals_can_be_recorded_without_external_count(
     tmp_path, name, source, method, rows, expected,
 ):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    data = _run("test", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА77")])
+    data = _run("test", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА00")])
     data["result"]["deadline_source"] = source
     data["exports"][name].update(method=method, row_count=rows, expected_row_count=expected)
     with pytest.raises(ContractCheckHistoryError):
@@ -74,13 +74,13 @@ def test_only_positive_direct_journals_can_be_recorded_without_external_count(
 def test_changes_use_only_the_previous_complete_run_of_that_base(tmp_path):
     path = tmp_path / "new" / "nested" / "history.sqlite3"
     history = ContractCheckHistory(path)
-    unchanged = _vehicle("А100АА77")
-    before = _vehicle("А101АА77")
-    after = _vehicle("А101АА77", "new-driver", division="Юг")
-    before_resolution = _vehicle("А102АА77")
-    resolved = _vehicle("А102АА77", "clean", outcome="ok")
-    disappeared = _vehicle("А103АА77")
-    new = _vehicle("А104АА77")
+    unchanged = _vehicle("А100АА00")
+    before = _vehicle("А101АА00")
+    after = _vehicle("А101АА00", "new-driver", division="Юг")
+    before_resolution = _vehicle("А102АА00")
+    resolved = _vehicle("А102АА00", "clean", outcome="ok")
+    disappeared = _vehicle("А103АА00")
+    new = _vehicle("А104АА00")
     first = _run(
         "first", "2026-12-05T12:00:00+03:00", [unchanged, before, before_resolution, disappeared]
     )
@@ -129,8 +129,8 @@ def test_changes_use_only_the_previous_complete_run_of_that_base(tmp_path):
 
 def test_complete_clean_run_closes_previous_issue(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    issue = _vehicle("А100АА77")
-    clean = _vehicle("А100АА77", "clean", outcome="ok")
+    issue = _vehicle("А100АА00")
+    clean = _vehicle("А100АА00", "clean", outcome="ok")
     history.record_run(**_run("first", "2026-12-05T12:00:00+03:00", [issue]))
     changes = history.record_run(**_run("next", "2026-12-06T12:00:00+03:00", [clean]))
     assert changes["closed"] == [{"previous": issue, "current": clean}]
@@ -139,7 +139,7 @@ def test_complete_clean_run_closes_previous_issue(tmp_path):
 
 def test_registry_changes_are_independent_of_a_current_main_contract(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    clean = _vehicle("А100АА77", "current-contract", outcome="ok")
+    clean = _vehicle("А100АА00", "current-contract", outcome="ok")
     registry_first = {
         **clean,
         "registry_contracts": [{"number": "OLD", "ends_on": "2026-12-01"}],
@@ -170,13 +170,13 @@ def test_journal_driver_tag_change_does_not_reopen_or_hide_a_changed_person(tmp_
 
     def record(day, driver, written):
         run_id = f"tag-{day}"
-        statuses = [{"plate": "А100АА77", "driver": driver, "status": "На линии"}]
+        statuses = [{"plate": "А100АА00", "driver": driver, "status": "На линии"}]
         package = _run(run_id, f"2026-12-{day:02d}T12:00:00+03:00", statuses)
         package["result"] = reconcile_contracts(
             base="Alpha", as_of=package["collected_at"].date(), source=run_id,
             status_rows=statuses, deadline_source="journal",
             contract_rows=[{
-                "plate": "А100АА77", "driver": written, "number": "C-1",
+                "plate": "А100АА00", "driver": written, "number": "C-1",
                 "status": "Действующий", "starts_on": "2026-12-01", "ends_on": "2026-12-21",
             }],
         )
@@ -187,18 +187,18 @@ def test_journal_driver_tag_change_does_not_reopen_or_hide_a_changed_person(tmp_
     first = record(5, driver, other)
     assert first["new"][0]["outcome"] == "driver_mismatch"
     archived = history.latest_run("Alpha")
-    same = record(6, driver + " А100АА", other + " А100АА77")
+    same = record(6, driver + " А100АА", other + " А100АА00")
     assert same["unchanged_open_count"] == 1 and not same["changed"]
     changed = record(7, driver, "Тестова Анна Петровна А100АА")
     assert len(changed["changed"]) == 1
-    resolved = record(8, driver + " А100АА77", driver + " А100АА")
+    resolved = record(8, driver + " А100АА00", driver + " А100АА")
     assert len(resolved["closed"]) == 1 and resolved["open_count"] == 0
     assert history.get_run("Alpha", "tag-5") == archived
 
 
 def test_journal_migration_compares_business_evidence_without_rewriting_history(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    plate = "А100АА77"
+    plate = "А100АА00"
     driver = "Тестовый Водитель"
     other = "Другой Водитель"
     on_line = [{"plate": plate, "driver": driver, "status": "На линии", "division": "Север"}]
@@ -259,7 +259,7 @@ def test_journal_migration_compares_business_evidence_without_rewriting_history(
 
 def test_journal_can_follow_legacy_history_with_only_the_required_case_fields(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    plate = "А100АА77"
+    plate = "А100АА00"
     legacy = _vehicle(plate, outcome="no_contract")
     history.record_run(**_run("legacy", "2026-12-05T12:00:00+03:00", [legacy]))
 
@@ -295,7 +295,7 @@ def test_journal_can_follow_legacy_history_with_only_the_required_case_fields(tm
 )
 def test_rejects_unconfirmed_exports_without_changing_baseline(tmp_path, export, field, value):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    vehicle = _vehicle("А100АА77")
+    vehicle = _vehicle("А100АА00")
     first = _run("first", "2026-12-05T12:00:00+03:00", [vehicle])
     history.record_run(**first)
     baseline = history.latest_run("Alpha")
@@ -312,11 +312,11 @@ def test_rejects_empty_sources_duplicate_vehicles_and_foreign_result(tmp_path):
     path = tmp_path / "history.sqlite3"
     history = ContractCheckHistory(path)
     stamp = "2026-12-05T12:00:00+03:00"
-    vehicle = _vehicle("А100АА77")
+    vehicle = _vehicle("А100АА00")
     no_vehicles = _run("first", stamp, [])
     no_contracts = _run("first", stamp, [vehicle])
     no_contracts["exports"]["contracts"].update(row_count=0, expected_row_count=0)
-    duplicate = _run("first", stamp, [vehicle, _vehicle("A100AA77")])
+    duplicate = _run("first", stamp, [vehicle, _vehicle("A100AA00")])
     wrong_source = _run("first", stamp, [vehicle])
     wrong_source["result"]["source"] = "other"
     short_result = _run("first", stamp, [vehicle])
@@ -330,7 +330,7 @@ def test_rejects_empty_sources_duplicate_vehicles_and_foreign_result(tmp_path):
 
 def test_collection_date_matches_moscow_and_requires_timezone(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    vehicle = _vehicle("А100АА77")
+    vehicle = _vehicle("А100АА00")
     next_day_in_moscow = "2026-12-05T22:00:00+00:00"
     with pytest.raises(ContractCheckHistoryError):
         history.record_run(**_run("run", next_day_in_moscow, [vehicle]))
@@ -345,7 +345,7 @@ def test_collection_date_matches_moscow_and_requires_timezone(tmp_path):
 def test_same_run_replay_survives_restart_and_leaves_newer_baseline(tmp_path):
     path = tmp_path / "history.sqlite3"
     history = ContractCheckHistory(path)
-    vehicle = _vehicle("А100АА77")
+    vehicle = _vehicle("А100АА00")
     first = _run("first", "2026-12-05T12:00:00+03:00", [vehicle])
     original_changes = history.record_run(**first)
     latest = _run("latest", "2026-12-06T12:00:00+03:00", [vehicle])
@@ -354,7 +354,7 @@ def test_same_run_replay_survives_restart_and_leaves_newer_baseline(tmp_path):
 
     assert restarted.record_run(**first) == original_changes
     for altered_replay in (
-        _run("first", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА77", "edited")]),
+        _run("first", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА00", "edited")]),
         _run("first", "2026-12-05T12:01:00+03:00", [vehicle]),
         _run("late-old", "2026-12-06T08:59:59+00:00", [vehicle]),
         _run("same-time", "2026-12-06T09:00:00+00:00", [vehicle]),
@@ -366,7 +366,7 @@ def test_same_run_replay_survives_restart_and_leaves_newer_baseline(tmp_path):
 
 def test_each_list_progresses_by_its_capture_time_even_when_cards_are_checked_later(tmp_path):
     history = ContractCheckHistory(tmp_path / "history.sqlite3")
-    vehicle = _vehicle("А100АА77")
+    vehicle = _vehicle("А100АА00")
     first = _run("first", "2026-12-05T12:00:00+03:00", [vehicle])
     history.record_run(**first)
 
@@ -384,7 +384,7 @@ def test_each_list_progresses_by_its_capture_time_even_when_cards_are_checked_la
 
     assert history.latest_run("Alpha")["changes"]["run_id"] == "first"
     rechecked_cards = _run(
-        "checked-cards", "2026-12-05T14:00:00+03:00", [_vehicle("А100АА77", "verified-extension")]
+        "checked-cards", "2026-12-05T14:00:00+03:00", [_vehicle("А100АА00", "verified-extension")]
     )
     for metadata in rechecked_cards["exports"].values():
         metadata["captured_at"] = "2026-12-05T12:00:00+03:00"
@@ -394,7 +394,7 @@ def test_each_list_progresses_by_its_capture_time_even_when_cards_are_checked_la
 def test_sqlite_failure_rolls_back_and_backup_restores_baseline(tmp_path):
     path = tmp_path / "history.sqlite3"
     history = ContractCheckHistory(path)
-    issue = _vehicle("А100АА77")
+    issue = _vehicle("А100АА00")
     history.record_run(**_run("first", "2026-12-05T12:00:00+03:00", [issue]))
     backup_path = tmp_path / "backup.sqlite3"
     with closing(sqlite3.connect(path)) as db, closing(sqlite3.connect(backup_path)) as backup:
@@ -403,7 +403,7 @@ def test_sqlite_failure_rolls_back_and_backup_restores_baseline(tmp_path):
             CREATE TRIGGER simulate_failure AFTER INSERT ON contract_check_runs
             BEGIN SELECT RAISE(FAIL, 'test write failure'); END
         """)
-    second = _run("second", "2026-12-06T12:00:00+03:00", [_vehicle("А100АА77", "edited")])
+    second = _run("second", "2026-12-06T12:00:00+03:00", [_vehicle("А100АА00", "edited")])
     with pytest.raises(sqlite3.IntegrityError, match="test write failure"):
         history.record_run(**second)
     restarted = ContractCheckHistory(path)
@@ -419,7 +419,7 @@ def test_sqlite_failure_rolls_back_and_backup_restores_baseline(tmp_path):
 
 def test_concurrent_replays_are_serialized(tmp_path):
     path = tmp_path / "history.sqlite3"
-    report = _run("day", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА77")])
+    report = _run("day", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА00")])
     start = Barrier(2)
 
     def save():
@@ -449,7 +449,7 @@ def test_refuses_to_change_an_existing_non_history_file(tmp_path, existing_kind)
                 db.commit()
     original = path.read_bytes()
     history = ContractCheckHistory(path)
-    report = _run("day", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА77")])
+    report = _run("day", "2026-12-05T12:00:00+03:00", [_vehicle("А100АА00")])
     with pytest.raises(ContractCheckHistoryError):
         history.record_run(**report)
     assert path.read_bytes() == original

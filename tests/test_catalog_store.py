@@ -80,7 +80,7 @@ def test_native_service_flag_preserves_multiline_quotes_and_does_not_mix_catalog
 
 async def test_history_suggestions_only_use_observed_names_and_never_replace_a_catalogue(tmp_path, service):  # noqa: F811
     source = tmp_path / "history.db"
-    plate = "А123АА777"
+    plate = "А123АА000"
     summary = dict(plate=plate, number="0001", date="20.11.2026")
     snapshot = dict(document=dict(number="0001", date=summary["date"]), vehicle_display=plate, plate=plate,
                     works=[dict(name="Замена фильтра"), dict(name="Обрезан…")], source_identity_verified=True,

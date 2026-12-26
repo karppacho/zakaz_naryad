@@ -50,16 +50,16 @@ def _contract(number, days, **fields):
 @pytest.fixture
 def reports():
     return {
-        "Gamma": _snapshot("Gamma", [("В456ОР77", [
+        "Gamma": _snapshot("Gamma", [("В456ОР00", [
             _contract("001", 366), _contract("002", 365),
         ])]),
-        "Beta": _snapshot("Beta", [("С123ОЕ77", [
+        "Beta": _snapshot("Beta", [("С123ОЕ00", [
             _contract("003", 31), _contract("004", 0, driver=OTHER_DRIVER),
             _contract("005", 1, status="Расторгнут"),
         ])]),
         "Alpha": _snapshot("Alpha", [
-            ("А123ВС77", [_contract("006", 30)]),
-            ("А124ВС77", [_contract("007", 2), _contract("008", 0)]),
+            ("А123ВС00", [_contract("006", 30)]),
+            ("А124ВС00", [_contract("007", 2), _contract("008", 0)]),
         ]),
     }
 
@@ -97,7 +97,7 @@ def test_summary_counts_cases_and_documents_and_lists_only_selected_expired_cont
 ])
 def test_unconfirmed_driver_difference_is_not_a_mismatch_in_text_or_excel(current, reason):
     reports = {base: _snapshot(base) for base in BASES}
-    report = reports["Beta"] = _snapshot("Beta", [("С123ОЕ77", [_contract("001", 1), *current])])
+    report = reports["Beta"] = _snapshot("Beta", [("С123ОЕ00", [_contract("001", 1), *current])])
     vehicle, = report["vehicles"]
     text = format_contract_report({
         **report, "vehicles_checked": 1, "contracts_read": 1 + len(current),
@@ -120,9 +120,9 @@ def test_december_4_one_expiry_and_no_mismatch_across_bases():
     today = {"number": "001", "ends_on": "2026-12-04"}
     new = {"number": "002", "ends_on": "2026-12-07"}
     reports = {
-        "Alpha": _snapshot("Alpha", [("С504ОЕ797", [old])], as_of=day),
-        "Beta": _snapshot("Beta", [("С504ОЕ797", [today])], as_of=day),
-        "Gamma": _snapshot("Gamma", [("С504ОЕ797", [old, new])], as_of=day),
+        "Alpha": _snapshot("Alpha", [("С504ОЕ000", [old])], as_of=day),
+        "Beta": _snapshot("Beta", [("С504ОЕ000", [today])], as_of=day),
+        "Gamma": _snapshot("Gamma", [("С504ОЕ000", [old, new])], as_of=day),
     }
 
     book = build_expiry_workbook(reports)

@@ -45,7 +45,7 @@ def test_debt_comment_not_ordinary_and_keep_multiline(heading):
 
 
 def test_ambiguous_names_do_not_leak_data_even_on_exact_spelling():
-    directory = capture(HEAD + f"\n0001\t{NAME}\t1\t\tдолг\n0002\t{NAME} А123ВС77\t2\t\tиное")
+    directory = capture(HEAD + f"\n0001\t{NAME}\t1\t\tдолг\n0002\t{NAME} А123ВС00\t2\t\tиное")
     assert details(directory) == {"match": "ambiguous", "work_conditions": "", "debt_comment": ""}
 
 

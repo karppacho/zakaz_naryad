@@ -1,7 +1,6 @@
 """Exercise restoration after the return click using a controllable 1C redraw."""
 
 import logging
-import os
 from types import SimpleNamespace
 
 import pytest
@@ -125,7 +124,7 @@ def test_unfinished_previous_action_keeps_the_short_wait(clock):
     assert page.actions == [("click", "journal")]
 
 
-@pytest.mark.skipif(os.environ.get("ZAKAZ_RUN_CONTRACT_EDGE") != "1", reason="Optional isolated headless Edge integration")
+@pytest.mark.contract_edge
 def test_slow_redraw_remounts_the_exact_original_journal_in_edge(journal):
     lease = baseline._lease(journal)
     baseline._show_contracts(journal, lease)

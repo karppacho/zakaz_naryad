@@ -8,7 +8,8 @@ from tools.windows_1c import vehicle_attachment_export as exporter
 from tools.windows_1c.vehicle_attachment_export import stage_download
 
 
-def test_export_preserves_original_and_two_vehicle_links(tmp_path):
+def test_export_preserves_original_and_two_vehicle_links(tmp_path, monkeypatch):
+    monkeypatch.setattr(exporter.shutil, "disk_usage", Mock(return_value=Mock(free=2 * 1024**3)))
     original = tmp_path / "native-download"
     original.write_bytes(b"%PDF-example")
     directory = tmp_path / "staging"
@@ -47,7 +48,7 @@ def test_unreadable_car_does_not_hide_later_cars_or_publish_completion(tmp_path,
     page, field = Mock(), Mock()
     page.is_closed.return_value = False
     page.locator.side_effect = lambda selector: Mock(count=lambda: int("Автомобили" in selector))
-    cars = [["1", "", ""], ["2", "О111ОО777", ""], ["3", "О111ОО777", ""]]
+    cars = [["1", "", ""], ["2", "О111ОО000", ""], ["3", "О111ОО000", ""]]
     chunk = {"rows": cars, "atStart": True, "atEnd": True}
     monkeypatch.setattr(exporter, "_fleet_field", lambda *args: field)
     monkeypatch.setattr(exporter, "_wait_chunk", lambda *args: chunk)

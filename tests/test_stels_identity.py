@@ -14,8 +14,8 @@ from zakaz.stels_identity import (
     propose_identity_matches,
 )
 
-PLATE = "А123ВС777"
-OTHER_PLATE = "Х456УР799"
+PLATE = "А123ВС001"
+OTHER_PLATE = "Х456УР000"
 VIN = "XTA219010N1234567"
 OTHER_VIN = "XTA219010N2234567"
 TRACKER = StelsObject("tracker-1", "VIN234567", f"Автомобиль {PLATE}")
@@ -32,11 +32,11 @@ def propose(objects=(TRACKER,), catalog=(CARD,), orders=(ORDER,)):
     ("VIN234567", "stels_vin_suffix"),
     ("ВИН1234567", "stels_vin_suffix"),
     ("VIN N 1234567", "stels_vin_suffix"),
-    ("A123BC777, vin: 1234567", "stels_vin_suffix"),
+    ("A123BC001, vin: 1234567", "stels_vin_suffix"),
     ("vinXTA219010N1234567", "stels_full_vin"),
 ])
 def test_matches_unique_historical_vin_without_standalone_plate(gosnumber, source):
-    trackers = (replace(TRACKER, plate=gosnumber, custom_name="A-123-B C-777"),)
+    trackers = (replace(TRACKER, plate=gosnumber, custom_name="A-123-B C-001"),)
     assert propose(trackers, orders=(replace(ORDER, vin=VIN.lower()), ORDER)) == {
         TRACKER.uid: replace(MATCH, source=source)
     }
@@ -136,7 +136,7 @@ def test_profile_is_deterministic_and_current_cache_checks_current_identity():
     profile = profiles[TRACKER.uid]
     external_profile = build_identity_profiles(reversed(objects))[TRACKER.uid]
     assert profile.fingerprint == external_profile.fingerprint
-    reformatted = (replace(TRACKER, plate="вин: 234567", name="A 123 B C 777", custom_name=PLATE),)
+    reformatted = (replace(TRACKER, plate="вин: 234567", name="A 123 B C 001", custom_name=PLATE),)
     same_profile = build_identity_profiles(reformatted)[TRACKER.uid]
     assert same_profile.fingerprint == profile.fingerprint
     assert same_profile.direct_plates == frozenset()

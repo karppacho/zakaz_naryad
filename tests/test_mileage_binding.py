@@ -10,7 +10,7 @@ from zakaz.mileage_fleet import MileageVehicle
 
 DAY = date(2026, 11, 23)
 NOW = datetime(2026, 11, 24, tzinfo=UTC)
-A, B = "А123ВС77", "А124ВС77"
+A, B = "А123ВС00", "А124ВС00"
 
 
 @pytest.fixture

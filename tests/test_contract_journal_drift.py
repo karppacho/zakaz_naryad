@@ -13,7 +13,7 @@ class RedrawingJournal(ContractJournal):
     def __init__(self):
         super().__init__()
         self.rows = tuple(
-            (f"Synthetic-{n}", "01.01.2019 10:11:12", "Действующий", "А001АА777",
+            (f"Synthetic-{n}", "01.01.2019 10:11:12", "Действующий", "А001АА000",
              "Синтетический Водитель", "01.01.2019", "10.01.2019")
             for n in range(WINDOW + 2 * STEP)
         )

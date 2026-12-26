@@ -22,7 +22,7 @@ from zakaz.one_c_worker import HistoryOrderDocument
 from zakaz.onec_snapshot import OneCSnapshot, SnapshotDocument
 from zakaz.storage import Base, FleetOrderRow, FleetVehicleRow
 
-PLATE = "А123ВС77"
+PLATE = "А123ВС00"
 ORDER = OrderCandidate("00606", "05.11.2026 08:45:30", PLATE, 10000, ("ТО",), Decimal("2500"), "Осмотр")
 
 
@@ -221,13 +221,13 @@ async def test_global_register_is_atomic_authoritative_and_preserves_newer_reads
     now = datetime.now(timezone.utc)
     earlier = now - timedelta(days=1)
     later = now + timedelta(seconds=1)
-    other = replace(ORDER, plate="М501ОТ797")
-    outside = replace(ORDER, plate="В444КЕ77")
+    other = replace(ORDER, plate="М501ОТ000")
+    outside = replace(ORDER, plate="В444КЕ00")
     await store.save_history(other.plate, (other,), started_at=earlier)
-    await store.save_register((ORDER, outside), (PLATE, "В777ХК50"), started_at=now,
+    await store.save_register((ORDER, outside), (PLATE, "В777ХК00"), started_at=now,
                               confirmed_missing=frozenset({(other.plate, other.number, other.date)}))
     assert await store.register_time() == now
-    assert await store.history_with_time("В777ХК50") == ((), now)
+    assert await store.history_with_time("В777ХК00") == ((), now)
     assert await store.history_with_time(other.plate) == ((), now)
     assert await store.history_with_time(outside.plate) == ((outside,), now)
     await store.save_document(ORDER, form(), started_at=now)
@@ -256,22 +256,22 @@ async def test_complete_catalogue_is_distinct_from_partial_and_empty_histories(s
     assert await store.history_time(PLATE)
     assert await store.search_plates("123") is None
     current = (FleetVehicle("01", PLATE, "A", "1111111111"),
-               FleetVehicle("02", "A123BC77", "A", ""),
-               FleetVehicle("03", "К123АР123", "A", "3333333333"),
+               FleetVehicle("02", "A123BC00", "A", ""),
+               FleetVehicle("03", "К123АР000", "A", "3333333333"),
                FleetVehicle("04", "A-723-QF", "A", ""),
                FleetVehicle("05", "", "A", ""))
-    archive = replace(ORDER, plate="В123ТТ99")
+    archive = replace(ORDER, plate="В123ТТ00")
     stamp = datetime.now(timezone.utc)
-    await store.replace_fleet((FleetVehicle("legacy", "Р123АМ77"),))
+    await store.replace_fleet((FleetVehicle("legacy", "Р123АМ00"),))
     await store.save_register((archive,), (), started_at=stamp)
     assert await store.search_plates_with_coverage("123") == ((archive.plate,), False)
     await store.replace_current_fleet(current, started_at=stamp)
-    assert await store.search_plates("123") == (PLATE, archive.plate, "К123АР123")
+    assert await store.search_plates("123") == (PLATE, archive.plate, "К123АР000")
     assert await store.search_plates("a123") == (PLATE,)
-    assert await store.search_plates("A123BC77") == (PLATE,)
+    assert await store.search_plates("A123BC00") == (PLATE,)
     assert await store.search_plates("723") == ()
     await store.replace_current_fleet(current[2:3], started_at=stamp + timedelta(seconds=1))
-    assert await store.search_plates("123") == (archive.plate, "К123АР123")
+    assert await store.search_plates("123") == (archive.plate, "К123АР000")
     async with store.sessions() as session:
         assert tuple(await session.scalars(select(FleetVehicleRow.code))) == ("legacy",)
 

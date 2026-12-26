@@ -283,7 +283,7 @@ async def test_choice_follows_the_line_after_codes_and_materials_change_but_not_
 
 async def test_choices_of_lines_with_the_same_meaning_follow_their_parts(service):  # noqa: F811
     stock = await install(service, ["Замена шаровой опоры", "Замена стойки"])
-    draft = Draft(source_number="1", mileage=1, plate="М511ОО777", total=2000, model="А", works=[
+    draft = Draft(source_number="1", mileage=1, plate="М511ОО000", total=2000, model="А", works=[
         WorkLine(name="замена шаровая (PS1)", part_codes=["PS1"], quantity=1, price=1000, amount=1000),
         WorkLine(name="замена шаровая (PS2)", part_codes=["PS2"], quantity=1, price=1000, amount=1000)])
     _, _, record = await stored_draft(service, content=draft)

@@ -227,7 +227,7 @@ async def test_targeted_revocation_requires_same_legacy_link_and_two_locally_kno
     for bad in ({"vin": OTHER_VIN}, {"card_code": "0012"}, {"sts": "9876543210"},
                 {"source_order": key(target)}, {"expected_checked_at": when.isoformat()},
                 {"duplicate_cards": [first, first]}, {"duplicate_cards": [first, {**second, "code": "9999"}]},
-                {"duplicate_cards": [first, {**second, "plate": "Х321ВА799"}]},
+                {"duplicate_cards": [first, {**second, "plate": "Х321ВА000"}]},
                 {"duplicate_cards": [first, {**second, "vin": OTHER_VIN}]}):
         assert await apply(store, {**request, **bad}, checked_at=when) == "rejected"
     assert await state(store, target) == (VIN, False, CODE, old)
@@ -263,7 +263,7 @@ async def test_live_order_certificate_confirms_card_without_populating_vin_or_ca
     await store.save_history(PLATE, (ORDER,))
     record = proposal(ORDER, master=True)
     record["master_card"]["unique_vin_for_plate"] = False
-    record["order_form"] = {**live_form(ORDER), "plate": "A123BC77"}
+    record["order_form"] = {**live_form(ORDER), "plate": "A123BC00"}
     assert await apply(store, record) == "applied"
     vin, conflict, code, evidence = await state(store)
     assert (vin, conflict, code, evidence["basis"], evidence["sts"]) == (
@@ -278,8 +278,8 @@ async def test_live_order_certificate_confirms_card_without_populating_vin_or_ca
 
 @pytest.mark.parametrize("override", [
     {"source": ""}, {"source": "Alpha / Автомобили"}, {"number": "другой"},
-    {"order_date": "05.11.2026"}, {"order_date": "05.11.2026 08:45:31"}, {"plate": "А123ВС777"},
-    {"vehicle_display": ""}, {"vehicle_display": PLATE}, {"vehicle_display": f"А123ВС777 - {STS}"},
+    {"order_date": "05.11.2026"}, {"order_date": "05.11.2026 08:45:31"}, {"plate": "А123ВС001"},
+    {"vehicle_display": ""}, {"vehicle_display": PLATE}, {"vehicle_display": f"А123ВС001 - {STS}"},
     {"vehicle_display": f"{PLATE} - 9876543210"},
 ])
 async def test_live_order_form_requires_its_full_key_and_matching_vehicle(store, override):

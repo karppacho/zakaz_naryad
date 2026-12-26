@@ -38,12 +38,12 @@ from zakaz.one_c_worker import OneCReadError
 from zakaz.service_oils import apply_oil_answer, apply_service_oils, pending_oils
 from zakaz.storage import FleetVehicleRow, OilStandardRow, OilVehicleRow, ServiceMeta
 
-SOURCE = "А123ВС797"
-MATCH = "А124ВС797"
-MANUAL = "А125ВС797"
-UNKNOWN = "А126ВС797"
-OTHER_MODEL = "А127ВС797"
-OTHER_MAKE = "А128ВС797"
+SOURCE = "А123ВС002"
+MATCH = "А124ВС000"
+MANUAL = "А125ВС000"
+UNKNOWN = "А126ВС000"
+OTHER_MODEL = "А127ВС000"
+OTHER_MAKE = "А128ВС000"
 MODEL = "EXEED LX"
 ENGINE = "Масло моторное Sintec Platinum 7000 SAE 5W-40"
 OLD_ENGINE = "Масло моторное Sintec Platinum 7000 SAE 5W-30"
