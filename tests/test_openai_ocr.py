@@ -232,7 +232,7 @@ def test_openai_preserves_candidate_plates_when_the_primary_reading_is_incomplet
     script = "На фотографии госномер записан латиницей и кириллицей, написание сохранено."
     vin = "VIN не указан, поскольку не читается."
     document = {
-        "source_number": "308", "source_date": "2026-10-15", "plate_raw": "P68?YM79?",
+        "source_number": "308", "source_date": "2026-10-15", "plate_raw": "P50?YM00?",
         "vin": None, "model": None, "mileage": 100000, "total": "0.00",
         "plate_alternatives": ["p506ym000", "Р506УМ001"], "uncertainties": [script, vin],
         "works": [],
@@ -246,7 +246,7 @@ def test_openai_preserves_candidate_plates_when_the_primary_reading_is_incomplet
     draft = draft_from_ocr(recognizer.recognize(photo), page_id="page-1")
 
     assert draft.plate is None
-    assert draft.plate_raw == "P68?YM79?"
+    assert draft.plate_raw == "P50?YM00?"
     assert draft.uncertainties == [
         script,
         "Госномер не прочитан однозначно",

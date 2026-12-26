@@ -45,7 +45,7 @@ jobs:
           done
           if [[ " ${group[*]} " == *" tests/test_table_ocr.py "* ]]; then
             sudo apt-get update -qq
-            sudo apt-get install -y tesseract-ocr-rus tesseract-ocr-eng fonts-dejavu-core
+            sudo apt-get install -y tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng fonts-dejavu-core
           fi
           uv run --no-sync python -m pytest -n 3 --dist loadfile -q -rs --tb=short \
             -m 'not chrome and not contract_edge' --basetemp=/dev/shm/zakaz-tests "${group[@]}"
